@@ -446,12 +446,6 @@ class IncrementalScanner:
                     "tags": _convert_tags_to_pipe_delimited(tags),
                     "config": config or {},
                 }
-                # Keep the original changed timestamp when copying existing metadata
-                # Don't update the changed field to avoid false change detection
-                # The changed field should remain exactly as it was in the
-                # existing entry
-                # The file_metadata.copy() already preserves the original changed field
-
                 # Preserve images from existing entry
                 self._preserve_images(new_entry, existing_entry)
 
