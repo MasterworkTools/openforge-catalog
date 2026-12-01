@@ -365,9 +365,10 @@ class TestIncrementalScanner:
             {},
         )
 
-        # File should be detected as changed due to metadata
-        assert file_changed is True
-        assert len(results) == 1  # Only one entry since MD5 didn't change
+        # Same content: nothing to re-render, and the stored row is kept as is
+        assert file_changed is False
+        assert len(results) == 1
+        assert results[0]["file_metadata"] == fixture_data[0]["file_metadata"]
 
         result = results[0]
         # MD5 should match the fixture (not recalculated to a different value)
