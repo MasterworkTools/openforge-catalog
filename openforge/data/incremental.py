@@ -427,22 +427,16 @@ class IncrementalScanner:
                     }
                     result = [deprecation_entry, new_entry]
                 else:
-                    # MD5 didn't change, just metadata fields changed
+                    # Same content under a different mtime (Dropbox on another
+                    # host keeps whole seconds): the row and its images stand.
+                    file_changed = False
                     new_entry = {
                         "type": "model",
-                        "file_metadata": {
-                            "full_name": full_name,
-                            "file": os.path.basename(file_path),
-                            "md5": md5,
-                            "size": file_info["size"],
-                            "file_modified_at": file_info["file_modified_at"],
-                        },
+                        "file_metadata": existing_entry["file_metadata"].copy(),
                         "tags": _convert_tags_to_pipe_delimited(tags),
                         "config": config or {},
                     }
-                    # Preserve images from existing entry
                     self._preserve_images(new_entry, existing_entry)
-                    # Note: metadata flag will be set later in parse_files_incremental
                     result = [new_entry]
             else:
                 # Copy existing file_metadata but update other fields
@@ -452,12 +446,6 @@ class IncrementalScanner:
                     "tags": _convert_tags_to_pipe_delimited(tags),
                     "config": config or {},
                 }
-                # Keep the original changed timestamp when copying existing metadata
-                # Don't update the changed field to avoid false change detection
-                # The changed field should remain exactly as it was in the
-                # existing entry
-                # The file_metadata.copy() already preserves the original changed field
-
                 # Preserve images from existing entry
                 self._preserve_images(new_entry, existing_entry)
 
