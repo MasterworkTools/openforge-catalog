@@ -276,3 +276,57 @@ def test_changelog_history_function(test_db):
             assert results[1]["blueprint_name"] == "blueprint_v1"
             assert results[1]["depth"] == 1
             assert results[1]["changelog"] == "Version 1 changelog"
+
+
+def test_loading_a_tag_documentation_fixture_twice_adds_nothing(test_db):
+    """The deploy loads every fixture on every release."""
+    from openforge.db.fixtures import load_tag_documentation_fixture
+    from openforge.db.sql import tags_documentation as tags_doc_sql
+
+    fixture = {"connection|magnetic|snap": [{"document": "# Snap"}]}
+    with test_db.connection() as conn:
+        with conn.cursor(row_factory=dict_row) as curs:
+            assert load_tag_documentation_fixture(curs, fixture) == 1
+            assert load_tag_documentation_fixture(curs, fixture) == 0
+
+            tag = ["connection", "magnetic", "snap"]
+            docs = tags_doc_sql.get_tag_documentation(curs, tag)
+            assert [(d["document"], d["is_live"]) for d in docs] == [("# Snap", True)]
+
+
+def test_a_changed_tag_document_loads_as_the_live_one(test_db):
+    from openforge.db.fixtures import load_tag_documentation_fixture
+    from openforge.db.sql import tags_documentation as tags_doc_sql
+
+    tag = "connection|magnetic|snap"
+    with test_db.connection() as conn:
+        with conn.cursor(row_factory=dict_row) as curs:
+            load_tag_documentation_fixture(curs, {tag: [{"document": "old"}]})
+            assert (
+                load_tag_documentation_fixture(curs, {tag: [{"document": "new"}]}) == 1
+            )
+
+            live = tags_doc_sql.get_tag_documentation(
+                curs, ["connection", "magnetic", "snap"], is_live=True
+            )
+            assert [d["document"] for d in live] == ["new"]
+
+
+def test_the_same_text_under_another_document_type_still_loads(test_db):
+    from openforge.db.fixtures import load_tag_documentation_fixture
+
+    tag = "connection|magnetic|snap"
+    with test_db.connection() as conn:
+        with conn.cursor(row_factory=dict_row) as curs:
+            load_tag_documentation_fixture(curs, {tag: [{"document": "same"}]})
+            other = {tag: [{"document": "same", "document_type": "changelog"}]}
+            assert load_tag_documentation_fixture(curs, other) == 1
+
+
+def test_a_document_listed_twice_in_one_fixture_loads_once(test_db):
+    from openforge.db.fixtures import load_tag_documentation_fixture
+
+    twice = {"connection|magnetic|snap": [{"document": "x"}, {"document": "x"}]}
+    with test_db.connection() as conn:
+        with conn.cursor(row_factory=dict_row) as curs:
+            assert load_tag_documentation_fixture(curs, twice) == 1
