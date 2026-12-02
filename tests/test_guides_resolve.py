@@ -2623,6 +2623,46 @@ def test_a_fallback_clause_whose_when_fails_is_not_offered(guide):
     assert _fallbacks(guide, {"method": "s2w-modular"}) == {"clips": ["a", "c"]}
 
 
+def test_an_answer_to_an_unreached_question_holds_no_fallback(guide):
+    """A stale answer left in a shared URL must not satisfy a clause the
+    branch never reached, just as it does not satisfy the default."""
+    guide["steps"][1]["when"] = {"selected": {"method": ["separate-wall"]}}
+    guide["refinements"][0] = {
+        "key": "clips",
+        "role": "*",
+        "prompt": "Clips?",
+        "from_combination": "connection",
+        "default": [
+            {"when": {"selected": {"size": ["two"]}}, "value": "a"},
+            {"value": "c"},
+        ],
+    }
+
+    assumed = {"method": "s2w-modular", "size": "two"}
+    assert _fallbacks(guide, assumed) == {"clips": ["c"]}
+
+
+def test_the_marked_recommendation_falls_back_too(guide):
+    """Once the person has answered, the page still marks a recommended
+    answer, and it has to be the fallback rather than the nearest."""
+    snap = "connection|magnetic,connection|openlock,connection|openlock|unsupported"
+    plain = "connection|openlock"
+    unsupported = "connection|openlock,connection|openlock|unsupported"
+    guide = _clips_guide(guide, [{"value": snap}, {"value": plain}])
+
+    resolved = resolve(
+        guide,
+        {"method": "s2w-modular", "clips": unsupported},
+        find_candidates,
+        facets=find_facets,
+        combinations=_offering(plain, unsupported),
+    )
+
+    clips = {r["key"]: r for r in resolved["refinements"]}["clips"]
+    assert clips["selected"] == unsupported
+    assert clips["recommended"] == plain
+
+
 def test_what_the_person_actually_answered_is_never_moved():
     """Their answer is theirs. An answer that cannot be had is refused
     where answers are validated, not quietly swapped for another."""

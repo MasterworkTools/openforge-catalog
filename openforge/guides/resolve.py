@@ -338,17 +338,27 @@ def _closest_offered(wanted: str, choices: list) -> str | None:
     return max(tags, key=lambda tag: len(asked & set(tag.split(","))))
 
 
-def _fallbacks(document: dict, answers: dict) -> dict:
-    """Each clause-list default's values whose `when` holds, in order."""
-    return {
-        question["key"]: [
-            clause["value"]
-            for clause in question["default"]
-            if _when_holds(clause.get("when"), answers)
-        ]
-        for question in document.get("refinements", [])
-        if isinstance(question.get("default"), list)
-    }
+def _fallbacks(document: dict, assumed: dict) -> dict:
+    """Each reached clause-list default's values whose `when` holds.
+
+    Walked like `_with_defaults`, so a clause reads only the answers its
+    branch reached and an answer to an unreached question holds nothing.
+    """
+    fallbacks: dict = {}
+    answered: dict = {}
+    for question in [*document["steps"], *document.get("refinements", [])]:
+        if not _when_holds(question.get("when"), answered):
+            continue
+        key = question["key"]
+        if isinstance(question.get("default"), list):
+            fallbacks[key] = [
+                clause["value"]
+                for clause in question["default"]
+                if _when_holds(clause.get("when"), answered)
+            ]
+        if key in assumed:
+            answered[key] = assumed[key]
+    return fallbacks
 
 
 def _unofferable(

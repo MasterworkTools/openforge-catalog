@@ -787,9 +787,8 @@ refinements:
     exclude: ['connection|magnetic|flex']
 
   # A piece printed with its base built in *is* the base, so it has
-  # the same question to answer and a different set of answers: snap
-  # magnets but never flex, and unsupported where the separate bases
-  # offer topless.
+  # the same question to answer and a different set of answers:
+  # unsupported where the separate bases offer topless.
   #
   # Two questions rather than one because the wall and the floor
   # choose independently — either can print in one piece while the

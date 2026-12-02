@@ -310,3 +310,23 @@ def test_a_changed_tag_document_loads_as_the_live_one(test_db):
                 curs, ["connection", "magnetic", "snap"], is_live=True
             )
             assert [d["document"] for d in live] == ["new"]
+
+
+def test_the_same_text_under_another_document_type_still_loads(test_db):
+    from openforge.db.fixtures import load_tag_documentation_fixture
+
+    tag = "connection|magnetic|snap"
+    with test_db.connection() as conn:
+        with conn.cursor(row_factory=dict_row) as curs:
+            load_tag_documentation_fixture(curs, {tag: [{"document": "same"}]})
+            other = {tag: [{"document": "same", "document_type": "changelog"}]}
+            assert load_tag_documentation_fixture(curs, other) == 1
+
+
+def test_a_document_listed_twice_in_one_fixture_loads_once(test_db):
+    from openforge.db.fixtures import load_tag_documentation_fixture
+
+    twice = {"connection|magnetic|snap": [{"document": "x"}, {"document": "x"}]}
+    with test_db.connection() as conn:
+        with conn.cursor(row_factory=dict_row) as curs:
+            assert load_tag_documentation_fixture(curs, twice) == 1
