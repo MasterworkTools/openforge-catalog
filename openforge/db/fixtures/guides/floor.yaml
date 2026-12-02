@@ -271,10 +271,9 @@ refinements:
       selected:
         floor-print:
           - single-piece
-    # Needs the reader that skips a clause the question does not offer;
-    # an older one recommends the nearest answer instead of plain OpenLOCK.
     default:
       - value: connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported
+      - value: connection|magnetic,connection|magnetic|snap
       - value: connection|openlock
     blurb: |
       A one-piece tile carries its own clip bays, so the choice is made on
