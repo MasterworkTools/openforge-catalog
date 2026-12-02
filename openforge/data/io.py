@@ -342,7 +342,8 @@ def create_and_upload_thumbnail(
     """Create and upload thumbnail or sprite sheet for an STL file.
 
     Handles both legacy single thumbnails and new multi-angle sprite sheets
-    based on the use_sprites flag. Uploads to R2 and cleans up local files.
+    based on the use_sprites flag, and uploads to R2. Either way it leaves a
+    <stl>-thumb.png beside the STL, because the release zips ship it.
 
     Args:
         file_metadata: File metadata dictionary (must include 'md5')
@@ -351,7 +352,7 @@ def create_and_upload_thumbnail(
         s3_key_cache: Set of existing S3 keys for upload optimization
         config: Configuration dictionary
         verbose: Enable verbose output
-        use_sprites: If True, generate sprite sheet; if False, single thumbnail
+        use_sprites: If True, upload a sprite sheet; otherwise the sidecar
 
     Returns:
         Image dictionary for fixture (with sprite_metadata if applicable)
@@ -360,11 +361,14 @@ def create_and_upload_thumbnail(
         Exception: If thumbnail/sprite generation or upload fails
     """
     if use_sprites:
-        # Generate multi-angle sprite sheet
-        sprite_path, sprite_metadata = create_sprite_sheet(stl_path)
-
         try:
-            # Upload sprite to R2
+            create_thumbnail(stl_path)
+        except Exception as e:
+            # The sprite and its fixture entry still matter if the sidecar fails.
+            sys.stderr.write(f"WARNING: sidecar thumbnail failed for {stl_path}: {e}\n")
+
+        sprite_path, sprite_metadata = create_sprite_sheet(stl_path)
+        try:
             sprite_address = upload_file(
                 file_metadata,
                 sprite_path,
@@ -374,45 +378,29 @@ def create_and_upload_thumbnail(
                 config,
                 verbose,
             )
-
-            # Create image entry with sprite metadata
             sprite_url = f"{config['FILE_DOMAIN']}/{sprite_address}"
             return create_image("thumbnail", sprite_url, sprite_metadata)
-
         except Exception as e:
             if verbose:
                 sys.stderr.write(f"ERROR: Failed to upload sprite sheet: {e}\n")
             raise
         finally:
-            # Clean up local sprite file (even on error)
             if os.path.exists(sprite_path):
                 os.remove(sprite_path)
 
-    else:
-        # Generate legacy single thumbnail
-        thumb_path = create_thumbnail(stl_path)
-
-        try:
-            # Upload thumbnail to R2
-            thumb_address = upload_file(
-                file_metadata,
-                thumb_path,
-                s3_client,
-                "thumbnails",
-                s3_key_cache,
-                config,
-                verbose,
-            )
-
-            # Create image entry without sprite metadata
-            thumb_url = f"{config['FILE_DOMAIN']}/{thumb_address}"
-            return create_image("thumbnail", thumb_url)
-
-        except Exception as e:
-            if verbose:
-                sys.stderr.write(f"ERROR: Failed to upload thumbnail: {e}\n")
-            raise
-        finally:
-            # Clean up local thumbnail file (even on error)
-            if os.path.exists(thumb_path):
-                os.remove(thumb_path)
+    thumb_path = create_thumbnail(stl_path)
+    try:
+        thumb_address = upload_file(
+            file_metadata,
+            thumb_path,
+            s3_client,
+            "thumbnails",
+            s3_key_cache,
+            config,
+            verbose,
+        )
+        return create_image("thumbnail", f"{config['FILE_DOMAIN']}/{thumb_address}")
+    except Exception as e:
+        if verbose:
+            sys.stderr.write(f"ERROR: Failed to upload thumbnail: {e}\n")
+        raise

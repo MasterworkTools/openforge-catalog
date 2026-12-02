@@ -14,93 +14,12 @@ defaults:
     shell: bash
 
 jobs:
-  python-test:
-    runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:latest
-        env:
-          POSTGRES_USER: openforge
-          POSTGRES_PASSWORD: openforge
-          POSTGRES_DB: openforge_test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
+  tests:
+    uses: ./.github/workflows/tests.yaml
 
-    steps:
-    - uses: actions/checkout@v6
-
-    - name: Set up Python
-      uses: actions/setup-python@v6
-      with:
-        python-version: '3.13'
-
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install -r requirements.txt
-        pip install -r requirements-dev.txt
-        pip install -e .
-
-    - name: Run tests
-      env:
-        PGHOST: localhost
-        PGUSER: openforge
-        PGPASSWORD: openforge
-        PGDATABASE: openforge_test
-        PGPORT: 5432
-      run: |
-        pytest tests/ --cov=openforge
-
-  react-test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - name: Use Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: '22'
-      - name: Install dependencies
-        run: npm install
-      - name: Run React tests
-        run: npm test
-
-  js-lint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - name: Use Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: '22'
-      - name: Install dependencies
-        run: npm install
-      - name: Run linting and type checking
-        run: npm run lint:all
-
-  python-lint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - name: Set up Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: '3.13'
-      - name: Install ruff
-        run: |
-          python -m pip install --upgrade pip
-          pip install ruff==0.8.6
-      - name: Run ruff linting
-        run: ruff check .
-      - name: Run ruff formatting check
-        run: ruff format --check .
   docker-build:
     name: Production Docker Build
-    needs: [python-test, react-test, js-lint, python-lint]
+    needs: [tests]
     environment: production
     runs-on: ubuntu-latest
     permissions:
@@ -134,7 +53,6 @@ jobs:
 
       - name: Docker Build and Push
         id: docker-build
-        if: ${{ ! inputs.use_cache }}
         uses: docker/build-push-action@v6
         with:
           context: ./
@@ -173,8 +91,7 @@ jobs:
       # `aws_lambda_function` waits for LastUpdateStatus=Successful, so a single
       # apply would put the new API image live *before* the migrate job ran —
       # /api/* serving new code against the old schema, which is the unhandled
-      # 500 this step exists to prevent. The frontend was already gated; the API
-      # image never was.
+      # 500 this step exists to prevent.
       #
       # So: move only the migration function first (-target pulls in its role and
       # log group), let the migrate job run against it, then apply everything else
@@ -305,6 +222,8 @@ jobs:
     permissions:
       id-token: write
       contents: read
+    outputs:
+      api_host: ${{ steps.apply.outputs.api_host }}
     steps:
       - uses: actions/checkout@v6
 
@@ -322,11 +241,22 @@ jobs:
 
       # Deploys the image this run just pushed: the Lambda's image_uri is the git sha.
       - name: tofu apply
+        id: apply
         working-directory: terraform/environments/production
         run: |
           tofu init -input=false -lockfile=readonly
           tofu plan -input=false -no-color -var image_tag=${{ github.sha }} -out=tfplan
           tofu apply -input=false -auto-approve tfplan
+
+          # Captured rather than echoed inline: the step's status would
+          # otherwise be the echo's, and a failed output would reach
+          # `verify` as an empty host.
+          host=$(tofu output -raw api_alb_dns_name)
+          if [ -z "$host" ]; then
+            echo "::error::the state holds no ALB hostname to verify"
+            exit 1
+          fi
+          echo "api_host=$host" >> "$GITHUB_OUTPUT"
 
   frontend-deploy:
     name: Production Frontend Deploy
@@ -345,9 +275,7 @@ jobs:
         with:
           node-version: '22'
 
-      # npm, not pnpm: package-lock.json is the only lockfile in this repo, so pnpm
-      # resolved newer deps than the tests run against and the build failed on React
-      # Compiler lint errors that never reach the test jobs.
+      # npm, not pnpm: package-lock.json is the only lockfile in this repo.
       - name: Install dependencies
         run: npm ci
 
@@ -387,3 +315,30 @@ jobs:
           aws s3 cp --recursive "s3://$BUCKET/$SHA" "s3://$BUCKET/current" --exclude "*.html"
           aws s3 cp --recursive "s3://$BUCKET/$SHA" "s3://$BUCKET/current" --exclude "*" --include "*.html"
           echo "Deployed to production: current now serves $SHA"
+
+  verify:
+    name: Production Verify
+    needs: [tofu-apply, frontend-deploy]
+    if: ${{ needs.frontend-deploy.result == 'success' }}
+    runs-on: ubuntu-latest
+    # Roughly twice the worst case, which is about four minutes: six
+    # retries of a 20s timeout, then four checks that do not retry. The
+    # cap is here because urllib's timeout is per socket operation, so a
+    # response that trickles is unbounded -- and this ref's concurrency
+    # group is held until the job ends.
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      # Every step above can succeed over an API that answers 500 to
+      # everything: the lambda target group carries no health check, so
+      # the ALB never ejects the target. Read-only, and needs no
+      # credentials.
+      - name: The deployed API serves
+        env:
+          API_HOST: ${{ needs.tofu-apply.outputs.api_host }}
+        run: python3 scripts/verify_deploy.py --host "$API_HOST"
