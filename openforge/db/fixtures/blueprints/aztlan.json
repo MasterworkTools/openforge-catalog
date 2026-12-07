@@ -34108,6 +34108,268 @@
     },
     {
         "file_metadata": {
+            "file": "aztlan#wall+low.A.openlock+unsupported,magnetic+snap,side.stl",
+            "file_modified_at": "2026-12-07T18:48:53.952015",
+            "full_name": "tiles/aztlan/separate_wall/primary_walls/wall+low/openlock+unsupported,magnetic+snap/side/aztlan#wall+low.A.openlock+unsupported,magnetic+snap,side.stl",
+            "md5": "562c1dc1823788ed481acc17f605e419",
+            "size": 8802184,
+            "storage_address": "https://objects.openforge.tools/models/562c1d/562c1dc1823788ed481acc17f605e419.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/562c1d/562c1dc1823788ed481acc17f605e419.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|separate wall",
+            "component|wall|low",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "connection|side",
+            "connection|side|openlock",
+            "shape|square",
+            "shape|wall|low",
+            "size|openlock|A",
+            "size|width|2",
+            "texture|aztlan"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "aztlan#wall+low.BA.openlock+unsupported,magnetic+snap,side.stl",
+            "file_modified_at": "2026-12-07T18:48:54.084601",
+            "full_name": "tiles/aztlan/separate_wall/primary_walls/wall+low/openlock+unsupported,magnetic+snap/side/aztlan#wall+low.BA.openlock+unsupported,magnetic+snap,side.stl",
+            "md5": "ebe242a3bf9dc999c446786a65e0ff71",
+            "size": 6782584,
+            "storage_address": "https://objects.openforge.tools/models/ebe242/ebe242a3bf9dc999c446786a65e0ff71.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/ebe242/ebe242a3bf9dc999c446786a65e0ff71.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|separate wall",
+            "component|wall|low",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "connection|side",
+            "connection|side|openlock",
+            "shape|square",
+            "shape|wall|low",
+            "size|openlock|BA",
+            "size|width|1.5",
+            "texture|aztlan"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
             "file": "aztlan#wall+low.D.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-06T01:51:00.192559",
             "full_name": "tiles/aztlan/separate_wall/primary_walls/wall+low/openlock+unsupported,magnetic+snap/side/aztlan#wall+low.D.openlock+unsupported,magnetic+snap,side.stl",
@@ -34233,6 +34495,137 @@
             "shape|wall|low",
             "size|openlock|D",
             "size|width|3",
+            "texture|aztlan"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "aztlan#wall+low.Q.openlock+unsupported,magnetic+snap,side.stl",
+            "file_modified_at": "2026-12-07T18:48:54.189013",
+            "full_name": "tiles/aztlan/separate_wall/primary_walls/wall+low/openlock+unsupported,magnetic+snap/side/aztlan#wall+low.Q.openlock+unsupported,magnetic+snap,side.stl",
+            "md5": "f5104f5de90a84af99c9d6b3fa5246b8",
+            "size": 16579584,
+            "storage_address": "https://objects.openforge.tools/models/f5104f/f5104f5de90a84af99c9d6b3fa5246b8.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/f5104f/f5104f5de90a84af99c9d6b3fa5246b8.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|separate wall",
+            "component|wall|low",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "connection|side",
+            "connection|side|openlock",
+            "shape|square",
+            "shape|wall|low",
+            "size|openlock|Q",
+            "size|width|4",
             "texture|aztlan"
         ],
         "type": "model"
