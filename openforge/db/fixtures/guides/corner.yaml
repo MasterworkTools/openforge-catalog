@@ -238,9 +238,7 @@ steps:
         blurb: >
           Each wall is printed with its base already part of it. Fewer
           pieces to lose.
-        # No handed pair here, unlike the bases on the answer above. A
-        # built-in base takes no magnets, and the magnet bays are what
-        # the mirrored version exists for.
+        # No handed pair here, unlike the bases on the answer above.
         roles:
           left-wall:
             deny: ['connection|openforge']

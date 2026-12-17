@@ -218,7 +218,7 @@ def resolve(
     # question does not offer empties the roles it decides, against an
     # answer nobody was shown. The parts are recomputed because they
     # were built from the answer being replaced.
-    instead = _unofferable(assumed, selections, derived)
+    instead = _unofferable(assumed, selections, derived, _fallbacks(document, assumed))
     if instead:
         # The whole pass again rather than patching the pieces of it.
         # A corrected answer is an answer like any other, so the
@@ -250,7 +250,7 @@ def resolve(
     # answer is left alone — that is the map above — but a page that
     # marks nothing as recommended because the marked answer is not on
     # the list is the same bug wearing a different hat.
-    marked = _unofferable(recommended, {}, derived)
+    marked = _unofferable(recommended, {}, derived, _fallbacks(document, assumed))
     if marked:
         recommended = {**recommended, **marked}
 
@@ -338,12 +338,43 @@ def _closest_offered(wanted: str, choices: list) -> str | None:
     return max(tags, key=lambda tag: len(asked & set(tag.split(","))))
 
 
-def _unofferable(assumed: dict, selections: dict, derived: dict) -> dict:
+def _fallbacks(document: dict, assumed: dict) -> dict:
+    """Each reached clause-list default's values whose `when` holds.
+
+    Walked like `_with_defaults`, so a clause reads only the answers its
+    branch reached and an answer to an unreached question holds nothing.
+    """
+    fallbacks: dict = {}
+    answered: dict = {}
+    for question in [*document["steps"], *document.get("refinements", [])]:
+        if not _when_holds(question.get("when"), answered):
+            continue
+        key = question["key"]
+        if isinstance(question.get("default"), list):
+            fallbacks[key] = [
+                clause["value"]
+                for clause in question["default"]
+                if _when_holds(clause.get("when"), answered)
+            ]
+        if key in assumed:
+            answered[key] = assumed[key]
+    return fallbacks
+
+
+def _unofferable(
+    assumed: dict,
+    selections: dict,
+    derived: dict,
+    fallbacks: dict | None = None,
+) -> dict:
     """Assumed answers their own question does not offer.
 
     Only the assumed ones. An answer the person actually sent is their
     business and is refused elsewhere if it cannot be had; silently
     moving it would change the build they are looking at.
+
+    The replacement is the default's first offered clause that holds,
+    and only failing that the nearest offered answer.
     """
     fixed = {}
     for key, choices in derived.items():
@@ -352,7 +383,10 @@ def _unofferable(assumed: dict, selections: dict, derived: dict) -> dict:
         offered = {c["tag"] for c in choices if c.get("tag")}
         if not offered or assumed[key] in offered:
             continue
-        instead = _closest_offered(assumed[key], choices)
+        clauses = (fallbacks or {}).get(key, [])
+        instead = next((v for v in clauses if v in offered), None)
+        if instead is None:
+            instead = _closest_offered(assumed[key], choices)
         if instead is not None:
             fixed[key] = instead
     return fixed

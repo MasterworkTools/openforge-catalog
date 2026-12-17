@@ -7,6 +7,7 @@ from openforge.db.sql.tags import tag_search_blueprints
 from openforge.guides.resolve import (
     GuideSelectionError,
     _closest_offered,
+    _fallbacks,
     _is_fitting,
     _recommend,
     _unofferable,
@@ -2151,6 +2152,28 @@ def test_resolve_does_not_apply_a_default_the_question_withholds(guide):
     assert parts_by_role(resolved)["wall"]["blueprint"]
 
 
+def test_resolve_falls_back_to_the_next_clause_the_question_offers(guide):
+    """Snap where the build has it, plain OpenLOCK where it does not —
+    not the nearest answer, which would keep the snap tile's other
+    tags."""
+    snap = "connection|magnetic,connection|openlock,connection|openlock|unsupported"
+    guide = _clips_guide(guide, [{"value": snap}, {"value": "connection|openlock"}])
+
+    resolved = resolve(
+        guide,
+        {"method": "s2w-modular"},
+        find_candidates,
+        facets=find_facets,
+        combinations=_offering(
+            "connection|openlock",
+            "connection|openlock,connection|openlock|unsupported",
+        ),
+    )
+
+    clips = {r["key"]: r for r in resolved["refinements"]}["clips"]
+    assert clips["recommended"] == "connection|openlock"
+
+
 def test_resolve_keeps_a_default_the_question_offers(guide):
     guide = _clips_guide(guide, "connection|openforge")
 
@@ -2567,6 +2590,77 @@ def test_an_unofferable_default_is_replaced():
     derived = {"clips": [_choice("a,b"), _choice("c")]}
 
     assert _unofferable({"clips": "a,z"}, {}, derived) == {"clips": "a,b"}
+
+
+def test_the_first_offered_fallback_wins_over_the_nearest():
+    derived = {"clips": [_choice("a,b"), _choice("c"), _choice("d")]}
+    fallbacks = {"clips": ["a,z", "d", "c"]}
+
+    assert _unofferable({"clips": "a,z"}, {}, derived, fallbacks) == {"clips": "d"}
+
+
+def test_with_no_fallback_offered_the_nearest_still_wins():
+    derived = {"clips": [_choice("a,b"), _choice("c")]}
+
+    assert _unofferable({"clips": "a,z"}, {}, derived, {"clips": ["x"]}) == {
+        "clips": "a,b"
+    }
+
+
+def test_a_fallback_clause_whose_when_fails_is_not_offered(guide):
+    guide["refinements"][0] = {
+        "key": "clips",
+        "role": "*",
+        "prompt": "Clips?",
+        "from_combination": "connection",
+        "default": [
+            {"value": "a"},
+            {"when": {"selected": {"method": ["nonesuch"]}}, "value": "b"},
+            {"value": "c"},
+        ],
+    }
+
+    assert _fallbacks(guide, {"method": "s2w-modular"}) == {"clips": ["a", "c"]}
+
+
+def test_an_answer_to_an_unreached_question_holds_no_fallback(guide):
+    """A stale answer left in a shared URL must not satisfy a clause the
+    branch never reached, just as it does not satisfy the default."""
+    guide["steps"][1]["when"] = {"selected": {"method": ["separate-wall"]}}
+    guide["refinements"][0] = {
+        "key": "clips",
+        "role": "*",
+        "prompt": "Clips?",
+        "from_combination": "connection",
+        "default": [
+            {"when": {"selected": {"size": ["two"]}}, "value": "a"},
+            {"value": "c"},
+        ],
+    }
+
+    assumed = {"method": "s2w-modular", "size": "two"}
+    assert _fallbacks(guide, assumed) == {"clips": ["c"]}
+
+
+def test_the_marked_recommendation_falls_back_too(guide):
+    """Once the person has answered, the page still marks a recommended
+    answer, and it has to be the fallback rather than the nearest."""
+    snap = "connection|magnetic,connection|openlock,connection|openlock|unsupported"
+    plain = "connection|openlock"
+    unsupported = "connection|openlock,connection|openlock|unsupported"
+    guide = _clips_guide(guide, [{"value": snap}, {"value": plain}])
+
+    resolved = resolve(
+        guide,
+        {"method": "s2w-modular", "clips": unsupported},
+        find_candidates,
+        facets=find_facets,
+        combinations=_offering(plain, unsupported),
+    )
+
+    clips = {r["key"]: r for r in resolved["refinements"]}["clips"]
+    assert clips["selected"] == unsupported
+    assert clips["recommended"] == plain
 
 
 def test_what_the_person_actually_answered_is_never_moved():

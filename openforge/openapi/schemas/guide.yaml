@@ -207,7 +207,9 @@ $defs:
       recommends by branch: the first clause whose `when` holds wins,
       and a clause without one catches the rest, so a wall on a tile
       can be told to want no side clips while everything else wants
-      OpenLOCK. A list matching no clause recommends nothing.
+      OpenLOCK. A list matching no clause recommends nothing. Where a
+      derived question does not offer the winning value, the next clause
+      that holds and is offered stands in for it.
 
       Assuming is not answering: the wizard still walks from the first
       question nobody has answered, so a recommendation never skips a

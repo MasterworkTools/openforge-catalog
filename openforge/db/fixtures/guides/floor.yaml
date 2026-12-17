@@ -104,16 +104,7 @@ steps:
 
   - key: floor-print
     prompt: How should the floor print?
-    # The sizes with no square base have only the one answer, so the
-    # recommendation has to follow the size rather than stand on its own.
-    default:
-      - when:
-          selected:
-            size:
-              - 6x4
-              - 8x8
-        value: single-piece
-      - value: with-base
+    default: single-piece
     options:
       - key: with-base
         title: Floor plus a base
@@ -284,10 +275,16 @@ refinements:
     blurb: |
       A one-piece tile carries its own clip bays, so the choice is made on
       the tile rather than on a base under it. It is a narrower choice than
-      the base question offers: printed into a tile, OpenLOCK is all there
-      is. No floor is made with DragonLock bays, and a one-piece tile cannot
-      take magnets — if you want either, print the tile bare and choose a
-      base, which is the other answer to the question above.
+      the base question offers: OpenLOCK, with or without snap magnets. No
+      floor is made with DragonLock bays, and the snap bays take cylinders
+      only — if you want DragonLock or 5mm spheres, print the tile bare and
+      choose a base, which is the other answer to the question above.
+
+      Snap magnets need no glue. Each bay has a hole in the bottom and you
+      push the magnet through it: the pressure fit is what holds it, and it
+      still turns freely once it is in, so polarity does not come up.
+      Designed for 5mm×3mm, 5mm×2mm, 4mm×3mm and 4mm×2mm. 3/16"×1/8" may
+      fit as well, though I have not checked that one.
 
       Print it in whatever you are printing everything else in. The advice to
       use PETG applies to the clips, not to the tiles they go into: PLA is
@@ -299,9 +296,13 @@ refinements:
       into its bay, that is almost always the supports on the clip itself,
       which OpenLOCK clips print with and which you have to snap out first. It
       is the question people ask most.
+    links:
+      5mm×3mm: https://amzn.to/3TiebAV
+      5mm×2mm: https://amzn.to/3n2prFa
+      4mm×3mm: https://amzn.to/3JOtXzd
+      4mm×2mm: https://amzn.to/3looXJl
+      3/16"×1/8": https://www.kjmagnetics.com/proddetail.asp?prod=D32AH
     from_combination: connection
-    # No floor carries dragonlock or magnetic, so those titles and the
-    # exclusions below are inert — kept as cover for a growing catalog.
     titles:
       connection|openlock: OpenLOCK
       connection|dragonlock: DragonLock

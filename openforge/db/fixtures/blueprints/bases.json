@@ -149680,6 +149680,271 @@
     },
     {
         "file_metadata": {
+            "file": "plain#base+square+s2w+internal_corner+wall_locks.2x2.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-07T22:01:49.943531",
+            "full_name": "tiles/bases/s2w/base#square+s2w+internal_corner%plain/openlock+unsupported,magnetic+snap/plain#base+square+s2w+internal_corner+wall_locks.2x2.openlock+unsupported,magnetic+snap.stl",
+            "md5": "61b85fd34a431e1e3aadb68f4abc3734",
+            "size": 564784,
+            "storage_address": "https://objects.openforge.tools/models/61b85f/61b85fd34a431e1e3aadb68f4abc3734.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/61b85f/61b85fd34a431e1e3aadb68f4abc3734.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|s2w",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|base",
+            "shape|base|internal_corner",
+            "shape|base|s2w",
+            "shape|base|square",
+            "shape|base|wall_locks",
+            "shape|internal_corner",
+            "shape|square",
+            "size|depth|2",
+            "size|width|2",
+            "texture|plain"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "plain#base+square+s2w+internal_corner.2x2.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-07T21:45:16.848019",
+            "full_name": "tiles/bases/s2w/base#square+s2w+internal_corner%plain/openlock+unsupported,magnetic+snap/plain#base+square+s2w+internal_corner.2x2.openlock+unsupported,magnetic+snap.stl",
+            "md5": "d4fa2221d17310b7f36c819fdaac3cac",
+            "size": 1462884,
+            "storage_address": "https://objects.openforge.tools/models/d4fa22/d4fa2221d17310b7f36c819fdaac3cac.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/d4fa22/d4fa2221d17310b7f36c819fdaac3cac.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|s2w",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|base",
+            "shape|base|internal_corner",
+            "shape|base|s2w",
+            "shape|base|square",
+            "shape|internal_corner",
+            "shape|square",
+            "size|depth|2",
+            "size|width|2",
+            "texture|plain"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
             "file": "plain#base+square+s2w+internal_corner.2x2.openlock+unsupported.stl",
             "file_modified_at": "2025-05-30T09:14:27.918266",
             "full_name": "tiles/bases/s2w/base#square+s2w+internal_corner%plain/openlock+unsupported/plain#base+square+s2w+internal_corner.2x2.openlock+unsupported.stl",

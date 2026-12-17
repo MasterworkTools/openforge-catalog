@@ -371,22 +371,30 @@ def load_tag_documentation_fixture(curs: cursor, data: dict):
         data: Dict mapping tag strings to lists of documentation entries
 
     Returns:
-        int: Number of documentation entries loaded
+        int: Number of documentation entries created
+
+    A document already stored word for word under its tag and type is
+    skipped, so loading the same fixture again adds nothing.
     """
     count = 0
     for tag, documents in data.items():
         tag_arr = tag_to_array(tag)
-
-        # Each tag can have multiple documentation entries
+        stored = {
+            (row["document_type"], row["document"])
+            for row in tag_documentation_sql.get_tag_documentation(curs, tag_arr)
+        }
         for doc in documents:
-            # Create documentation entry
+            document_type = doc.get("document_type", "instructions")
+            if (document_type, doc["document"]) in stored:
+                continue
             tag_documentation_sql.create_tag_documentation(
                 curs,
                 tag_arr,
                 doc["document"],
-                doc.get("document_type", "instructions"),
+                document_type,
                 doc.get("is_live", True),
             )
+            stored.add((document_type, doc["document"]))
             count += 1
 
     return count
