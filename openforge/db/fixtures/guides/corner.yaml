@@ -602,3 +602,40 @@ refinements:
     exclude:
       - connection|magnetic|flex
       - connection|side
+
+  # A wall with its base built in is its own base, so it has the
+  # bases' question to answer. Both wings, because one answer is asked
+  # of the pair.
+  - key: wall-clips
+    role: '*'
+    browsable: true
+    except_roles:
+      - floor
+      - pillar
+      - floor-base
+      - wall-base
+      - wall-base-right
+    group: How do the pieces clip together?
+    prompt: The walls
+    when: {selected: {wall-print: [single-piece]}}
+    default: 'connection|openlock'
+    from_combination: connection
+    titles:
+      'connection|openlock': OpenLOCK
+      'connection|dragonlock': DragonLock
+      'connection|magnetic': Magnets
+    exclude: ['connection|side', 'connection|openforge']
+
+  - key: floor-clips
+    role: floor
+    browsable: true
+    group: How do the pieces clip together?
+    prompt: The floor
+    when: {selected: {floor-print: [single-piece]}}
+    default: 'connection|openlock'
+    from_combination: connection
+    titles:
+      'connection|openlock': OpenLOCK
+      'connection|dragonlock': DragonLock
+      'connection|magnetic': Magnets
+    exclude: ['connection|side', 'connection|openforge']
