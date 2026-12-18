@@ -1779,14 +1779,46 @@ def _compose(
     predicates = [query]
     for option in chosen:
         predicates += _option_predicates(option, role_name)
-    predicates += [
-        _refinement_predicate(refinement, selections[refinement["key"]], role_name)
+    answered = [
+        refinement
         for refinement in refinements
         if refinement["key"] in selections
         and refinement["key"] != without
         and _reaches(refinement, role_name)
     ]
-    return _union(predicates)
+    predicates += [
+        _refinement_predicate(refinement, selections[refinement["key"]], role_name)
+        for refinement in answered
+    ]
+    composed = _union(predicates)
+    for refinement in answered:
+        if refinement.get("from_combination"):
+            composed = _exact(composed, refinement, selections[refinement["key"]])
+    return composed
+
+
+def _exact(predicate: dict, refinement: dict, value: str) -> dict:
+    """The predicate with an answered combination's namespace closed.
+
+    A combination is exact, and the sweep that makes it so spares every
+    tag anything allows. A role or option that allows the namespace's
+    other tags, so that they can be offered, would otherwise let them
+    through the answer: OpenLOCK unsupported would match the
+    magnetic+snap walls, which carry it too.
+    """
+    namespace = refinement["from_combination"]
+    kept = set(value.split(","))
+    spared = refinement.get("exclude", [])
+
+    def closed(tag: str) -> bool:
+        return (
+            tag.startswith(f"{namespace}|")
+            and tag not in kept
+            and not any(tag == s or tag.startswith(f"{s}|") for s in spared)
+        )
+
+    allow = [tag for tag in predicate.get("allow", []) if not closed(tag)]
+    return {**predicate, "allow": allow}
 
 
 def _refinement_predicate(refinement: dict, value: str, role_name: str) -> dict:
