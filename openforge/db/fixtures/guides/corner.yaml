@@ -242,10 +242,18 @@ steps:
         roles:
           left-wall:
             deny: ['connection|openforge']
-            allow: ['connection|openlock']
+            allow:
+              - 'connection|openlock'
+              - 'connection|openlock|unsupported'
+              - 'connection|magnetic'
+              - 'connection|magnetic|snap'
           right-wall:
             deny: ['connection|openforge']
-            allow: ['connection|openlock']
+            allow:
+              - 'connection|openlock'
+              - 'connection|openlock|unsupported'
+              - 'connection|magnetic'
+              - 'connection|magnetic|snap'
 
   - key: floor-print
     prompt: How should the floor print?
