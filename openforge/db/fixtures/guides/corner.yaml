@@ -405,6 +405,10 @@ roles:
     # corner do not weather identically. Second for the same reason as
     # the left wing's.
     prefer: ['size|width|2', 'texture|towne|broken_stucco-b']
+    # A wing with one clip bay faces its partner across the pillar, so
+    # this side takes the mirror wherever one is made. One with a bay
+    # along its whole length fits either side and has no mirror.
+    prefer_first: ['shape|option|mirror']
     avoid: ['decoration']
   pillar:
     title: Pillar
