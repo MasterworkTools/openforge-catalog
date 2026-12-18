@@ -1297,6 +1297,132 @@
     },
     {
         "file_metadata": {
+            "file": "dwarven_halls#floor,knotwork.1x1.magnetic+snap.stl",
+            "file_modified_at": "2026-12-09T18:28:34.480950",
+            "full_name": "tiles/dwarven_halls/floor/floor%knotwork/openlock+unsupported,magnetic+snap/dwarven_halls#floor,knotwork.1x1.magnetic+snap.stl",
+            "md5": "b5ade0e3e3af5cbd4c131efc8f54f33e",
+            "size": 2729884,
+            "storage_address": "https://objects.openforge.tools/models/b5ade0/b5ade0e3e3af5cbd4c131efc8f54f33e.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/b5ade0/b5ade0e3e3af5cbd4c131efc8f54f33e.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "component|knotwork",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|1",
+            "texture|dwarven_halls"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
             "file": "dwarven_halls#floor,knotwork.2x1.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:00.562752",
             "full_name": "tiles/dwarven_halls/floor/floor%knotwork/openlock+unsupported,magnetic+snap/dwarven_halls#floor,knotwork.2x1.openlock+unsupported,magnetic+snap.stl",
@@ -5483,6 +5609,131 @@
             "shape|square",
             "size|depth|4",
             "size|width|4",
+            "texture|dwarven_halls"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "dwarven_halls#floor.1x1.magnetic+snap.stl",
+            "file_modified_at": "2026-12-09T18:28:34.432555",
+            "full_name": "tiles/dwarven_halls/floor/floor/openlock+unsupported,magnetic+snap/dwarven_halls#floor.1x1.magnetic+snap.stl",
+            "md5": "e1a4ae779b6a43f6aa7de547d93d852a",
+            "size": 3046184,
+            "storage_address": "https://objects.openforge.tools/models/e1a4ae/e1a4ae779b6a43f6aa7de547d93d852a.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/e1a4ae/e1a4ae779b6a43f6aa7de547d93d852a.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|1",
             "texture|dwarven_halls"
         ],
         "type": "model"
