@@ -123,12 +123,6 @@ steps:
           right-wall:
             require: ['size|width|1.5']
             deny: ['shape|corner']
-          # A narrow wall sits off centre against the pillar, so the
-          # two bases are a handed pair rather than two of a kind.
-          wall-base:
-            deny: ['shape|option|mirror']
-          wall-base-right:
-            require: ['shape|option|mirror']
           pillar:
             deny: ['build|s2w']
           # The s2w corner base, which is the corner-shaped one. It does
@@ -461,6 +455,9 @@ roles:
       require: ['shape|base']
       deny_children: ['shape|base']
       allow: ['shape|base|wall']
+      # A narrow wall sits off centre against the pillar, so its bases
+      # are a handed pair: plain on the left, mirror on the right.
+      deny: ['shape|option|mirror']
     under: left-wall
     # Width only. A wall is a line along an edge: it has a width and no
     # depth, and its base is the same shape.
@@ -474,6 +471,7 @@ roles:
       require: ['shape|base']
       deny_children: ['shape|base']
       allow: ['shape|base|wall']
+    prefer: ['shape|option|mirror']
     under: right-wall
     match: ['size|width']
 
