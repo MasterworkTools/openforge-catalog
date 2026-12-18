@@ -7,6 +7,7 @@ from openforge.db.sql.tags import tag_search_blueprints
 from openforge.guides.resolve import (
     GuideSelectionError,
     _closest_offered,
+    _compose,
     _fallbacks,
     _is_fitting,
     _recommend,
@@ -1561,6 +1562,82 @@ def test_an_answer_that_sweeps_is_not_offered_as_a_chip(guide):
     # It is in force — the sweep and all — and it is not droppable.
     assert "connection|openlock" in wall["query"]["require"]
     assert wall["relaxable"] == []
+
+
+# A one-piece wall, as the wall, door and corner guides ask for it: the
+# role sweeps the connection namespace, and the option names every clip
+# a one-piece wall is printed with so the clips question can offer them.
+ONE_PIECE_WALL = {"require": ["shape|wall"], "deny_children": ["connection"]}
+ONE_PIECE = {
+    "roles": {
+        "wall": {
+            "allow": [
+                "connection|openlock",
+                "connection|openlock|unsupported",
+                "connection|magnetic",
+                "connection|magnetic|snap",
+            ]
+        }
+    }
+}
+WALL_CLIPS = {"key": "wall-clips", "role": "wall", "from_combination": "connection"}
+CLIPPED_WALLS = [
+    {
+        "id": "unsupported",
+        "tags": [
+            "shape|wall",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+        ],
+    },
+    {
+        "id": "snap",
+        "tags": [
+            "shape|wall",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+        ],
+    },
+]
+
+
+def test_a_combination_answer_stays_exact_whatever_the_role_allows():
+    """OpenLOCK unsupported does not get you the magnetic+snap wall.
+
+    The snap wall carries both OpenLOCK tags as well, so only the sweep
+    keeps it out, and the option allows the magnet tags past the sweep
+    so that the question can offer them. Answering has to close that
+    again.
+    """
+    unsupported = "connection|openlock,connection|openlock|unsupported"
+    predicate = _compose(
+        ONE_PIECE_WALL, [ONE_PIECE], [WALL_CLIPS], {"wall-clips": unsupported}, "wall"
+    )
+
+    found = _sweeping_finder(CLIPPED_WALLS)(predicate)
+
+    assert [p["id"] for p in found] == ["unsupported"]
+
+
+def test_the_clips_question_still_sees_every_clip_the_role_allows():
+    """Without its own answer, the predicate lets the snap wall through.
+
+    That is how the question comes to offer magnetic+snap at all.
+    """
+    predicate = _compose(
+        ONE_PIECE_WALL,
+        [ONE_PIECE],
+        [WALL_CLIPS],
+        {"wall-clips": "connection|openlock"},
+        "wall",
+        without="wall-clips",
+    )
+
+    found = _sweeping_finder(CLIPPED_WALLS)(predicate)
+
+    assert sorted(p["id"] for p in found) == ["snap", "unsupported"]
 
 
 def test_availability_is_worked_out_for_a_yes_no_question_too(guide):
