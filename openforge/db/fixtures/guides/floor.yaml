@@ -271,7 +271,10 @@ refinements:
       selected:
         floor-print:
           - single-piece
-    default: connection|openlock
+    default:
+      - value: connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported
+      - value: connection|magnetic,connection|magnetic|snap
+      - value: connection|openlock
     blurb: |
       A one-piece tile carries its own clip bays, so the choice is made on
       the tile rather than on a base under it. It is a narrower choice than
