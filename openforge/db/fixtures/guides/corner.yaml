@@ -123,12 +123,6 @@ steps:
           right-wall:
             require: ['size|width|1.5']
             deny: ['shape|corner']
-          # A narrow wall sits off centre against the pillar, so the
-          # two bases are a handed pair rather than two of a kind.
-          wall-base:
-            deny: ['shape|option|mirror']
-          wall-base-right:
-            require: ['shape|option|mirror']
           pillar:
             deny: ['build|s2w']
           # The s2w corner base, which is the corner-shaped one. It does
@@ -242,10 +236,18 @@ steps:
         roles:
           left-wall:
             deny: ['connection|openforge']
-            allow: ['connection|openlock']
+            allow:
+              - 'connection|openlock'
+              - 'connection|openlock|unsupported'
+              - 'connection|magnetic'
+              - 'connection|magnetic|snap'
           right-wall:
             deny: ['connection|openforge']
-            allow: ['connection|openlock']
+            allow:
+              - 'connection|openlock'
+              - 'connection|openlock|unsupported'
+              - 'connection|magnetic'
+              - 'connection|magnetic|snap'
 
   - key: floor-print
     prompt: How should the floor print?
@@ -403,6 +405,10 @@ roles:
     # corner do not weather identically. Second for the same reason as
     # the left wing's.
     prefer: ['size|width|2', 'texture|towne|broken_stucco-b']
+    # A wing with one clip bay faces its partner across the pillar, so
+    # this side takes the mirror wherever one is made. One with a bay
+    # along its whole length fits either side and has no mirror.
+    prefer_first: ['shape|option|mirror']
     avoid: ['decoration']
   pillar:
     title: Pillar
@@ -453,6 +459,9 @@ roles:
       require: ['shape|base']
       deny_children: ['shape|base']
       allow: ['shape|base|wall']
+      # A narrow wall sits off centre against the pillar, so its bases
+      # are a handed pair: plain on the left, mirror on the right.
+      deny: ['shape|option|mirror']
     under: left-wall
     # Width only. A wall is a line along an edge: it has a width and no
     # depth, and its base is the same shape.
@@ -466,6 +475,7 @@ roles:
       require: ['shape|base']
       deny_children: ['shape|base']
       allow: ['shape|base|wall']
+    prefer: ['shape|option|mirror']
     under: right-wall
     match: ['size|width']
 
@@ -594,3 +604,40 @@ refinements:
     exclude:
       - connection|magnetic|flex
       - connection|side
+
+  # A wall with its base built in is its own base, so it has the
+  # bases' question to answer. Both wings, because one answer is asked
+  # of the pair.
+  - key: wall-clips
+    role: '*'
+    browsable: true
+    except_roles:
+      - floor
+      - pillar
+      - floor-base
+      - wall-base
+      - wall-base-right
+    group: How do the pieces clip together?
+    prompt: The walls
+    when: {selected: {wall-print: [single-piece]}}
+    default: 'connection|openlock'
+    from_combination: connection
+    titles:
+      'connection|openlock': OpenLOCK
+      'connection|dragonlock': DragonLock
+      'connection|magnetic': Magnets
+    exclude: ['connection|side', 'connection|openforge']
+
+  - key: floor-clips
+    role: floor
+    browsable: true
+    group: How do the pieces clip together?
+    prompt: The floor
+    when: {selected: {floor-print: [single-piece]}}
+    default: 'connection|openlock'
+    from_combination: connection
+    titles:
+      'connection|openlock': OpenLOCK
+      'connection|dragonlock': DragonLock
+      'connection|magnetic': Magnets
+    exclude: ['connection|side', 'connection|openforge']

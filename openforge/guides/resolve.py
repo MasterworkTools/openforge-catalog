@@ -29,7 +29,8 @@ The three rules the design settled:
   no part and says so, rather than dropping out of the parts list.
 
 Cost: one candidate query per role, plus one more for each preferred
-tag that has to be dropped — at most `len(prefer) + 1` per role, each
+tag that has to be dropped — at most `len(prefer) + 1` per role, and
+twice that for each of `avoid` and `prefer_first` a role sets, each
 *returning* a single row. Each one still builds and sorts the whole
 matching set first, and `_query_tags_basics` emits a separate anti-join
 per denied tag, which `_compose` accumulates from the role, every
@@ -1512,7 +1513,11 @@ def _chosen_blueprint(pinned, inherited, predicate, role, find_candidates):
     if inherited is None:
         return None
     return _recommend(
-        predicate, role.get("prefer", []), find_candidates, role.get("avoid", [])
+        predicate,
+        role.get("prefer", []),
+        find_candidates,
+        role.get("avoid", []),
+        role.get("prefer_first", []),
     )
 
 
@@ -1774,14 +1779,46 @@ def _compose(
     predicates = [query]
     for option in chosen:
         predicates += _option_predicates(option, role_name)
-    predicates += [
-        _refinement_predicate(refinement, selections[refinement["key"]], role_name)
+    answered = [
+        refinement
         for refinement in refinements
         if refinement["key"] in selections
         and refinement["key"] != without
         and _reaches(refinement, role_name)
     ]
-    return _union(predicates)
+    predicates += [
+        _refinement_predicate(refinement, selections[refinement["key"]], role_name)
+        for refinement in answered
+    ]
+    composed = _union(predicates)
+    for refinement in answered:
+        if refinement.get("from_combination"):
+            composed = _exact(composed, refinement, selections[refinement["key"]])
+    return composed
+
+
+def _exact(predicate: dict, refinement: dict, value: str) -> dict:
+    """The predicate with an answered combination's namespace closed.
+
+    A combination is exact, and the sweep that makes it so spares every
+    tag anything allows. A role or option that allows the namespace's
+    other tags, so that they can be offered, would otherwise let them
+    through the answer: OpenLOCK unsupported would match the
+    magnetic+snap walls, which carry it too.
+    """
+    namespace = refinement["from_combination"]
+    kept = set(value.split(","))
+    spared = refinement.get("exclude", [])
+
+    def closed(tag: str) -> bool:
+        return (
+            tag.startswith(f"{namespace}|")
+            and tag not in kept
+            and not any(tag == s or tag.startswith(f"{s}|") for s in spared)
+        )
+
+    allow = [tag for tag in predicate.get("allow", []) if not closed(tag)]
+    return {**predicate, "allow": allow}
 
 
 def _refinement_predicate(refinement: dict, value: str, role_name: str) -> dict:
@@ -1828,7 +1865,11 @@ def _union(predicates: list[dict]) -> dict:
 
 
 def _recommend(
-    predicate: dict, prefer: list[str], find_candidates, avoid: list[str] = ()
+    predicate: dict,
+    prefer: list[str],
+    find_candidates,
+    avoid: list[str] = (),
+    first: list[str] = (),
 ):
     """The best candidate, or None when the query matches nothing.
 
@@ -1842,7 +1883,24 @@ def _recommend(
     again without. So a decorated floor stays one of the options — it
     matches the role — but is never the default while a plain one
     exists, even a plain one of the wrong texture.
+
+    `first` outranks both, and is not a ranking: a candidate carrying
+    all of it wins whenever one exists, and otherwise the search runs
+    as if it were not there. It is for the version of a piece that is
+    the only one that fits where one exists — the mirror of a one-bay
+    wing — so it must not cost the preferences behind it anything when
+    the piece has no such version.
     """
+    tiers = [_union([predicate, {"require": list(first)}])] if first else []
+    for tier in [*tiers, predicate]:
+        found = _recommend_within(tier, prefer, find_candidates, avoid)
+        if found is not None:
+            return found
+    return None
+
+
+def _recommend_within(predicate: dict, prefer: list[str], find_candidates, avoid):
+    """`_recommend` without `first`: avoid, then prefer from the end."""
     # `deny` is an exact-tag test and pieces carry the leaves
     # (`decoration|symbol|air`), so the subtree goes through the sweep.
     searches = [_union([predicate, {"deny_children": list(avoid)}])] if avoid else []

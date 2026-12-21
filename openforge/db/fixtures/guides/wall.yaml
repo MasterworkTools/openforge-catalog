@@ -171,14 +171,17 @@ steps:
           #
           # A wall with its base built in does not carry
           # connection|openforge, because that tag is the socket the
-          # separate base plugs into. It carries the clips instead: all
-          # 199 of them have connection|openlock, which the role's
-          # `deny_children: ['connection']` sweep refuses unless
-          # something says otherwise. Allowed rather than required so
+          # separate base plugs into. It carries its clips instead, which
+          # the role's `deny_children: ['connection']` sweep refuses
+          # unless each one is named here. Allowed rather than required so
           # that the connectors step can still narrow this further.
           wall:
             deny: ['connection|openforge']
-            allow: ['connection|openlock']
+            allow:
+              - 'connection|openlock'
+              - 'connection|openlock|unsupported'
+              - 'connection|magnetic'
+              - 'connection|magnetic|snap'
 
   - key: floor-print
     prompt: How should the floor print?

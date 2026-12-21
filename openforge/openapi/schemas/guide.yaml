@@ -418,6 +418,20 @@ $defs:
         items:
           type: string
           pattern: "^[^|]+(\\|[^|]+)*$"
+      prefer_first:
+        type: array
+        minItems: 1
+        maxItems: 2
+        description: >
+          Tags a candidate wins with whenever one carries them all, and
+          that are forgotten otherwise: not a ranking, so a piece with no
+          such version keeps every `prefer` it had. For the version of a
+          piece that is the only one that fits where it exists, such as
+          the mirror of a wing with one clip bay. Outranks `avoid` and
+          `prefer`, and doubles the queries a role can cost.
+        items:
+          type: string
+          pattern: "^[^|]+(\\|[^|]+)*$"
       position:
         type: integer
         minimum: 0

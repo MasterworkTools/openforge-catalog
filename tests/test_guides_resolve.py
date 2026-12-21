@@ -7,6 +7,7 @@ from openforge.db.sql.tags import tag_search_blueprints
 from openforge.guides.resolve import (
     GuideSelectionError,
     _closest_offered,
+    _compose,
     _fallbacks,
     _is_fitting,
     _recommend,
@@ -1563,6 +1564,82 @@ def test_an_answer_that_sweeps_is_not_offered_as_a_chip(guide):
     assert wall["relaxable"] == []
 
 
+# A one-piece wall, as the wall, door and corner guides ask for it: the
+# role sweeps the connection namespace, and the option names every clip
+# a one-piece wall is printed with so the clips question can offer them.
+ONE_PIECE_WALL = {"require": ["shape|wall"], "deny_children": ["connection"]}
+ONE_PIECE = {
+    "roles": {
+        "wall": {
+            "allow": [
+                "connection|openlock",
+                "connection|openlock|unsupported",
+                "connection|magnetic",
+                "connection|magnetic|snap",
+            ]
+        }
+    }
+}
+WALL_CLIPS = {"key": "wall-clips", "role": "wall", "from_combination": "connection"}
+CLIPPED_WALLS = [
+    {
+        "id": "unsupported",
+        "tags": [
+            "shape|wall",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+        ],
+    },
+    {
+        "id": "snap",
+        "tags": [
+            "shape|wall",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+        ],
+    },
+]
+
+
+def test_a_combination_answer_stays_exact_whatever_the_role_allows():
+    """OpenLOCK unsupported does not get you the magnetic+snap wall.
+
+    The snap wall carries both OpenLOCK tags as well, so only the sweep
+    keeps it out, and the option allows the magnet tags past the sweep
+    so that the question can offer them. Answering has to close that
+    again.
+    """
+    unsupported = "connection|openlock,connection|openlock|unsupported"
+    predicate = _compose(
+        ONE_PIECE_WALL, [ONE_PIECE], [WALL_CLIPS], {"wall-clips": unsupported}, "wall"
+    )
+
+    found = _sweeping_finder(CLIPPED_WALLS)(predicate)
+
+    assert [p["id"] for p in found] == ["unsupported"]
+
+
+def test_the_clips_question_still_sees_every_clip_the_role_allows():
+    """Without its own answer, the predicate lets the snap wall through.
+
+    That is how the question comes to offer magnetic+snap at all.
+    """
+    predicate = _compose(
+        ONE_PIECE_WALL,
+        [ONE_PIECE],
+        [WALL_CLIPS],
+        {"wall-clips": "connection|openlock"},
+        "wall",
+        without="wall-clips",
+    )
+
+    found = _sweeping_finder(CLIPPED_WALLS)(predicate)
+
+    assert sorted(p["id"] for p in found) == ["snap", "unsupported"]
+
+
 def test_availability_is_worked_out_for_a_yes_no_question_too(guide):
     """A toggle has two answers, and both can be impossible.
 
@@ -2317,6 +2394,102 @@ def test_avoid_falls_back_when_every_candidate_carries_it():
     )
 
     assert chosen["id"] == "knot"
+
+
+# A corner's right wing, as the corner guide asks for it: the shape
+# sweep refuses `shape|option|mirror` unless something names it.
+RIGHT_WING = {
+    "require": ["shape|wall"],
+    "deny_children": ["shape"],
+    "allow": ["shape|wall", "shape|square"],
+}
+
+
+def test_prefer_first_takes_the_mirror_of_a_one_bay_wing():
+    """A magnetic+snap BA wall has one OpenLOCK bay, on one half.
+
+    The two wings of an s2w corner face each other across the pillar,
+    so two of the same hand put their bays on opposite sides of the
+    floor's and cannot both clip. The right wing has to be the mirror
+    wherever a mirror is made, even though no preference can match.
+    """
+    pieces = [
+        {"id": "snap", "tags": ["shape|wall", "connection|magnetic|snap"]},
+        {
+            "id": "snap-mirror",
+            "tags": ["shape|wall", "shape|option|mirror", "connection|magnetic|snap"],
+        },
+    ]
+    find = _sweeping_finder(pieces)
+
+    plain = _recommend(RIGHT_WING, ["size|width|2"], find)
+    mirrored = _recommend(
+        RIGHT_WING, ["size|width|2"], find, first=["shape|option|mirror"]
+    )
+
+    assert plain["id"] == "snap"
+    assert mirrored["id"] == "snap-mirror"
+
+
+def test_prefer_first_costs_nothing_where_no_mirror_is_made():
+    """A plain OpenLOCK wall has bays along its whole length.
+
+    It fits either side of the pillar, so it is made in one hand only,
+    and asking for a mirror must not cost it the preferences behind
+    the mirror: the right wing of a towne corner keeps the other
+    broken stucco finish.
+    """
+    pieces = [
+        {"id": "a", "tags": ["shape|wall", "size|width|2", "texture|towne|stucco-a"]},
+        {"id": "b", "tags": ["shape|wall", "size|width|2", "texture|towne|stucco-b"]},
+    ]
+    chosen = _recommend(
+        RIGHT_WING,
+        ["size|width|2", "texture|towne|stucco-b"],
+        _sweeping_finder(pieces),
+        first=["shape|option|mirror"],
+    )
+
+    assert chosen["id"] == "b"
+
+
+def test_prefer_first_outranks_avoid():
+    """The piece that fits beats the piece that is merely plainer."""
+    pieces = [
+        {"id": "plain", "tags": ["shape|wall"]},
+        {
+            "id": "carved-mirror",
+            "tags": ["shape|wall", "shape|option|mirror", "decoration|symbol|air"],
+        },
+    ]
+    chosen = _recommend(
+        RIGHT_WING,
+        [],
+        _sweeping_finder(pieces),
+        ["decoration"],
+        ["shape|option|mirror"],
+    )
+
+    assert chosen["id"] == "carved-mirror"
+
+
+def test_a_roles_prefer_first_reaches_the_recommendation(guide):
+    """`prefer_first` in the guide document, not just in `_recommend`.
+
+    The finder orders wall 1 first, and only wall 2 carries
+    `connection|openforge`.
+    """
+    guide["roles"]["wall"]["prefer"] = []
+
+    def wall_1_first(predicate):
+        return sorted(_find_with_sweep(predicate), key=lambda b: b["id"] != "1")
+
+    plain = resolve(guide, {"method": "s2w-modular"}, wall_1_first)
+    assert parts_by_role(plain)["wall"]["blueprint"]["id"] == "1"
+
+    guide["roles"]["wall"]["prefer_first"] = ["connection|openforge"]
+    first = resolve(guide, {"method": "s2w-modular"}, wall_1_first)
+    assert parts_by_role(first)["wall"]["blueprint"]["id"] == "2"
 
 
 MIRROR_GUIDE = {
