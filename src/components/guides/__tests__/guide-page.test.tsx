@@ -1930,6 +1930,60 @@ describe('GuidePage', () => {
       expect(downloaded).toEqual([['/api/blueprints/bp-1/download']]);
     });
 
+    it('pictures an answer that has one, and drops a picture that fails', async () => {
+      visit('?guide=wall');
+      const [first, second] = RESOLVED.steps[0].options;
+      const pictured = {
+        ...RESOLVED,
+        steps: [
+          {
+            ...RESOLVED.steps[0],
+            options: [
+              { ...first, image: 'https://objects.openforge.tools/a.webp' },
+              second,
+            ],
+          },
+        ],
+      };
+      mockFetch((url) => (url.includes('/resolve') ? pictured : GUIDE_DOCUMENT));
+
+      const { container } = render(<GuidePage />);
+      const answer = await screen.findByRole('button', { name: 'Separate wall' });
+      const img = within(answer).getByRole('presentation', { hidden: true });
+      expect(img).toHaveAttribute('src', 'https://objects.openforge.tools/a.webp');
+      expect(container.querySelectorAll('button img')).toHaveLength(1);
+
+      fireEvent.error(img);
+
+      expect(container.querySelectorAll('button img')).toHaveLength(0);
+    });
+
+    it('pictures the answers of a reopened question', async () => {
+      visit('?guide=wall&method=separate-wall');
+      const [first, second] = RESOLVED.steps[0].options;
+      const pictured = {
+        ...RESOLVED_WITH_PARTS,
+        steps: [
+          {
+            ...RESOLVED_WITH_PARTS.steps[0],
+            options: [
+              first,
+              { ...second, image: 'https://objects.openforge.tools/b.webp' },
+            ],
+          },
+        ],
+      };
+      mockFetch((url) => (url.includes('/resolve') ? pictured : GUIDE_DOCUMENT));
+
+      render(<GuidePage />);
+      fireEvent.click(await screen.findByRole('button', { name: /Separate wall/ }));
+      const answer = await screen.findByRole('button', { name: 'Modular (s2w)' });
+
+      expect(
+        within(answer).getByRole('presentation', { hidden: true })
+      ).toHaveAttribute('src', 'https://objects.openforge.tools/b.webp');
+    });
+
     it('offers no download button when nothing resolved', async () => {
       visit('?guide=wall&method=separate-wall');
       const nothing = {
