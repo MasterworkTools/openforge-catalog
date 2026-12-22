@@ -90,6 +90,8 @@ const RESOLVED_WITH_PARTS: ResolvedGuide = {
       },
       relaxable: ['texture|dungeon_stone'],
       pinned: false,
+      optional: false,
+      left_out: false,
       blueprint: {
         id: 'bp-1',
         blueprint_name: 'a dungeon stone wall',
@@ -132,6 +134,8 @@ const RESOLVED_WITH_PARTS: ResolvedGuide = {
       query: { require: ['shape|base'] },
       relaxable: [],
       pinned: false,
+      optional: false,
+      left_out: false,
       blueprint: {
         id: 'bp-2',
         blueprint_name: 'a dungeon stone base',
@@ -172,6 +176,8 @@ const RESOLVED_WITH_PARTS: ResolvedGuide = {
       query: { require: ['shape|base'] },
       relaxable: [],
       pinned: false,
+      optional: false,
+      left_out: false,
       blueprint: null,
     },
   ],
@@ -4096,5 +4102,92 @@ describe('inspecting a part', () => {
     await screen.findByText('a dungeon stone wall');
 
     expect(screen.queryByTestId('part-modal')).not.toBeInTheDocument();
+  });
+});
+
+describe('an optional fitting', () => {
+  const shutters = (leftOut: boolean, found = true): ResolvedGuide => ({
+    ...RESOLVED_WITH_PARTS,
+    parts: [
+      ...RESOLVED_WITH_PARTS.parts,
+      {
+        role: 'wall.shutters',
+        title: 'shutters',
+        under: 'wall',
+        query: { require: ['interface|window_shutter'] },
+        relaxable: [],
+        pinned: false,
+        optional: true,
+        left_out: leftOut,
+        blueprint:
+          !found || leftOut
+            ? null
+          : {
+              id: 'bp-s',
+              blueprint_name: 'wooden shutters',
+              file_md5: 'sss',
+              storage_address: null,
+              tags: ['interface|window_shutter'],
+            },
+      },
+    ],
+  });
+
+  it('recommends the fitting and offers None', async () => {
+    visit('?guide=wall&method=separate-wall');
+    mockFetch((url) =>
+      url.includes('/resolve') ? shutters(false) : GUIDE_DOCUMENT
+    );
+
+    render(<GuidePage />);
+    await screen.findByText('wooden shutters');
+
+    expect(screen.getByRole('button', { name: 'Include' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'None' }));
+
+    await waitFor(() =>
+      expect(window.location.search).toContain('part.wall.shutters=none')
+    );
+  });
+
+  it('offers no choice when no fitting exists', async () => {
+    visit('?guide=wall&method=separate-wall');
+    mockFetch((url) =>
+      url.includes('/resolve') ? shutters(false, false) : GUIDE_DOCUMENT
+    );
+
+    render(<GuidePage />);
+    await screen.findByText('a dungeon stone wall');
+
+    expect(
+      screen.getAllByText('Nothing in the catalog matches this combination yet.')
+    ).toHaveLength(2);
+    expect(
+      screen.queryByRole('button', { name: 'None' })
+    ).not.toBeInTheDocument();
+  });
+
+  it('puts a left-out fitting back', async () => {
+    visit('?guide=wall&method=separate-wall&part.wall.shutters=none');
+    mockFetch((url) =>
+      url.includes('/resolve') ? shutters(true) : GUIDE_DOCUMENT
+    );
+
+    render(<GuidePage />);
+    const none = await screen.findByRole('button', { name: 'None' });
+
+    expect(none).toHaveAttribute('aria-pressed', 'true');
+    // Only the fixture's other empty part says it; a left-out one shows nothing.
+    expect(
+      screen.getAllByText('Nothing in the catalog matches this combination yet.')
+    ).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Include' }));
+
+    await waitFor(() =>
+      expect(window.location.search).not.toContain('part.wall.shutters')
+    );
   });
 });
