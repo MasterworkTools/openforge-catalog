@@ -3492,3 +3492,20 @@ def test_a_toggle_default_falls_back_for_the_part_it_can_fill(guide):
     locks = {r["key"]: r for r in resolved["refinements"]}["side-locks"]
     assert locks["recommended"] == "off"
     assert parts_by_role(resolved)["floor"]["blueprint"] is None
+
+
+def test_a_toggle_default_is_kept_when_the_fallback_only_moves_the_gap(guide):
+    """On fills the wall and empties the floor; off the other way round."""
+    guide = _locks_default(guide, {"require": ["shape|wall"]})
+    locks = guide["refinements"][1]
+    locks["role"] = "*"
+    locks["off_tags"] = {"require": ["shape|floor"]}
+
+    resolved = resolve(
+        guide,
+        {"method": "separate-wall", "texture": "texture|cave"},
+        find_candidates,
+    )
+
+    locks = {r["key"]: r for r in resolved["refinements"]}["side-locks"]
+    assert locks["recommended"] == "on"
