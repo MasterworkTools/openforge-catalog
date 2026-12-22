@@ -566,8 +566,10 @@ refinements:
       - left-wall
       - right-wall
       - pillar
+      - wall-base
+      - wall-base-right
     group: How do the pieces clip together?
-    prompt: The bases
+    prompt: The floor's base
     default: connection|magnetic,connection|openlock,connection|openlock|topless
     blurb: >
       Clips are how the bases join to each other, and this is a separate
@@ -605,6 +607,53 @@ refinements:
       - connection|magnetic|flex
       - connection|side
 
+  # The wall's base asks separately because a wall's clips and the
+  # floor's need not agree, but most builds want them to, so the
+  # recommendation is whatever the floor's base was given.
+  - key: wall-base-clips
+    role: '*'
+    except_roles: [floor, left-wall, right-wall, pillar, floor-base]
+    browsable: true
+    group: How do the pieces clip together?
+    prompt: The walls' bases
+    when: {selected: {wall-print: [with-base]}}
+    default:
+      - when: {selected: {base-clips: ['connection|dragonlock']}}
+        value: 'connection|dragonlock'
+      - when: {selected: {base-clips: ['connection|dragonlock,connection|magnetic']}}
+        value: 'connection|dragonlock,connection|magnetic'
+      - when: {selected: {base-clips: ['connection|dragonlock,connection|magnetic,connection|magnetic|snap']}}
+        value: 'connection|dragonlock,connection|magnetic,connection|magnetic|snap'
+      - when: {selected: {base-clips: ['connection|magnetic']}}
+        value: 'connection|magnetic'
+      - when: {selected: {base-clips: ['connection|magnetic,connection|magnetic|snap']}}
+        value: 'connection|magnetic,connection|magnetic|snap'
+      - when: {selected: {base-clips: ['connection|magnetic,connection|magnetic|snap,connection|openlock']}}
+        value: 'connection|magnetic,connection|magnetic|snap,connection|openlock'
+      - when: {selected: {base-clips: ['connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|topless']}}
+        value: 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|topless'
+      - when: {selected: {base-clips: ['connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported']}}
+        value: 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported'
+      - when: {selected: {base-clips: ['connection|magnetic,connection|openlock']}}
+        value: 'connection|magnetic,connection|openlock'
+      - when: {selected: {base-clips: ['connection|magnetic,connection|openlock,connection|openlock|topless']}}
+        value: 'connection|magnetic,connection|openlock,connection|openlock|topless'
+      - when: {selected: {base-clips: ['connection|magnetic,connection|openlock,connection|openlock|unsupported']}}
+        value: 'connection|magnetic,connection|openlock,connection|openlock|unsupported'
+      - when: {selected: {base-clips: ['connection|openlock']}}
+        value: 'connection|openlock'
+      - when: {selected: {base-clips: ['connection|openlock,connection|openlock|topless']}}
+        value: 'connection|openlock,connection|openlock|topless'
+      - when: {selected: {base-clips: ['connection|openlock,connection|openlock|unsupported']}}
+        value: 'connection|openlock,connection|openlock|unsupported'
+      - value: 'connection|magnetic,connection|openlock,connection|openlock|topless'
+    titles:
+      'connection|openlock': OpenLOCK
+      'connection|dragonlock': DragonLock
+      'connection|magnetic': Magnets
+    from_combination: connection
+    exclude: ['connection|magnetic|flex', 'connection|side']
+
   # A wall with its base built in is its own base, so it has the
   # bases' question to answer. Both wings, because one answer is asked
   # of the pair.
@@ -641,3 +690,29 @@ refinements:
       'connection|dragonlock': DragonLock
       'connection|magnetic': Magnets
     exclude: ['connection|side', 'connection|openforge']
+
+  # Only s2w has a floor base the wall stands on. A floor size with no
+  # wall-lock base falls back to the magnetic one.
+  - key: wall-locks
+    role: floor-base
+    group: How do the pieces clip together?
+    prompt: How does the wall attach to the floor?
+    on_title: Clips (wall locks)
+    off_title: Magnets
+    blurb: >
+      Wall-lock floors have OpenLOCK clip slots along the edge the wall
+      stands on, so the wall clips on with the same clips as the rest of
+      your build. Choose them when your walls use clips only. If your
+      walls use magnets, choose the magnetic floor; with magnets a 1.5"
+      corner needs a normal and a mirrored piece, with clips it needs
+      one.
+    when: {selected: {method: [s2w]}}
+    # DragonLock walls cannot use the OpenLOCK slots.
+    default:
+      - when: {selected: {wall-base-clips: ['connection|openlock', 'connection|openlock,connection|openlock|topless', 'connection|openlock,connection|openlock|unsupported']}}
+        value: 'on'
+      - when: {selected: {wall-clips: ['connection|openlock', 'connection|openlock,connection|openlock|topless', 'connection|openlock,connection|openlock|unsupported']}}
+        value: 'on'
+      - value: 'off'
+    on_tags: {require: ['shape|base|wall_locks']}
+    off_tags: {deny: ['shape|base|wall_locks']}
