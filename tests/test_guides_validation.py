@@ -161,6 +161,16 @@ def test_schema_error_names_the_offending_role(guide):
     assert "role 'wall'" in str(excinfo.value)
 
 
+def test_an_answer_picture_is_an_absolute_url(guide):
+    option = guide["steps"][0]["options"][0]
+    option["image"] = "https://objects.openforge.tools/guides/s2w.webp"
+    assert validate_guide_document(guide) is guide
+
+    option["image"] = "sets/dungeon_stone.s2w.wall.1.png"
+    with pytest.raises(ValueError):
+        validate_guide_document(guide)
+
+
 def test_a_refinement_is_a_namespace_pick_or_a_toggle_not_both(guide):
     guide["refinements"][0]["on_tags"] = {"require": ["texture|cave"]}
 

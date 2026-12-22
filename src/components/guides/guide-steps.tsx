@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import {
   GuideChoice,
   GuideRefinement,
@@ -242,6 +242,7 @@ function OpenStep({
           <Answer
             key={option.key}
             label={option.title}
+            image={option.image}
             chosen={inForce === option.key}
             recommended={step.recommended === option.key}
             // Recommended and in force only while nothing has been
@@ -321,6 +322,7 @@ function AnsweredStep({
             <Answer
               key={option.key}
               label={option.title}
+              image={option.image}
               chosen={inForce === option.key}
               recommended={step.recommended === option.key}
               onPick={() => {
@@ -394,6 +396,7 @@ function answerBorder(chosen: boolean, assumed?: boolean): string {
 function Answer({
   label,
   hint,
+  image,
   chosen,
   recommended,
   assumed,
@@ -402,6 +405,7 @@ function Answer({
   label: string;
   /** What this answer is, when the catalog has something to say. */
   hint?: string;
+  image?: string;
   chosen: boolean;
   /** Marked as the one to pick if you have no opinion. */
   recommended?: boolean;
@@ -417,6 +421,7 @@ function Answer({
       onClick={onPick}
       className={`border rounded p-3 text-left ${answerBorder(chosen, assumed)}`}
     >
+      {image && <AnswerImage src={image} />}
       {label}
       {recommended && (
         <span className="ml-2 text-xs font-normal text-blue-700">
@@ -424,6 +429,22 @@ function Answer({
         </span>
       )}
     </button>
+  );
+}
+
+/** Gone rather than a broken icon when the file is not on the host yet. */
+function AnswerImage({ src }: { src: string }) {
+  const [broken, setBroken] = useState(false);
+  if (broken) return null;
+  return (
+    <img
+      src={src}
+      // The label beside it already names the answer.
+      alt=""
+      loading="lazy"
+      className="mb-2 block aspect-square w-32 rounded object-cover bg-gray-100"
+      onError={() => setBroken(true)}
+    />
   );
 }
 
