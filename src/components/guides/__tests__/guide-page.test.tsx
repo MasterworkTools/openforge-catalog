@@ -1912,6 +1912,24 @@ describe('GuidePage', () => {
       ]);
     });
 
+    it('says to print a shared file twice, and downloads it once', async () => {
+      // A corner's two wings are often the same wall file.
+      visit('?guide=wall&method=separate-wall');
+      const wall = RESOLVED_WITH_PARTS.parts[0];
+      const twins = {
+        ...RESOLVED_WITH_PARTS,
+        parts: [wall, { ...wall, role: 'right-wing', title: 'Right wing' }],
+      };
+      mockFetch((url) => (url.includes('/resolve') ? twins : GUIDE_DOCUMENT));
+
+      render(<GuidePage />);
+      expect(await screen.findByText('Print 2')).toBeInTheDocument();
+      expect(screen.getByText('Same file as Wall')).toBeInTheDocument();
+      fireEvent.click(screen.getByText('Download the file'));
+
+      expect(downloaded).toEqual([['/api/blueprints/bp-1/download']]);
+    });
+
     it('offers no download button when nothing resolved', async () => {
       visit('?guide=wall&method=separate-wall');
       const nothing = {
