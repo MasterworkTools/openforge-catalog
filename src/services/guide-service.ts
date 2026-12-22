@@ -116,6 +116,9 @@ export interface GuideRefinement {
   /** Heading to file this question under, when it is not a main one. */
   group?: string;
   on_tags?: unknown;
+  /** A toggle's names for "on" and "off", when not "Yes" and "No". */
+  on_title?: string;
+  off_title?: string;
   /**
    * Choice tags, or "on"/"off", with no match; not offered at all.
    * Always present, as on a step.

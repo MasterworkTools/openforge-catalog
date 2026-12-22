@@ -1038,3 +1038,44 @@ def test_every_offered_texture_says_which_floor_it_wants():
                     f"one that repeats the fallback, so the choice is visible."
                 )
     assert checked, "found no clause-driven defaults to check"
+
+
+def _named_toggle():
+    return {
+        "key": "locks",
+        "role": "wall",
+        "prompt": "How does the wall attach to the floor?",
+        "on_tags": {"require": ["shape|base|wall_locks"]},
+        "on_title": "Clips (wall locks)",
+        "off_title": "Magnets",
+    }
+
+
+def test_a_toggle_names_its_answers(guide):
+    guide["refinements"].append(_named_toggle())
+    assert validate_guide_document(guide) is guide
+
+
+@pytest.mark.parametrize("field", ["on_title", "off_title"])
+@pytest.mark.parametrize(
+    "asked_from",
+    [{"from_namespace": "texture"}, {"from_combination": "connection"}],
+)
+def test_only_a_toggle_names_its_answers(guide, field, asked_from):
+    guide["refinements"][0] = {
+        "key": "q",
+        "role": "*",
+        "prompt": "Q",
+        **asked_from,
+        field: "Clips",
+    }
+    with pytest.raises(ValueError):
+        validate_guide_document(guide)
+
+
+@pytest.mark.parametrize("field", ["on_title", "off_title"])
+@pytest.mark.parametrize("title", ["", 1])
+def test_a_toggle_answer_name_is_words(guide, field, title):
+    guide["refinements"].append({**_named_toggle(), field: title})
+    with pytest.raises(ValueError):
+        validate_guide_document(guide)

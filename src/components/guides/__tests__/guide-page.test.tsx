@@ -2288,7 +2288,7 @@ describe('GuidePage', () => {
       });
 
       render(<GuidePage />);
-      const toggle = await screen.findByLabelText('Side locks');
+      const toggle = await screen.findByLabelText('Side locks: No');
 
       fireEvent.click(toggle);
       await waitFor(() =>
@@ -3939,10 +3939,44 @@ describe('inspecting a part', () => {
     expect(search).toContain('part.wall=chosen-md5');
   });
 
+  it('shows a toggle its recommendation, under its own names', async () => {
+    const named = (selected: string | null) => ({
+      ...RESOLVED_WITH_PARTS,
+      refinements: RESOLVED_WITH_PARTS.refinements.map((r) =>
+        r.key === 'side-locks'
+          ? {
+              ...r,
+              on_title: 'Clips (wall locks)',
+              off_title: 'Magnets',
+              recommended: 'on',
+              selected,
+            }
+          : r
+      ),
+    });
+    visit('?guide=wall&method=separate-wall');
+    mockFetch((url) =>
+      url.includes('/resolve')
+        ? named(url.includes('side-locks=off') ? 'off' : null)
+        : GUIDE_DOCUMENT
+    );
+
+    render(<GuidePage />);
+    const toggle = await screen.findByRole('button', { name: /Side locks/ });
+    expect(toggle.textContent).toContain('Clips (wall locks)');
+    expect(toggle.textContent).toContain('Recommended');
+    expect(toggle).toHaveAttribute('aria-pressed', 'true');
+
+    fireEvent.click(toggle);
+    expect(window.location.search).toContain('side-locks=off');
+    await waitFor(() =>
+      expect(
+        screen.getByRole('button', { name: /Side locks/ }).textContent
+      ).toBe('Magnets')
+    );
+  });
+
   it('reads a toggle answer as words, not as machinery', async () => {
-    // A settled toggle folds to "Yes"/"No". Both arms of that were
-    // extracted into `answerLabel` and neither was covered before or
-    // after — restoring the raw "on"/"off" passed the suite.
     visit('?guide=wall&method=separate-wall&side-locks=on');
     mockFetch((url) =>
       url.includes('/resolve')

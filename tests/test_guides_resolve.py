@@ -3382,3 +3382,169 @@ def test_a_pin_on_a_role_that_offers_no_slots_is_still_refused():
         )
 
     assert "part.base.handle" in str(excinfo.value)
+
+
+def _locks_default(guide, on_tags):
+    """Side locks defaulted on, falling back to off."""
+    locks = guide["refinements"][1]
+    locks["on_tags"] = on_tags
+    locks["default"] = [{"value": "on"}, {"value": "off"}]
+    guide["steps"][1]["when"] = {"selected": {"method": ["nonesuch"]}}
+    return guide
+
+
+def test_a_toggle_default_that_empties_a_part_falls_back(guide):
+    """A wall-lock base where the size has one, the magnetic base
+    where it has none."""
+    guide = _locks_default(guide, {"require": ["connection|side|nonesuch"]})
+
+    resolved = resolve(
+        guide,
+        {"method": "separate-wall", "texture": "texture|dungeon_stone"},
+        find_candidates,
+    )
+
+    locks = {r["key"]: r for r in resolved["refinements"]}["side-locks"]
+    assert locks["recommended"] == "off"
+    assert parts_by_role(resolved)["wall"]["blueprint"]["id"] == "6"
+
+
+def test_a_toggle_default_that_holds_is_kept(guide):
+    guide = _locks_default(guide, {"require": ["connection|side|openlock"]})
+
+    resolved = resolve(
+        guide,
+        {"method": "separate-wall", "texture": "texture|dungeon_stone"},
+        find_candidates,
+    )
+
+    locks = {r["key"]: r for r in resolved["refinements"]}["side-locks"]
+    assert locks["recommended"] == "on"
+    assert parts_by_role(resolved)["wall"]["blueprint"]["id"] == "5"
+
+
+def test_a_toggle_answer_they_sent_is_not_swapped(guide):
+    guide = _locks_default(guide, {"require": ["connection|side|nonesuch"]})
+
+    resolved = resolve(
+        guide, {"method": "separate-wall", "side-locks": "on"}, find_candidates
+    )
+
+    assert parts_by_role(resolved)["wall"]["blueprint"] is None
+
+
+def test_availability_judges_a_toggle_default_as_the_resolution_would(guide):
+    """The 2x1 floor in miniature: no wall-lock base at that size, so
+    the default falls back, and the branch must not be hidden for it."""
+    guide = _locks_default(guide, {"require": ["connection|side|nonesuch"]})
+    del guide["refinements"][1]["off_tags"]
+
+    resolved = resolve(guide, {}, find_candidates, exists=find_exists)
+
+    method = {s["key"]: s for s in resolved["steps"]}["method"]
+    assert method["unavailable"] == []
+
+
+def test_a_toggle_default_is_kept_when_something_else_emptied_the_part(guide):
+    guide = _locks_default(guide, {"require": ["connection|side|openlock"]})
+
+    resolved = resolve(
+        guide,
+        {"method": "separate-wall", "texture": "texture|nonesuch"},
+        find_candidates,
+    )
+
+    locks = {r["key"]: r for r in resolved["refinements"]}["side-locks"]
+    assert locks["recommended"] == "on"
+
+
+def test_a_toggle_default_with_nothing_to_fall_back_to_is_kept(guide):
+    guide = _locks_default(guide, {"require": ["connection|side|nonesuch"]})
+    guide["refinements"][1]["default"] = "on"
+
+    resolved = resolve(
+        guide,
+        {"method": "separate-wall", "texture": "texture|dungeon_stone"},
+        find_candidates,
+    )
+
+    locks = {r["key"]: r for r in resolved["refinements"]}["side-locks"]
+    assert locks["recommended"] == "on"
+    assert parts_by_role(resolved)["wall"]["blueprint"] is None
+    # The resolution keeps it, so the sweep must not leave it out.
+    unasked = resolve(guide, {}, find_candidates, exists=find_exists)
+    method = {s["key"]: s for s in unasked["steps"]}["method"]
+    assert "separate-wall" in method["unavailable"]
+
+
+def test_a_toggle_default_falls_back_for_the_part_it_can_fill(guide):
+    """The floor is empty for the texture's sake and the wall for the
+    toggle's; the fallback mends the wall, so it is the better advice."""
+    guide = _locks_default(guide, {"require": ["connection|side|nonesuch"]})
+    guide["refinements"][1]["role"] = "*"
+
+    resolved = resolve(
+        guide,
+        {"method": "separate-wall", "texture": "texture|dungeon_stone"},
+        find_candidates,
+    )
+
+    locks = {r["key"]: r for r in resolved["refinements"]}["side-locks"]
+    assert locks["recommended"] == "off"
+    assert parts_by_role(resolved)["floor"]["blueprint"] is None
+
+
+def test_a_toggle_default_is_kept_when_the_fallback_only_moves_the_gap(guide):
+    """On fills the wall and empties the floor; off the other way round."""
+    guide = _locks_default(guide, {"require": ["shape|wall"]})
+    locks = guide["refinements"][1]
+    locks["role"] = "*"
+    locks["off_tags"] = {"require": ["shape|floor"]}
+
+    resolved = resolve(
+        guide,
+        {"method": "separate-wall", "texture": "texture|cave"},
+        find_candidates,
+    )
+
+    locks = {r["key"]: r for r in resolved["refinements"]}["side-locks"]
+    assert locks["recommended"] == "on"
+
+
+def test_a_toggle_default_is_kept_when_the_fallback_empties_more(guide):
+    """On empties only the floor; off empties the wall too."""
+    guide = _locks_default(guide, {"require": ["shape|wall"]})
+    locks = guide["refinements"][1]
+    locks["role"] = "*"
+    locks["off_tags"] = {"require": ["connection|side|nonesuch"]}
+
+    resolved = resolve(
+        guide,
+        {"method": "separate-wall", "texture": "texture|dungeon_stone"},
+        find_candidates,
+    )
+
+    locks = {r["key"]: r for r in resolved["refinements"]}["side-locks"]
+    assert locks["recommended"] == "on"
+
+
+def test_a_toggle_falls_back_to_a_wall_whose_fittings_are_missing():
+    """The fittings arrive with the wall the fallback finds, and are not
+    the toggle's to count."""
+    guide = copy.deepcopy(SLOT_GUIDE)
+    guide["refinements"] = [
+        {
+            "key": "locks",
+            "role": "wall",
+            "prompt": "Wall locks?",
+            "on_tags": {"require": ["connection|nonesuch"]},
+            "default": [{"value": "on"}, {"value": "off"}],
+        }
+    ]
+    wall = _wall("a rectangular wall", "door", "lintel")
+
+    resolved = resolve(guide, {"method": "separate"}, matching_finder([wall, BASE]))
+
+    locks = {r["key"]: r for r in resolved["refinements"]}["locks"]
+    assert locks["recommended"] == "off"
+    assert parts_by_role(resolved)["wall.door"]["blueprint"] is None
