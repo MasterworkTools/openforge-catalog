@@ -53,10 +53,7 @@ properties:
 
       Absolute, because production and staging share the object bucket:
       one URL describes the object for both environments, so there is no
-      host to resolve per environment. Unlike the option-level `image`
-      beside it, which was authored as a relative path and is still
-      rendered nowhere; when those are finally shown the two should be
-      made to agree.
+      host to resolve per environment.
   steps:
     type: array
     minItems: 1
@@ -311,12 +308,10 @@ $defs:
           pattern: "^https://"
       image:
         type: string
+        format: uri
+        pattern: "^https://"
         description: >
-          Path to an illustration, relative to the image host. Authored
-          for the three wall methods and not rendered anywhere yet —
-          the explainer shows prose. Kept because the paths are real
-          and the intent is to show them; a reviewer will otherwise
-          keep reporting it as an orphan.
+          Absolute for the same reason as `hero_image`.
       views:
         type: object
         minProperties: 1
@@ -569,12 +564,16 @@ $defs:
           anyOf:
             - {required: [on_tags]}
             - {required: [off_tags]}
+            - {required: [on_title]}
+            - {required: [off_title]}
             - {required: [from_combination]}
       - required: [from_combination]
         not:
           anyOf:
             - {required: [on_tags]}
             - {required: [off_tags]}
+            - {required: [on_title]}
+            - {required: [off_title]}
             - {required: [from_namespace]}
       - required: [on_tags]
         not:
@@ -755,3 +754,11 @@ $defs:
         $ref: "#/$defs/predicate"
       off_tags:
         $ref: "#/$defs/predicate"
+      on_title:
+        type: string
+        minLength: 1
+        description: What a toggle's "on" is called, when "Yes" is not it.
+      off_title:
+        type: string
+        minLength: 1
+        description: What a toggle's "off" is called, when "No" is not it.

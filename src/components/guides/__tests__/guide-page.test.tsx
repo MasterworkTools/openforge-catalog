@@ -1912,6 +1912,78 @@ describe('GuidePage', () => {
       ]);
     });
 
+    it('says to print a shared file twice, and downloads it once', async () => {
+      // A corner's two wings are often the same wall file.
+      visit('?guide=wall&method=separate-wall');
+      const wall = RESOLVED_WITH_PARTS.parts[0];
+      const twins = {
+        ...RESOLVED_WITH_PARTS,
+        parts: [wall, { ...wall, role: 'right-wing', title: 'Right wing' }],
+      };
+      mockFetch((url) => (url.includes('/resolve') ? twins : GUIDE_DOCUMENT));
+
+      render(<GuidePage />);
+      expect(await screen.findByText('Print 2')).toBeInTheDocument();
+      expect(screen.getByText('Same file as Wall')).toBeInTheDocument();
+      fireEvent.click(screen.getByText('Download the file'));
+
+      expect(downloaded).toEqual([['/api/blueprints/bp-1/download']]);
+    });
+
+    it('pictures an answer that has one, and drops a picture that fails', async () => {
+      visit('?guide=wall');
+      const [first, second] = RESOLVED.steps[0].options;
+      const pictured = {
+        ...RESOLVED,
+        steps: [
+          {
+            ...RESOLVED.steps[0],
+            options: [
+              { ...first, image: 'https://objects.openforge.tools/a.webp' },
+              second,
+            ],
+          },
+        ],
+      };
+      mockFetch((url) => (url.includes('/resolve') ? pictured : GUIDE_DOCUMENT));
+
+      const { container } = render(<GuidePage />);
+      const answer = await screen.findByRole('button', { name: 'Separate wall' });
+      const img = within(answer).getByRole('presentation', { hidden: true });
+      expect(img).toHaveAttribute('src', 'https://objects.openforge.tools/a.webp');
+      expect(container.querySelectorAll('button img')).toHaveLength(1);
+
+      fireEvent.error(img);
+
+      expect(container.querySelectorAll('button img')).toHaveLength(0);
+    });
+
+    it('pictures the answers of a reopened question', async () => {
+      visit('?guide=wall&method=separate-wall');
+      const [first, second] = RESOLVED.steps[0].options;
+      const pictured = {
+        ...RESOLVED_WITH_PARTS,
+        steps: [
+          {
+            ...RESOLVED_WITH_PARTS.steps[0],
+            options: [
+              first,
+              { ...second, image: 'https://objects.openforge.tools/b.webp' },
+            ],
+          },
+        ],
+      };
+      mockFetch((url) => (url.includes('/resolve') ? pictured : GUIDE_DOCUMENT));
+
+      render(<GuidePage />);
+      fireEvent.click(await screen.findByRole('button', { name: /Separate wall/ }));
+      const answer = await screen.findByRole('button', { name: 'Modular (s2w)' });
+
+      expect(
+        within(answer).getByRole('presentation', { hidden: true })
+      ).toHaveAttribute('src', 'https://objects.openforge.tools/b.webp');
+    });
+
     it('offers no download button when nothing resolved', async () => {
       visit('?guide=wall&method=separate-wall');
       const nothing = {
@@ -2216,7 +2288,7 @@ describe('GuidePage', () => {
       });
 
       render(<GuidePage />);
-      const toggle = await screen.findByLabelText('Side locks');
+      const toggle = await screen.findByLabelText('Side locks: No');
 
       fireEvent.click(toggle);
       await waitFor(() =>
@@ -3867,10 +3939,44 @@ describe('inspecting a part', () => {
     expect(search).toContain('part.wall=chosen-md5');
   });
 
+  it('shows a toggle its recommendation, under its own names', async () => {
+    const named = (selected: string | null) => ({
+      ...RESOLVED_WITH_PARTS,
+      refinements: RESOLVED_WITH_PARTS.refinements.map((r) =>
+        r.key === 'side-locks'
+          ? {
+              ...r,
+              on_title: 'Clips (wall locks)',
+              off_title: 'Magnets',
+              recommended: 'on',
+              selected,
+            }
+          : r
+      ),
+    });
+    visit('?guide=wall&method=separate-wall');
+    mockFetch((url) =>
+      url.includes('/resolve')
+        ? named(url.includes('side-locks=off') ? 'off' : null)
+        : GUIDE_DOCUMENT
+    );
+
+    render(<GuidePage />);
+    const toggle = await screen.findByRole('button', { name: /Side locks/ });
+    expect(toggle.textContent).toContain('Clips (wall locks)');
+    expect(toggle.textContent).toContain('Recommended');
+    expect(toggle).toHaveAttribute('aria-pressed', 'true');
+
+    fireEvent.click(toggle);
+    expect(window.location.search).toContain('side-locks=off');
+    await waitFor(() =>
+      expect(
+        screen.getByRole('button', { name: /Side locks/ }).textContent
+      ).toBe('Magnets')
+    );
+  });
+
   it('reads a toggle answer as words, not as machinery', async () => {
-    // A settled toggle folds to "Yes"/"No". Both arms of that were
-    // extracted into `answerLabel` and neither was covered before or
-    // after — restoring the raw "on"/"off" passed the suite.
     visit('?guide=wall&method=separate-wall&side-locks=on');
     mockFetch((url) =>
       url.includes('/resolve')

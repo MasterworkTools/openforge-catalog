@@ -219,7 +219,25 @@ def resolve(
     # question does not offer empties the roles it decides, against an
     # answer nobody was shown. The parts are recomputed because they
     # were built from the answer being replaced.
-    instead = _unofferable(assumed, selections, derived, _fallbacks(document, assumed))
+    fallbacks = _fallbacks(document, assumed)
+    instead = {
+        **_unofferable(assumed, selections, derived, fallbacks),
+        **_emptying_toggle_defaults(
+            refinements,
+            assumed,
+            selections,
+            parts,
+            fallbacks,
+            lambda answers: _parts(
+                document,
+                chosen,
+                refinements,
+                answers,
+                find_candidates,
+                find_pinned,
+            ),
+        ),
+    }
     if instead:
         # The whole pass again rather than patching the pieces of it.
         # A corrected answer is an answer like any other, so the
@@ -389,6 +407,45 @@ def _unofferable(
         if instead is None:
             instead = _closest_offered(assumed[key], choices)
         if instead is not None:
+            fixed[key] = instead
+    return fixed
+
+
+def _emptying_toggle_defaults(
+    refinements: list,
+    assumed: dict,
+    selections: dict,
+    parts: list,
+    fallbacks: dict,
+    compose,
+) -> dict:
+    """Assumed toggle answers that leave a part they reach with nothing,
+    each with the next default clause to take instead, if that leaves
+    fewer of those parts empty.
+
+    The toggle's counterpart of `_unofferable`: a toggle offers both
+    answers everywhere, so the catalog says the default cannot be had
+    only by emptying a part. Composed again to be sure, because the
+    part may be empty for some other answer's sake. Only the parts it
+    reaches are counted: a fallback wall can bring fittings of its own.
+    """
+    fixed = {}
+    for refinement in refinements:
+        key = refinement["key"]
+        if "on_tags" not in refinement or key in selections or key not in assumed:
+            continue
+
+        def gaps(composed: list, refinement=refinement) -> int:
+            return sum(
+                p["blueprint"] is None and _reaches(refinement, p["role"])
+                for p in composed
+            )
+
+        before = gaps(parts)
+        if not before:
+            continue
+        instead = next((v for v in fallbacks.get(key, []) if v != assumed[key]), None)
+        if instead is not None and gaps(compose({**assumed, key: instead})) < before:
             fixed[key] = instead
     return fixed
 
@@ -604,10 +661,11 @@ def _unavailable(
             # against a build the page can never show — which reported
             # live answers dead and hid them. Re-deriving from what the
             # person sent is what clicking the answer would really do.
-            if_taken, _ = _with_defaults(document, {**sent, question: value})
+            clicked = {**sent, question: value}
+            if_taken, _ = _with_defaults(document, clicked)
             role = _first_empty_role(
                 document,
-                if_taken,
+                _without_derived_defaults(document, if_taken, clicked),
                 baseline,
                 cache,
                 find_candidates,
@@ -715,7 +773,8 @@ def _blame(
         # — overlaying `question` afterwards would compute the chain
         # from the answer being replaced and default a later question
         # for the wrong branch.
-        hypothetical, _ = _with_defaults(document, {**without, question: value})
+        clicked = {**without, question: value}
+        hypothetical, _ = _with_defaults(document, clicked)
         # Only a removal that still builds the same parts is evidence.
         # Dropping the method unbuilds everything, and a question about
         # no parts is satisfied by any answer — so without this the
@@ -735,7 +794,14 @@ def _blame(
         # recommendation that replaces `other` is one.
         if not set(would_answer) - {other} <= set(answered_after):
             continue
-        if _holds(document, hypothetical, baseline, cache, find_candidates, held):
+        if _holds(
+            document,
+            _without_derived_defaults(document, hypothetical, clicked),
+            baseline,
+            cache,
+            find_candidates,
+            held,
+        ):
             return other
     return None
 
@@ -764,6 +830,27 @@ def _holds(
         _first_empty_role(document, selections, baseline, cache, find_candidates, held)
         is None
     )
+
+
+def _without_derived_defaults(document: dict, assumed: dict, sent: dict) -> dict:
+    """`assumed` minus the defaulted answers the resolution may swap.
+
+    A derived question's default is swapped for an answer the build
+    offers (`_unofferable`), a toggle's clause-list default for its next
+    clause (`_emptying_toggle_defaults`), and the sweep cannot tell
+    when. Left unanswered, the question narrows nothing, which is the
+    optimistic side.
+    """
+    derived = {
+        r["key"]
+        for r in document.get("refinements", [])
+        if (
+            (r.get("from_namespace") or r.get("from_combination"))
+            and not r.get("choices")
+        )
+        or ("on_tags" in r and isinstance(r.get("default"), list))
+    }
+    return {k: v for k, v in assumed.items() if k in sent or k not in derived}
 
 
 def _first_empty_role(

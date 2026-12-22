@@ -128,9 +128,15 @@ export function GuideParts({
     turned.current = false;
   }, []);
 
-  const urls = parts.flatMap((part) =>
-    part.blueprint ? [downloadUrl(part.blueprint.id)] : []
-  );
+  // A corner's two wings can be the same file: download it once.
+  const urls = [
+    ...new Set(
+      parts.flatMap((part) =>
+        part.blueprint ? [downloadUrl(part.blueprint.id)] : []
+      )
+    ),
+  ];
+  const repeats = repeatsOf(parts);
   // Re-read every render, so the dialog describes the resolution on
   // screen rather than the one it was opened on.
   const inspected = parts.find((part) => part.role === inspecting) ?? null;
@@ -162,6 +168,7 @@ export function GuideParts({
                   part={part}
                   view={view}
                   options={options?.[part.role]}
+                  repeat={repeats.get(part.role)}
                   onInspect={onInspect}
                   pinned={pinnedRoles.includes(part.role)}
                   onUndo={
@@ -281,10 +288,33 @@ function stacks(parts: GuidePart[]): GuidePart[][] {
   return [...piles.values()];
 }
 
+/**
+ * For each part whose file another part also uses: how many to print
+ * on the first of them, and which part it copies on the rest.
+ */
+function repeatsOf(parts: GuidePart[]): Map<string, Repeat> {
+  const byFile = new Map<string, GuidePart[]>();
+  for (const part of parts) {
+    if (!part.blueprint) continue;
+    const same = byFile.get(part.blueprint.id) ?? [];
+    byFile.set(part.blueprint.id, [...same, part]);
+  }
+  const repeats = new Map<string, Repeat>();
+  for (const [first, ...rest] of byFile.values()) {
+    if (rest.length === 0) continue;
+    repeats.set(first.role, { copies: rest.length + 1 });
+    for (const part of rest) repeats.set(part.role, { sameAs: first.title });
+  }
+  return repeats;
+}
+
+type Repeat = { copies: number } | { sameAs: string };
+
 function Part({
   part,
   view,
   options,
+  repeat,
   onInspect,
   pinned,
   onUndo,
@@ -293,6 +323,8 @@ function Part({
   view: string;
   /** How many pieces this role could have been, when it is known. */
   options?: number;
+  /** Set when another part in the list uses the same file. */
+  repeat?: Repeat;
   /** Opens the catalog dialog on this part's role. */
   onInspect: (role: string) => void;
   /** Has a hand-picked part, per `admissions()`. */
@@ -329,6 +361,13 @@ function Part({
         <GuideSprite blueprint={part.blueprint} view={viewFor(part, view)} />
       </button>
       <div className="mt-2 font-semibold">{part.title}</div>
+      {repeat && (
+        <div className="text-sm text-gray-700">
+          {'copies' in repeat
+            ? `Print ${repeat.copies}`
+            : `Same file as ${repeat.sameAs}`}
+        </div>
+      )}
       {/* Why changing a texture leaves this piece alone. */}
       {pinned && (
         <div className="text-xs text-blue-700 flex items-center gap-2">

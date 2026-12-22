@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import {
   GuideChoice,
   GuideRefinement,
@@ -242,6 +242,7 @@ function OpenStep({
           <Answer
             key={option.key}
             label={option.title}
+            image={option.image}
             chosen={inForce === option.key}
             recommended={step.recommended === option.key}
             // Recommended and in force only while nothing has been
@@ -321,6 +322,7 @@ function AnsweredStep({
             <Answer
               key={option.key}
               label={option.title}
+              image={option.image}
               chosen={inForce === option.key}
               recommended={step.recommended === option.key}
               onPick={() => {
@@ -394,6 +396,7 @@ function answerBorder(chosen: boolean, assumed?: boolean): string {
 function Answer({
   label,
   hint,
+  image,
   chosen,
   recommended,
   assumed,
@@ -402,6 +405,7 @@ function Answer({
   label: string;
   /** What this answer is, when the catalog has something to say. */
   hint?: string;
+  image?: string;
   chosen: boolean;
   /** Marked as the one to pick if you have no opinion. */
   recommended?: boolean;
@@ -417,6 +421,7 @@ function Answer({
       onClick={onPick}
       className={`border rounded p-3 text-left ${answerBorder(chosen, assumed)}`}
     >
+      {image && <AnswerImage key={image} src={image} />}
       {label}
       {recommended && (
         <span className="ml-2 text-xs font-normal text-blue-700">
@@ -424,6 +429,21 @@ function Answer({
         </span>
       )}
     </button>
+  );
+}
+
+/** Gone rather than a broken icon when the file is not on the host yet. */
+function AnswerImage({ src }: { src: string }) {
+  const [broken, setBroken] = useState(false);
+  if (broken) return null;
+  return (
+    <img
+      src={src}
+      alt=""
+      loading="lazy"
+      className="mb-2 block aspect-square w-32 rounded object-cover bg-gray-100"
+      onError={() => setBroken(true)}
+    />
   );
 }
 
@@ -735,18 +755,14 @@ function RefinementGroup({
 /**
  * What a settled refinement reads as, folded to one line.
  *
- * Three kinds of answer arrive here: a choice from a list, which
- * carries its own label; a toggle, whose "on"/"off" is machinery
- * rather than words; and a raw tag from the open namespace box, which
- * is the best there is until that box is retired.
+ * A choice from a list carries its own label; a raw tag from the open
+ * namespace box is the best there is until that box is retired.
  */
 function answerLabel(
   refinement: GuideRefinement,
   chosen: GuideChoice | undefined
 ): string {
   if (chosen) return labelFor(chosen);
-  if (refinement.selected === 'on') return 'Yes';
-  if (refinement.selected === 'off') return 'No';
   return refinement.selected ?? '';
 }
 
@@ -927,17 +943,21 @@ function Toggle({
   why?: MissingReason;
   onSelect: (key: string, value: string | null) => void;
 }) {
-  // Unanswered means no, so it is drawn as answered: a yes/no question
-  // with no answer yet still has one. A question the catalog cannot
-  // answer yes to is dropped by the caller rather than shown as a no
-  // nobody can change.
-  const on = inForce === 'on';
+  // Unanswered means the recommendation, or no, so it is drawn as
+  // answered: a yes/no question with no answer yet still has one. A
+  // question the catalog cannot answer yes to is dropped by the caller
+  // rather than shown as a no nobody can change.
+  const value = inForce ?? refinement.recommended ?? 'off';
+  const on = value === 'on';
+  const title = on
+    ? (refinement.on_title ?? 'Yes')
+    : (refinement.off_title ?? 'No');
   return (
     <div>
       <button
         type="button"
         aria-pressed={on}
-        aria-label={showPrompt ? undefined : refinement.prompt}
+        aria-label={showPrompt ? undefined : `${refinement.prompt}: ${title}`}
         onClick={() => onSelect(refinement.key, on ? 'off' : 'on')}
         className="w-full text-left rounded border border-gray-200 px-3 py-2 hover:border-gray-400"
       >
@@ -946,7 +966,14 @@ function Toggle({
             {refinement.prompt}
           </span>
         )}
-        <span className="block font-semibold">{on ? 'Yes' : 'No'}</span>
+        <span className="block font-semibold">
+          {title}
+          {value === refinement.recommended && (
+            <span className="ml-2 text-xs font-normal text-blue-700">
+              Recommended
+            </span>
+          )}
+        </span>
       </button>
       {why && <DeadAnswer why={why} />}
     </div>
