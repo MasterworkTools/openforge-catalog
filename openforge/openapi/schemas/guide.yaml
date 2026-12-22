@@ -311,8 +311,7 @@ $defs:
         format: uri
         pattern: "^https://"
         description: >
-          A picture of this answer, drawn beside its title. Absolute
-          for the same reason as `hero_image`.
+          Absolute for the same reason as `hero_image`.
       views:
         type: object
         minProperties: 1

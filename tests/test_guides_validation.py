@@ -166,9 +166,13 @@ def test_an_answer_picture_is_an_absolute_url(guide):
     option["image"] = "https://objects.openforge.tools/guides/s2w.webp"
     assert validate_guide_document(guide) is guide
 
-    option["image"] = "sets/dungeon_stone.s2w.wall.1.png"
-    with pytest.raises(ValueError):
-        validate_guide_document(guide)
+    for image in [
+        "sets/dungeon_stone.s2w.wall.1.png",
+        "http://objects.openforge.tools/guides/s2w.webp",
+    ]:
+        option["image"] = image
+        with pytest.raises(ValueError):
+            validate_guide_document(guide)
 
 
 def test_a_refinement_is_a_namespace_pick_or_a_toggle_not_both(guide):

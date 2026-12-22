@@ -421,7 +421,7 @@ function Answer({
       onClick={onPick}
       className={`border rounded p-3 text-left ${answerBorder(chosen, assumed)}`}
     >
-      {image && <AnswerImage src={image} />}
+      {image && <AnswerImage key={image} src={image} />}
       {label}
       {recommended && (
         <span className="ml-2 text-xs font-normal text-blue-700">
@@ -439,7 +439,6 @@ function AnswerImage({ src }: { src: string }) {
   return (
     <img
       src={src}
-      // The label beside it already names the answer.
       alt=""
       loading="lazy"
       className="mb-2 block aspect-square w-32 rounded object-cover bg-gray-100"
