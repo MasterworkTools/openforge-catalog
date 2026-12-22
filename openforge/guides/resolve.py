@@ -438,9 +438,7 @@ def _emptying_toggle_defaults(
 
         def gaps(composed: list, refinement=refinement) -> int:
             return sum(
-                p["blueprint"] is None
-                and not p["left_out"]
-                and _reaches(refinement, p["role"])
+                p["blueprint"] is None and _reaches(refinement, p["role"])
                 for p in composed
             )
 

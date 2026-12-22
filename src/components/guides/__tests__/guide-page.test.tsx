@@ -90,6 +90,8 @@ const RESOLVED_WITH_PARTS: ResolvedGuide = {
       },
       relaxable: ['texture|dungeon_stone'],
       pinned: false,
+      optional: false,
+      left_out: false,
       blueprint: {
         id: 'bp-1',
         blueprint_name: 'a dungeon stone wall',
@@ -132,6 +134,8 @@ const RESOLVED_WITH_PARTS: ResolvedGuide = {
       query: { require: ['shape|base'] },
       relaxable: [],
       pinned: false,
+      optional: false,
+      left_out: false,
       blueprint: {
         id: 'bp-2',
         blueprint_name: 'a dungeon stone base',
@@ -172,6 +176,8 @@ const RESOLVED_WITH_PARTS: ResolvedGuide = {
       query: { require: ['shape|base'] },
       relaxable: [],
       pinned: false,
+      optional: false,
+      left_out: false,
       blueprint: null,
     },
   ],

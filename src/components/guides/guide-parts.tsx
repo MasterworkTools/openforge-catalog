@@ -396,7 +396,7 @@ function Part({
       {part.optional && (part.blueprint || part.left_out) && (
         <OptionalChoice
           title={part.title}
-          leftOut={!!part.left_out}
+          leftOut={part.left_out}
           onLeaveOut={onLeaveOut}
           onPutBack={onPutBack}
         />
