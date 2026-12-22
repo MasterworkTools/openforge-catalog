@@ -219,7 +219,11 @@ def resolve(
     # question does not offer empties the roles it decides, against an
     # answer nobody was shown. The parts are recomputed because they
     # were built from the answer being replaced.
-    instead = _unofferable(assumed, selections, derived, _fallbacks(document, assumed))
+    fallbacks = _fallbacks(document, assumed)
+    instead = {
+        **_unofferable(assumed, selections, derived, fallbacks),
+        **_emptying_toggle_defaults(refinements, assumed, selections, parts, fallbacks),
+    }
     if instead:
         # The whole pass again rather than patching the pieces of it.
         # A corrected answer is an answer like any other, so the
@@ -388,6 +392,34 @@ def _unofferable(
         instead = next((v for v in clauses if v in offered), None)
         if instead is None:
             instead = _closest_offered(assumed[key], choices)
+        if instead is not None:
+            fixed[key] = instead
+    return fixed
+
+
+def _emptying_toggle_defaults(
+    refinements: list,
+    assumed: dict,
+    selections: dict,
+    parts: list,
+    fallbacks: dict,
+) -> dict:
+    """Assumed toggle answers beside a part left with nothing, each
+    with the next default clause to take instead.
+
+    The toggle's counterpart of `_unofferable`: a toggle offers both
+    answers everywhere, so the catalog says the default cannot be had
+    only by emptying a part it reaches.
+    """
+    empty = [part["role"] for part in parts if part["blueprint"] is None]
+    fixed = {}
+    for refinement in refinements:
+        key = refinement["key"]
+        if "on_tags" not in refinement or key in selections or key not in assumed:
+            continue
+        if not any(_reaches(refinement, role) for role in empty):
+            continue
+        instead = next((v for v in fallbacks.get(key, []) if v != assumed[key]), None)
         if instead is not None:
             fixed[key] = instead
     return fixed
@@ -776,18 +808,22 @@ def _holds(
 
 
 def _without_derived_defaults(document: dict, assumed: dict, sent: dict) -> dict:
-    """`assumed` minus the defaulted answers to derived questions.
+    """`assumed` minus the defaulted answers the resolution may swap.
 
-    The resolution swaps such a default for an answer the build offers
-    (`_unofferable`), which the sweep cannot work out without the
-    catalog's facets. Left unanswered, the question narrows nothing,
-    which is the optimistic side.
+    A derived question's default is swapped for an answer the build
+    offers (`_unofferable`), a toggle's clause-list default for its next
+    clause (`_emptying_toggle_defaults`), and the sweep cannot tell
+    when. Left unanswered, the question narrows nothing, which is the
+    optimistic side.
     """
     derived = {
         r["key"]
         for r in document.get("refinements", [])
-        if (r.get("from_namespace") or r.get("from_combination"))
-        and not r.get("choices")
+        if (
+            (r.get("from_namespace") or r.get("from_combination"))
+            and not r.get("choices")
+        )
+        or ("on_tags" in r and isinstance(r.get("default"), list))
     }
     return {k: v for k, v in assumed.items() if k in sent or k not in derived}
 

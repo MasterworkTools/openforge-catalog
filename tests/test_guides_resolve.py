@@ -3382,3 +3382,63 @@ def test_a_pin_on_a_role_that_offers_no_slots_is_still_refused():
         )
 
     assert "part.base.handle" in str(excinfo.value)
+
+
+def _locks_default(guide, on_tags):
+    """Side locks defaulted on, falling back to off."""
+    locks = guide["refinements"][1]
+    locks["on_tags"] = on_tags
+    locks["default"] = [{"value": "on"}, {"value": "off"}]
+    guide["steps"][1]["when"] = {"selected": {"method": ["nonesuch"]}}
+    return guide
+
+
+def test_a_toggle_default_that_empties_a_part_falls_back(guide):
+    """A wall-lock base where the size has one, the magnetic base
+    where it has none."""
+    guide = _locks_default(guide, {"require": ["connection|side|nonesuch"]})
+
+    resolved = resolve(
+        guide,
+        {"method": "separate-wall", "texture": "texture|dungeon_stone"},
+        find_candidates,
+    )
+
+    locks = {r["key"]: r for r in resolved["refinements"]}["side-locks"]
+    assert locks["recommended"] == "off"
+    assert parts_by_role(resolved)["wall"]["blueprint"]["id"] == "6"
+
+
+def test_a_toggle_default_that_holds_is_kept(guide):
+    guide = _locks_default(guide, {"require": ["connection|side|openlock"]})
+
+    resolved = resolve(
+        guide,
+        {"method": "separate-wall", "texture": "texture|dungeon_stone"},
+        find_candidates,
+    )
+
+    locks = {r["key"]: r for r in resolved["refinements"]}["side-locks"]
+    assert locks["recommended"] == "on"
+    assert parts_by_role(resolved)["wall"]["blueprint"]["id"] == "5"
+
+
+def test_a_toggle_answer_they_sent_is_not_swapped(guide):
+    guide = _locks_default(guide, {"require": ["connection|side|nonesuch"]})
+
+    resolved = resolve(
+        guide, {"method": "separate-wall", "side-locks": "on"}, find_candidates
+    )
+
+    assert parts_by_role(resolved)["wall"]["blueprint"] is None
+
+
+def test_availability_judges_a_toggle_default_as_the_resolution_would(guide):
+    """The 2x1 floor in miniature: no wall-lock base at that size, so
+    the default falls back, and the branch must not be hidden for it."""
+    guide = _locks_default(guide, {"require": ["connection|side|nonesuch"]})
+
+    resolved = resolve(guide, {}, find_candidates, exists=find_exists)
+
+    method = {s["key"]: s for s in resolved["steps"]}["method"]
+    assert method["unavailable"] == []

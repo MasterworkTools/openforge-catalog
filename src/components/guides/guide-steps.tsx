@@ -745,9 +745,16 @@ function answerLabel(
   chosen: GuideChoice | undefined
 ): string {
   if (chosen) return labelFor(chosen);
-  if (refinement.selected === 'on') return 'Yes';
-  if (refinement.selected === 'off') return 'No';
+  if (refinement.selected === 'on' || refinement.selected === 'off') {
+    return toggleTitle(refinement, refinement.selected);
+  }
   return refinement.selected ?? '';
+}
+
+function toggleTitle(refinement: GuideRefinement, value: string): string {
+  return value === 'on'
+    ? (refinement.on_title ?? 'Yes')
+    : (refinement.off_title ?? 'No');
 }
 
 /**
@@ -927,11 +934,12 @@ function Toggle({
   why?: MissingReason;
   onSelect: (key: string, value: string | null) => void;
 }) {
-  // Unanswered means no, so it is drawn as answered: a yes/no question
-  // with no answer yet still has one. A question the catalog cannot
-  // answer yes to is dropped by the caller rather than shown as a no
-  // nobody can change.
-  const on = inForce === 'on';
+  // Unanswered means the recommendation, or no, so it is drawn as
+  // answered: a yes/no question with no answer yet still has one. A
+  // question the catalog cannot answer yes to is dropped by the caller
+  // rather than shown as a no nobody can change.
+  const value = inForce ?? refinement.recommended ?? 'off';
+  const on = value === 'on';
   return (
     <div>
       <button
@@ -946,7 +954,14 @@ function Toggle({
             {refinement.prompt}
           </span>
         )}
-        <span className="block font-semibold">{on ? 'Yes' : 'No'}</span>
+        <span className="block font-semibold">
+          {toggleTitle(refinement, value)}
+          {value === refinement.recommended && (
+            <span className="ml-2 text-xs font-normal text-blue-700">
+              Recommended
+            </span>
+          )}
+        </span>
       </button>
       {why && <DeadAnswer why={why} />}
     </div>

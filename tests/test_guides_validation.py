@@ -1024,3 +1024,20 @@ def test_every_offered_texture_says_which_floor_it_wants():
                     f"one that repeats the fallback, so the choice is visible."
                 )
     assert checked, "found no clause-driven defaults to check"
+
+
+def test_only_a_toggle_names_its_answers(guide):
+    toggle = {
+        "key": "locks",
+        "role": "wall",
+        "prompt": "How does the wall attach to the floor?",
+        "on_tags": {"require": ["shape|base|wall_locks"]},
+        "on_title": "Clips (wall locks)",
+        "off_title": "Magnets",
+    }
+    guide["refinements"].append(toggle)
+    assert validate_guide_document(guide) is guide
+
+    guide["refinements"][0]["on_title"] = "Clips"
+    with pytest.raises(ValueError):
+        validate_guide_document(guide)
