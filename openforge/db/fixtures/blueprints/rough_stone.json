@@ -34703,6 +34703,27 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "pane",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "rough_stone#wall,window+square+narrow.IA.magnetic+snap.stl",
             "file_modified_at": "2026-12-08T01:23:46.266209",
@@ -34815,7 +34836,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|wall",
@@ -34833,6 +34854,27 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "pane",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "rough_stone#wall,window+square+narrow.IA.magnetic+snap,side.stl",
             "file_modified_at": "2026-12-08T01:02:25.610515",
@@ -34945,7 +34987,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|wall",
@@ -39215,6 +39257,44 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "pane-left",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|standard"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "pane-right",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|standard"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "rough_stone#wall,window+square+double.D.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-17T19:42:46.354206",
@@ -39327,7 +39407,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|wall",
@@ -39480,6 +39560,44 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "pane-left",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|standard"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "pane-right",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|standard"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "rough_stone#wall,window+square+double.Q.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-17T19:42:47.657629",
@@ -39592,7 +39710,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|wall",
@@ -39745,6 +39863,27 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "pane",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "rough_stone#wall,window+square+narrow.BA+mirror.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-17T19:42:48.900892",
@@ -39857,7 +39996,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|wall",
@@ -39878,6 +40017,27 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "pane",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "rough_stone#wall,window+square+narrow.BA.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-17T19:42:50.356650",
@@ -39990,7 +40150,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|wall",
@@ -40143,6 +40303,27 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "pane",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|standard"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "rough_stone#wall,window+square.A.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-17T19:42:50.931200",
@@ -40255,7 +40436,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|wall",
@@ -40406,6 +40587,27 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "pane",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|standard"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "rough_stone#wall,window+square.BA+mirror.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-17T19:42:51.404655",
@@ -40518,7 +40720,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|wall",
@@ -40538,6 +40740,27 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "pane",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|standard"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "rough_stone#wall,window+square.BA.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-17T19:42:51.989733",
@@ -40650,7 +40873,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|wall",
@@ -40801,6 +41024,27 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "pane",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|standard"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "rough_stone#wall,window+square.D.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-17T19:42:52.619410",
@@ -40913,7 +41157,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|wall",
@@ -41064,6 +41308,27 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "pane",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|standard"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "rough_stone#wall,window+square.Q.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-17T19:42:53.169751",
@@ -41176,7 +41441,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|wall",
@@ -41327,6 +41592,44 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "pane-left",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|standard"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "pane-right",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|standard"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "rough_stone#wall,window+square+double.D.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-17T19:42:55.786805",
@@ -41439,7 +41742,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|wall",
@@ -41596,6 +41899,44 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "pane-left",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|standard"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "pane-right",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|standard"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "rough_stone#wall,window+square+double.Q.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-17T19:42:56.510480",
@@ -41708,7 +42049,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|wall",
@@ -41865,6 +42206,27 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "pane",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "rough_stone#wall,window+square+narrow.BA+mirror.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-17T19:42:58.025719",
@@ -41977,7 +42339,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|wall",
@@ -42000,6 +42362,27 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "pane",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "rough_stone#wall,window+square+narrow.BA.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-17T19:42:58.946651",
@@ -42112,7 +42495,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|wall",
@@ -42269,6 +42652,27 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "pane",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|standard"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "rough_stone#wall,window+square.A.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-17T19:42:59.662516",
@@ -42381,7 +42785,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|wall",
@@ -42536,6 +42940,27 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "pane",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|standard"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "rough_stone#wall,window+square.BA+mirror.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-17T19:43:00.784075",
@@ -42648,7 +43073,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|wall",
@@ -42670,6 +43095,27 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "pane",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|standard"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "rough_stone#wall,window+square.BA.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-17T19:43:01.542941",
@@ -42782,7 +43228,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|wall",
@@ -42937,6 +43383,27 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "pane",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|standard"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "rough_stone#wall,window+square.D.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-17T19:43:02.185967",
@@ -43049,7 +43516,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|wall",
@@ -43204,6 +43671,27 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "pane",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|window_pane"
+                            },
+                            {
+                                "tag": "size|standard"
+                            },
+                            {
+                                "tag": "texture|rough_stone"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "rough_stone#wall,window+square.Q.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-17T19:43:03.019328",
@@ -43316,7 +43804,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|wall",
