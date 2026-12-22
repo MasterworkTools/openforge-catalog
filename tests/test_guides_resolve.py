@@ -2272,9 +2272,56 @@ def test_availability_judges_a_derived_default_as_the_resolution_would(guide):
     assert method["unavailable"] == []
 
 
+def test_availability_judges_a_derived_answer_they_sent(guide):
+    """Their own answer is applied as sent, even one no piece carries."""
+    snap = "connection|magnetic,connection|magnetic|snap"
+    guide = _clips_guide(guide, "connection|openforge")
+
+    resolved = resolve(
+        guide,
+        {"clips": snap},
+        find_candidates,
+        exists=find_exists,
+        facets=find_facets,
+        combinations=OFFERED,
+    )
+
+    method = {s["key"]: s for s in resolved["steps"]}["method"]
+    assert method["unavailable"] == ["s2w-modular", "separate-wall"]
+
+
+def test_blame_judges_a_derived_default_as_the_resolution_would(guide):
+    """No separate wall carries the snap default, so judging the blame
+    by it would clear no answer and name nothing."""
+    snap = "connection|magnetic,connection|magnetic|snap"
+    guide = _clips_guide(guide, [{"value": snap}, {"value": "connection|openforge"}])
+    guide["refinements"].insert(
+        0,
+        {
+            "key": "finish",
+            "role": "wall",
+            "prompt": "Finish",
+            "from_namespace": "texture",
+            "choices": [{"tag": "texture|cave"}, {"tag": "texture|dungeon_stone"}],
+        },
+    )
+
+    resolved = resolve(
+        guide,
+        {"method": "separate-wall", "side-locks": "on"},
+        find_candidates,
+        exists=find_exists,
+        facets=find_facets,
+        combinations=OFFERED,
+    )
+
+    finish = {r["key"]: r for r in resolved["refinements"]}["finish"]
+    assert finish["unavailable"] == ["texture|cave"]
+    assert finish["because"]["texture|cave"]["question"] == "side-locks"
+
+
 def test_availability_still_hides_a_branch_with_nothing_in_it(guide):
-    """The fix above is about defaults, not about emptiness: a branch
-    whose parts are empty whatever the clips is still dead."""
+    """A branch whose parts are empty whatever the clips is still dead."""
     guide = _clips_guide(guide, "connection|openforge")
     guide["refinements"][0]["role"] = "wall"
     guide["steps"][0]["options"][1]["tags"] = {"require": ["size|nonesuch"]}

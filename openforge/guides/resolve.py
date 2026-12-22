@@ -780,9 +780,8 @@ def _without_derived_defaults(document: dict, assumed: dict, sent: dict) -> dict
 
     The resolution swaps such a default for an answer the build offers
     (`_unofferable`), which the sweep cannot work out without the
-    catalog's facets. Judging a branch by the unswapped default hid
-    every floor size that has no snap tile. Left unanswered, the
-    question narrows nothing, which is the optimistic side.
+    catalog's facets. Left unanswered, the question narrows nothing,
+    which is the optimistic side.
     """
     derived = {
         r["key"]

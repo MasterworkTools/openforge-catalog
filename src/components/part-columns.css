@@ -42,8 +42,6 @@
   border-left: 1px solid #e1e4e8;
 }
 
-/* On a phone the results' min-width squeezed the tag column to nothing:
- * stack the three instead. */
 @media (max-width: 768px) {
   .columnContainer {
     flex-direction: column;
