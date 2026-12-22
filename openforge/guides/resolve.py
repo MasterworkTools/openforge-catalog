@@ -420,7 +420,7 @@ def _emptying_toggle_defaults(
     compose,
 ) -> dict:
     """Assumed toggle answers that leave a part they reach with nothing,
-    each with the next default clause, which fills it, to take instead.
+    each with the next default clause to take instead, if that fills one.
 
     The toggle's counterpart of `_unofferable`: a toggle offers both
     answers everywhere, so the catalog says the default cannot be had
@@ -440,7 +440,7 @@ def _emptying_toggle_defaults(
         if instead is None:
             continue
         trial = compose({**assumed, key: instead})
-        if all(p["blueprint"] is not None for p in trial if p["role"] in mine):
+        if any(p["blueprint"] is not None for p in trial if p["role"] in mine):
             fixed[key] = instead
     return fixed
 

@@ -3475,3 +3475,20 @@ def test_a_toggle_default_with_nothing_to_fall_back_to_is_kept(guide):
     unasked = resolve(guide, {}, find_candidates, exists=find_exists)
     method = {s["key"]: s for s in unasked["steps"]}["method"]
     assert "separate-wall" in method["unavailable"]
+
+
+def test_a_toggle_default_falls_back_for_the_part_it_can_fill(guide):
+    """The floor is empty for the texture's sake and the wall for the
+    toggle's; the fallback mends the wall, so it is the better advice."""
+    guide = _locks_default(guide, {"require": ["connection|side|nonesuch"]})
+    guide["refinements"][1]["role"] = "*"
+
+    resolved = resolve(
+        guide,
+        {"method": "separate-wall", "texture": "texture|dungeon_stone"},
+        find_candidates,
+    )
+
+    locks = {r["key"]: r for r in resolved["refinements"]}["side-locks"]
+    assert locks["recommended"] == "off"
+    assert parts_by_role(resolved)["floor"]["blueprint"] is None
