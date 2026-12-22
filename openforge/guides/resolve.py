@@ -421,27 +421,31 @@ def _emptying_toggle_defaults(
 ) -> dict:
     """Assumed toggle answers that leave a part they reach with nothing,
     each with the next default clause to take instead, if that leaves
-    fewer parts empty.
+    fewer of those parts empty.
 
     The toggle's counterpart of `_unofferable`: a toggle offers both
     answers everywhere, so the catalog says the default cannot be had
     only by emptying a part. Composed again to be sure, because the
-    part may be empty for some other answer's sake.
+    part may be empty for some other answer's sake. Only the parts it
+    reaches are counted: a fallback wall can bring fittings of its own.
     """
-    empty = [part["role"] for part in parts if part["blueprint"] is None]
     fixed = {}
     for refinement in refinements:
         key = refinement["key"]
         if "on_tags" not in refinement or key in selections or key not in assumed:
             continue
-        # Only saves a compose: a toggle cannot fill a part it does not reach.
-        if not any(_reaches(refinement, role) for role in empty):
+
+        def gaps(composed: list, refinement=refinement) -> int:
+            return sum(
+                p["blueprint"] is None and _reaches(refinement, p["role"])
+                for p in composed
+            )
+
+        before = gaps(parts)
+        if not before:
             continue
         instead = next((v for v in fallbacks.get(key, []) if v != assumed[key]), None)
-        if instead is None:
-            continue
-        trial = compose({**assumed, key: instead})
-        if sum(p["blueprint"] is None for p in trial) < len(empty):
+        if instead is not None and gaps(compose({**assumed, key: instead})) < before:
             fixed[key] = instead
     return fixed
 

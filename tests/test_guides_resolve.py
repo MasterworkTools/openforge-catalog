@@ -3509,3 +3509,42 @@ def test_a_toggle_default_is_kept_when_the_fallback_only_moves_the_gap(guide):
 
     locks = {r["key"]: r for r in resolved["refinements"]}["side-locks"]
     assert locks["recommended"] == "on"
+
+
+def test_a_toggle_default_is_kept_when_the_fallback_empties_more(guide):
+    """On empties only the floor; off empties the wall too."""
+    guide = _locks_default(guide, {"require": ["shape|wall"]})
+    locks = guide["refinements"][1]
+    locks["role"] = "*"
+    locks["off_tags"] = {"require": ["connection|side|nonesuch"]}
+
+    resolved = resolve(
+        guide,
+        {"method": "separate-wall", "texture": "texture|dungeon_stone"},
+        find_candidates,
+    )
+
+    locks = {r["key"]: r for r in resolved["refinements"]}["side-locks"]
+    assert locks["recommended"] == "on"
+
+
+def test_a_toggle_falls_back_to_a_wall_whose_fittings_are_missing():
+    """The fittings arrive with the wall the fallback finds, and are not
+    the toggle's to count."""
+    guide = copy.deepcopy(SLOT_GUIDE)
+    guide["refinements"] = [
+        {
+            "key": "locks",
+            "role": "wall",
+            "prompt": "Wall locks?",
+            "on_tags": {"require": ["connection|nonesuch"]},
+            "default": [{"value": "on"}, {"value": "off"}],
+        }
+    ]
+    wall = _wall("a rectangular wall", "door", "lintel")
+
+    resolved = resolve(guide, {"method": "separate"}, matching_finder([wall, BASE]))
+
+    locks = {r["key"]: r for r in resolved["refinements"]}["locks"]
+    assert locks["recommended"] == "off"
+    assert parts_by_role(resolved)["wall.door"]["blueprint"] is None
