@@ -735,26 +735,15 @@ function RefinementGroup({
 /**
  * What a settled refinement reads as, folded to one line.
  *
- * Three kinds of answer arrive here: a choice from a list, which
- * carries its own label; a toggle, whose "on"/"off" is machinery
- * rather than words; and a raw tag from the open namespace box, which
- * is the best there is until that box is retired.
+ * A choice from a list carries its own label; a raw tag from the open
+ * namespace box is the best there is until that box is retired.
  */
 function answerLabel(
   refinement: GuideRefinement,
   chosen: GuideChoice | undefined
 ): string {
   if (chosen) return labelFor(chosen);
-  if (refinement.selected === 'on' || refinement.selected === 'off') {
-    return toggleTitle(refinement, refinement.selected);
-  }
   return refinement.selected ?? '';
-}
-
-function toggleTitle(refinement: GuideRefinement, value: string): string {
-  return value === 'on'
-    ? (refinement.on_title ?? 'Yes')
-    : (refinement.off_title ?? 'No');
 }
 
 /**
@@ -940,12 +929,15 @@ function Toggle({
   // rather than shown as a no nobody can change.
   const value = inForce ?? refinement.recommended ?? 'off';
   const on = value === 'on';
+  const title = on
+    ? (refinement.on_title ?? 'Yes')
+    : (refinement.off_title ?? 'No');
   return (
     <div>
       <button
         type="button"
         aria-pressed={on}
-        aria-label={showPrompt ? undefined : refinement.prompt}
+        aria-label={showPrompt ? undefined : `${refinement.prompt}: ${title}`}
         onClick={() => onSelect(refinement.key, on ? 'off' : 'on')}
         className="w-full text-left rounded border border-gray-200 px-3 py-2 hover:border-gray-400"
       >
@@ -955,7 +947,7 @@ function Toggle({
           </span>
         )}
         <span className="block font-semibold">
-          {toggleTitle(refinement, value)}
+          {title}
           {value === refinement.recommended && (
             <span className="ml-2 text-xs font-normal text-blue-700">
               Recommended

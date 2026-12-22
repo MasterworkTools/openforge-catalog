@@ -2234,7 +2234,7 @@ describe('GuidePage', () => {
       });
 
       render(<GuidePage />);
-      const toggle = await screen.findByLabelText('Side locks');
+      const toggle = await screen.findByLabelText('Side locks: No');
 
       fireEvent.click(toggle);
       await waitFor(() =>
@@ -3923,9 +3923,6 @@ describe('inspecting a part', () => {
   });
 
   it('reads a toggle answer as words, not as machinery', async () => {
-    // A settled toggle folds to "Yes"/"No". Both arms of that were
-    // extracted into `answerLabel` and neither was covered before or
-    // after — restoring the raw "on"/"off" passed the suite.
     visit('?guide=wall&method=separate-wall&side-locks=on');
     mockFetch((url) =>
       url.includes('/resolve')

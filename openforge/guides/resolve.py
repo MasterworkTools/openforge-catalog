@@ -222,7 +222,21 @@ def resolve(
     fallbacks = _fallbacks(document, assumed)
     instead = {
         **_unofferable(assumed, selections, derived, fallbacks),
-        **_emptying_toggle_defaults(refinements, assumed, selections, parts, fallbacks),
+        **_emptying_toggle_defaults(
+            refinements,
+            assumed,
+            selections,
+            parts,
+            fallbacks,
+            lambda answers: _parts(
+                document,
+                chosen,
+                refinements,
+                answers,
+                find_candidates,
+                find_pinned,
+            ),
+        ),
     }
     if instead:
         # The whole pass again rather than patching the pieces of it.
@@ -403,13 +417,15 @@ def _emptying_toggle_defaults(
     selections: dict,
     parts: list,
     fallbacks: dict,
+    compose,
 ) -> dict:
-    """Assumed toggle answers beside a part left with nothing, each
-    with the next default clause to take instead.
+    """Assumed toggle answers that leave a part they reach with nothing,
+    each with the next default clause, which fills it, to take instead.
 
     The toggle's counterpart of `_unofferable`: a toggle offers both
     answers everywhere, so the catalog says the default cannot be had
-    only by emptying a part it reaches.
+    only by emptying a part. Composed again to be sure, because the
+    part may be empty for some other answer's sake.
     """
     empty = [part["role"] for part in parts if part["blueprint"] is None]
     fixed = {}
@@ -417,10 +433,14 @@ def _emptying_toggle_defaults(
         key = refinement["key"]
         if "on_tags" not in refinement or key in selections or key not in assumed:
             continue
-        if not any(_reaches(refinement, role) for role in empty):
+        mine = [role for role in empty if _reaches(refinement, role)]
+        if not mine:
             continue
         instead = next((v for v in fallbacks.get(key, []) if v != assumed[key]), None)
-        if instead is not None:
+        if instead is None:
+            continue
+        trial = compose({**assumed, key: instead})
+        if all(p["blueprint"] is not None for p in trial if p["role"] in mine):
             fixed[key] = instead
     return fixed
 

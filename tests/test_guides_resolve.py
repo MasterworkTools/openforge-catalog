@@ -3437,8 +3437,41 @@ def test_availability_judges_a_toggle_default_as_the_resolution_would(guide):
     """The 2x1 floor in miniature: no wall-lock base at that size, so
     the default falls back, and the branch must not be hidden for it."""
     guide = _locks_default(guide, {"require": ["connection|side|nonesuch"]})
+    del guide["refinements"][1]["off_tags"]
 
     resolved = resolve(guide, {}, find_candidates, exists=find_exists)
 
     method = {s["key"]: s for s in resolved["steps"]}["method"]
     assert method["unavailable"] == []
+
+
+def test_a_toggle_default_is_kept_when_something_else_emptied_the_part(guide):
+    guide = _locks_default(guide, {"require": ["connection|side|openlock"]})
+
+    resolved = resolve(
+        guide,
+        {"method": "separate-wall", "texture": "texture|nonesuch"},
+        find_candidates,
+    )
+
+    locks = {r["key"]: r for r in resolved["refinements"]}["side-locks"]
+    assert locks["recommended"] == "on"
+
+
+def test_a_toggle_default_with_nothing_to_fall_back_to_is_kept(guide):
+    guide = _locks_default(guide, {"require": ["connection|side|nonesuch"]})
+    guide["refinements"][1]["default"] = "on"
+
+    resolved = resolve(
+        guide,
+        {"method": "separate-wall", "texture": "texture|dungeon_stone"},
+        find_candidates,
+    )
+
+    locks = {r["key"]: r for r in resolved["refinements"]}["side-locks"]
+    assert locks["recommended"] == "on"
+    assert parts_by_role(resolved)["wall"]["blueprint"] is None
+    # The resolution keeps it, so the sweep must not leave it out.
+    unasked = resolve(guide, {}, find_candidates, exists=find_exists)
+    method = {s["key"]: s for s in unasked["steps"]}["method"]
+    assert "separate-wall" in method["unavailable"]
