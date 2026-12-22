@@ -191,9 +191,8 @@ export interface GuidePart {
   relaxable: string[];
   /** True when this part is the one the person picked, not the search's. */
   pinned: boolean;
-  /** A fitting the build can go without; `LEFT_OUT` pins it out. */
+  // Optional: an API image older than the bundle does not send them.
   optional?: boolean;
-  /** True when the person chose to build without this fitting. */
   left_out?: boolean;
   /**
    * The angle this piece reads best from, when it is not the one the
@@ -211,7 +210,7 @@ export function pinKey(role: string): string {
 
 const PIN = 'part.';
 
-/** The pin value that leaves an optional fitting out of the build. */
+/** Must match `LEFT_OUT` in resolve.py. */
 export const LEFT_OUT = 'none';
 
 export interface GuideDocument {

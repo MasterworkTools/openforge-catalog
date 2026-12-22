@@ -51,7 +51,6 @@ PREDICATES = ("require", "deny", "accept", "allow", "deny_children")
 #: Its own part of the key space, which a question key cannot reach —
 #: a step or refinement key is a url_key and has no dot in it.
 PIN = "part."
-#: The pin that leaves an optional fitting out of the build.
 LEFT_OUT = "none"
 
 #: How much of a query-string key is worth quoting back. A key is a
@@ -439,7 +438,9 @@ def _emptying_toggle_defaults(
 
         def gaps(composed: list, refinement=refinement) -> int:
             return sum(
-                p["blueprint"] is None and _reaches(refinement, p["role"])
+                p["blueprint"] is None
+                and not p["left_out"]
+                and _reaches(refinement, p["role"])
                 for p in composed
             )
 
@@ -1675,7 +1676,6 @@ def _relaxable(
 
 
 def _left_out(role_name: str, role: dict, selections: dict) -> bool:
-    """Whether someone chose to build without this optional fitting."""
     return bool(role.get("optional")) and (
         selections.get(f"{PIN}{role_name}") == LEFT_OUT
     )

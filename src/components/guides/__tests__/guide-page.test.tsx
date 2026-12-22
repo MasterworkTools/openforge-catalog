@@ -4100,7 +4100,7 @@ describe('inspecting a part', () => {
 });
 
 describe('an optional fitting', () => {
-  const shutters = (leftOut: boolean): ResolvedGuide => ({
+  const shutters = (leftOut: boolean, found = true): ResolvedGuide => ({
     ...RESOLVED_WITH_PARTS,
     parts: [
       ...RESOLVED_WITH_PARTS.parts,
@@ -4113,8 +4113,9 @@ describe('an optional fitting', () => {
         pinned: false,
         optional: true,
         left_out: leftOut,
-        blueprint: leftOut
-          ? null
+        blueprint:
+          !found || leftOut
+            ? null
           : {
               id: 'bp-s',
               blueprint_name: 'wooden shutters',
@@ -4146,6 +4147,23 @@ describe('an optional fitting', () => {
     );
   });
 
+  it('offers no choice when no fitting exists', async () => {
+    visit('?guide=wall&method=separate-wall');
+    mockFetch((url) =>
+      url.includes('/resolve') ? shutters(false, false) : GUIDE_DOCUMENT
+    );
+
+    render(<GuidePage />);
+    await screen.findByText('a dungeon stone wall');
+
+    expect(
+      screen.getAllByText('Nothing in the catalog matches this combination yet.')
+    ).toHaveLength(2);
+    expect(
+      screen.queryByRole('button', { name: 'None' })
+    ).not.toBeInTheDocument();
+  });
+
   it('puts a left-out fitting back', async () => {
     visit('?guide=wall&method=separate-wall&part.wall.shutters=none');
     mockFetch((url) =>
@@ -4156,6 +4174,10 @@ describe('an optional fitting', () => {
     const none = await screen.findByRole('button', { name: 'None' });
 
     expect(none).toHaveAttribute('aria-pressed', 'true');
+    // Only the fixture's other empty part says it; a left-out one shows nothing.
+    expect(
+      screen.getAllByText('Nothing in the catalog matches this combination yet.')
+    ).toHaveLength(1);
     fireEvent.click(screen.getByRole('button', { name: 'Include' }));
 
     await waitFor(() =>

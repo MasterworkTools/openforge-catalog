@@ -338,9 +338,7 @@ function Part({
   pinned: boolean;
   /** Present only when no question on screen carries this pin. */
   onUndo?: () => void;
-  /** Builds without this part; offered only when it is optional. */
   onLeaveOut: () => void;
-  /** Undoes `onLeaveOut`. */
   onPutBack: () => void;
 }) {
   return (
@@ -395,7 +393,7 @@ function Part({
           )}
         </div>
       )}
-      {part.optional && (
+      {part.optional && (part.blueprint || part.left_out) && (
         <OptionalChoice
           title={part.title}
           leftOut={!!part.left_out}
@@ -422,7 +420,6 @@ function Part({
   );
 }
 
-/** The two answers an optional fitting has: the part shown, or none. */
 function OptionalChoice({
   title,
   leftOut,

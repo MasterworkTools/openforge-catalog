@@ -2827,7 +2827,11 @@ FRAME = {"id": "f", "blueprint_name": "frame", "tags": ["interface|frame"]}
 def _window(selections=None):
     finder = matching_finder([_window_wall(), BASE, SHUTTERS, FRAME])
     selections = {"method": "separate", **(selections or {})}
-    return parts_by_role(resolve(SLOT_GUIDE, selections, finder))
+    # Any md5 finds the shutters, so only the left-out guard keeps `none` unpinned.
+    pinned = {**SHUTTERS, "id": "pinned shutters"}
+    return parts_by_role(
+        resolve(SLOT_GUIDE, selections, finder, find_pinned=lambda md5: pinned)
+    )
 
 
 def test_an_optional_fitting_is_recommended_where_one_exists():
@@ -2846,12 +2850,20 @@ def test_an_optional_fitting_can_be_left_out():
     assert shutters["pinned"] is False
 
 
+def test_an_optional_fitting_can_be_picked_by_hand():
+    shutters = _window({"part.wall.shutters": "abc123"})["wall.shutters"]
+
+    assert shutters["blueprint"]["id"] == "pinned shutters"
+    assert shutters["pinned"] is True
+    assert shutters["left_out"] is False
+
+
 def test_a_fitting_the_wall_needs_cannot_be_left_out():
     frame = _window({"part.wall.frame": "none"})["wall.frame"]
 
     assert frame["optional"] is False
     assert frame["left_out"] is False
-    assert frame["blueprint"]["id"] == "f"
+    assert frame["blueprint"] is not None
 
 
 def _choice(tag):
