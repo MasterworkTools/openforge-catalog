@@ -604,10 +604,11 @@ def _unavailable(
             # against a build the page can never show — which reported
             # live answers dead and hid them. Re-deriving from what the
             # person sent is what clicking the answer would really do.
-            if_taken, _ = _with_defaults(document, {**sent, question: value})
+            clicked = {**sent, question: value}
+            if_taken, _ = _with_defaults(document, clicked)
             role = _first_empty_role(
                 document,
-                if_taken,
+                _without_derived_defaults(document, if_taken, clicked),
                 baseline,
                 cache,
                 find_candidates,
@@ -715,7 +716,8 @@ def _blame(
         # — overlaying `question` afterwards would compute the chain
         # from the answer being replaced and default a later question
         # for the wrong branch.
-        hypothetical, _ = _with_defaults(document, {**without, question: value})
+        clicked = {**without, question: value}
+        hypothetical, _ = _with_defaults(document, clicked)
         # Only a removal that still builds the same parts is evidence.
         # Dropping the method unbuilds everything, and a question about
         # no parts is satisfied by any answer — so without this the
@@ -735,7 +737,14 @@ def _blame(
         # recommendation that replaces `other` is one.
         if not set(would_answer) - {other} <= set(answered_after):
             continue
-        if _holds(document, hypothetical, baseline, cache, find_candidates, held):
+        if _holds(
+            document,
+            _without_derived_defaults(document, hypothetical, clicked),
+            baseline,
+            cache,
+            find_candidates,
+            held,
+        ):
             return other
     return None
 
@@ -764,6 +773,24 @@ def _holds(
         _first_empty_role(document, selections, baseline, cache, find_candidates, held)
         is None
     )
+
+
+def _without_derived_defaults(document: dict, assumed: dict, sent: dict) -> dict:
+    """`assumed` minus the defaulted answers to derived questions.
+
+    The resolution swaps such a default for an answer the build offers
+    (`_unofferable`), which the sweep cannot work out without the
+    catalog's facets. Judging a branch by the unswapped default hid
+    every floor size that has no snap tile. Left unanswered, the
+    question narrows nothing, which is the optimistic side.
+    """
+    derived = {
+        r["key"]
+        for r in document.get("refinements", [])
+        if (r.get("from_namespace") or r.get("from_combination"))
+        and not r.get("choices")
+    }
+    return {k: v for k, v in assumed.items() if k in sent or k not in derived}
 
 
 def _first_empty_role(

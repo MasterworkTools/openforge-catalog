@@ -2251,6 +2251,47 @@ def test_resolve_falls_back_to_the_next_clause_the_question_offers(guide):
     assert clips["recommended"] == "connection|openlock"
 
 
+def test_availability_judges_a_derived_default_as_the_resolution_would(guide):
+    """The Floor guide's 6x6 in miniature. No piece here carries the
+    snap default, but every branch carries openforge, and choosing one
+    swaps the default for that. The sweep must not hide a branch for an
+    answer the page would never apply."""
+    snap = "connection|magnetic,connection|magnetic|snap"
+    guide = _clips_guide(guide, [{"value": snap}, {"value": "connection|openforge"}])
+
+    resolved = resolve(
+        guide,
+        {},
+        find_candidates,
+        exists=find_exists,
+        facets=find_facets,
+        combinations=OFFERED,
+    )
+
+    method = {s["key"]: s for s in resolved["steps"]}["method"]
+    assert method["unavailable"] == []
+
+
+def test_availability_still_hides_a_branch_with_nothing_in_it(guide):
+    """The fix above is about defaults, not about emptiness: a branch
+    whose parts are empty whatever the clips is still dead."""
+    guide = _clips_guide(guide, "connection|openforge")
+    guide["refinements"][0]["role"] = "wall"
+    guide["steps"][0]["options"][1]["tags"] = {"require": ["size|nonesuch"]}
+
+    resolved = resolve(
+        guide,
+        {},
+        find_candidates,
+        exists=find_exists,
+        facets=find_facets,
+        combinations=OFFERED,
+    )
+
+    method = {s["key"]: s for s in resolved["steps"]}["method"]
+    assert method["unavailable"] == ["separate-wall"]
+
+
 def test_resolve_keeps_a_default_the_question_offers(guide):
     guide = _clips_guide(guide, "connection|openforge")
 

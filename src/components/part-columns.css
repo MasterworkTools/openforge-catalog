@@ -41,3 +41,34 @@
   overflow-y: auto;
   border-left: 1px solid #e1e4e8;
 }
+
+/* On a phone the results' min-width squeezed the tag column to nothing:
+ * stack the three instead. */
+@media (max-width: 768px) {
+  .columnContainer {
+    flex-direction: column;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .tagContainerWrapper,
+  .modelsContainerWrapper,
+  .modelDetailsContainerWrapper {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    border-bottom: 1px solid #e1e4e8;
+  }
+
+  .tagContainerWrapper {
+    max-height: 45vh;
+  }
+
+  .modelsContainerWrapper {
+    display: block;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
