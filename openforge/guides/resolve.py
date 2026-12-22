@@ -51,6 +51,8 @@ PREDICATES = ("require", "deny", "accept", "allow", "deny_children")
 #: Its own part of the key space, which a question key cannot reach —
 #: a step or refinement key is a url_key and has no dot in it.
 PIN = "part."
+#: The pin that leaves an optional fitting out of the build.
+LEFT_OUT = "none"
 
 #: How much of a query-string key is worth quoting back. A key is a
 #: url_key or a pin; anything longer is a hand-edited URL.
@@ -1458,9 +1460,12 @@ def _parts(
         inherited = _matched(role, parts)
         if inherited is not None:
             predicate = _union([predicate, inherited])
-        pinned = _pinned(name, selections, find_pinned)
-        blueprint = _chosen_blueprint(
-            pinned, inherited, predicate, role, find_candidates
+        left_out = _left_out(name, role, selections)
+        pinned = None if left_out else _pinned(name, selections, find_pinned)
+        blueprint = (
+            None
+            if left_out
+            else _chosen_blueprint(pinned, inherited, predicate, role, find_candidates)
         )
         reversible = _reversible(role, blueprint)
         # A selector sits with the part that brought it, so it takes
@@ -1486,6 +1491,8 @@ def _parts(
             # chose rather than outside it.
             "relaxable": _relaxable(document, chosen, refinements, selections, name),
             "pinned": pinned is not None,
+            "optional": bool(role.get("optional")),
+            "left_out": left_out,
             "blueprint": blueprint,
         }
     # Reported in the order the options called for them, not the order
@@ -1667,6 +1674,13 @@ def _relaxable(
     return tags
 
 
+def _left_out(role_name: str, role: dict, selections: dict) -> bool:
+    """Whether someone chose to build without this optional fitting."""
+    return bool(role.get("optional")) and (
+        selections.get(f"{PIN}{role_name}") == LEFT_OUT
+    )
+
+
 def _pinned(role_name: str, selections: dict, find_pinned) -> dict | None:
     """The part someone chose by hand for this role, if they did.
 
@@ -1728,6 +1742,8 @@ def _slot_roles(role_name: str, role: dict, blueprint) -> list[tuple[str, dict]]
             "query": query,
             "under": role_name,
         }
+        if slot.get("optional"):
+            derived[key]["optional"] = True
         # A slot's own predicate says what fits, never which of those
         # to recommend: a doorway takes any door of its shape and size,
         # and the catalog has them in several materials. The owner says

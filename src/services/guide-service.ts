@@ -191,6 +191,10 @@ export interface GuidePart {
   relaxable: string[];
   /** True when this part is the one the person picked, not the search's. */
   pinned: boolean;
+  /** A fitting the build can go without; `LEFT_OUT` pins it out. */
+  optional?: boolean;
+  /** True when the person chose to build without this fitting. */
+  left_out?: boolean;
   /**
    * The angle this piece reads best from, when it is not the one the
    * list is turned to. Held as an offset from the list's angle rather
@@ -206,6 +210,9 @@ export function pinKey(role: string): string {
 }
 
 const PIN = 'part.';
+
+/** The pin value that leaves an optional fitting out of the build. */
+export const LEFT_OUT = 'none';
 
 export interface GuideDocument {
   key: string;

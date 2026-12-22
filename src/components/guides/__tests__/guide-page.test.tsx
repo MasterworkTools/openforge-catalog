@@ -4098,3 +4098,68 @@ describe('inspecting a part', () => {
     expect(screen.queryByTestId('part-modal')).not.toBeInTheDocument();
   });
 });
+
+describe('an optional fitting', () => {
+  const shutters = (leftOut: boolean): ResolvedGuide => ({
+    ...RESOLVED_WITH_PARTS,
+    parts: [
+      ...RESOLVED_WITH_PARTS.parts,
+      {
+        role: 'wall.shutters',
+        title: 'shutters',
+        under: 'wall',
+        query: { require: ['interface|window_shutter'] },
+        relaxable: [],
+        pinned: false,
+        optional: true,
+        left_out: leftOut,
+        blueprint: leftOut
+          ? null
+          : {
+              id: 'bp-s',
+              blueprint_name: 'wooden shutters',
+              file_md5: 'sss',
+              storage_address: null,
+              tags: ['interface|window_shutter'],
+            },
+      },
+    ],
+  });
+
+  it('recommends the fitting and offers None', async () => {
+    visit('?guide=wall&method=separate-wall');
+    mockFetch((url) =>
+      url.includes('/resolve') ? shutters(false) : GUIDE_DOCUMENT
+    );
+
+    render(<GuidePage />);
+    await screen.findByText('wooden shutters');
+
+    expect(screen.getByRole('button', { name: 'Include' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'None' }));
+
+    await waitFor(() =>
+      expect(window.location.search).toContain('part.wall.shutters=none')
+    );
+  });
+
+  it('puts a left-out fitting back', async () => {
+    visit('?guide=wall&method=separate-wall&part.wall.shutters=none');
+    mockFetch((url) =>
+      url.includes('/resolve') ? shutters(true) : GUIDE_DOCUMENT
+    );
+
+    render(<GuidePage />);
+    const none = await screen.findByRole('button', { name: 'None' });
+
+    expect(none).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'Include' }));
+
+    await waitFor(() =>
+      expect(window.location.search).not.toContain('part.wall.shutters')
+    );
+  });
+});

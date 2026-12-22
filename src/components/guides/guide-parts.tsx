@@ -6,6 +6,7 @@ import {
   GuideRefinement,
   impliedBy,
   isFitting,
+  LEFT_OUT,
   pinKey,
 } from '@/services/guide-service';
 import {
@@ -176,6 +177,10 @@ export function GuideParts({
                       ? undefined
                       : () => onUnpin(part.role)
                   }
+                  onLeaveOut={() =>
+                    onSelectAll({ [pinKey(part.role)]: LEFT_OUT })
+                  }
+                  onPutBack={() => onUnpin(part.role)}
                 />
               ))}
             </div>
@@ -318,6 +323,8 @@ function Part({
   onInspect,
   pinned,
   onUndo,
+  onLeaveOut,
+  onPutBack,
 }: {
   part: GuidePart;
   view: string;
@@ -331,6 +338,10 @@ function Part({
   pinned: boolean;
   /** Present only when no question on screen carries this pin. */
   onUndo?: () => void;
+  /** Builds without this part; offered only when it is optional. */
+  onLeaveOut: () => void;
+  /** Undoes `onLeaveOut`. */
+  onPutBack: () => void;
 }) {
   return (
     <div className="border border-gray-300 rounded p-3 w-64">
@@ -384,7 +395,15 @@ function Part({
           )}
         </div>
       )}
-      {part.blueprint ? (
+      {part.optional && (
+        <OptionalChoice
+          title={part.title}
+          leftOut={!!part.left_out}
+          onLeaveOut={onLeaveOut}
+          onPutBack={onPutBack}
+        />
+      )}
+      {part.left_out ? null : part.blueprint ? (
         <>
           <a
             href={downloadUrl(part.blueprint.id)}
@@ -399,6 +418,48 @@ function Part({
           Nothing in the catalog matches this combination yet.
         </span>
       )}
+    </div>
+  );
+}
+
+/** The two answers an optional fitting has: the part shown, or none. */
+function OptionalChoice({
+  title,
+  leftOut,
+  onLeaveOut,
+  onPutBack,
+}: {
+  title: string;
+  leftOut: boolean;
+  onLeaveOut: () => void;
+  onPutBack: () => void;
+}) {
+  const button = (selected: boolean) =>
+    `rounded border px-2 py-0.5 ${
+      selected ? 'border-blue-700 bg-blue-50 font-semibold' : 'border-gray-300'
+    }`;
+  return (
+    <div
+      role="group"
+      aria-label={`${title}: optional`}
+      className="my-1 flex gap-2 text-xs"
+    >
+      <button
+        type="button"
+        aria-pressed={!leftOut}
+        className={button(!leftOut)}
+        onClick={leftOut ? onPutBack : undefined}
+      >
+        Include
+      </button>
+      <button
+        type="button"
+        aria-pressed={leftOut}
+        className={button(leftOut)}
+        onClick={leftOut ? undefined : onLeaveOut}
+      >
+        None
+      </button>
     </div>
   );
 }
