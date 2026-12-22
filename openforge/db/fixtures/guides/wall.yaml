@@ -788,7 +788,8 @@ refinements:
 
   # The wall's base asks separately because a wall's clips and the
   # floor's need not agree, but most builds want them to, so the
-  # recommendation is whatever the floor's base was given.
+  # recommendation is whatever the floor's base was given, or its
+  # topless twin where the wall's texture has no unsupported base.
   - key: wall-base-clips
     role: wall-base
     browsable: true
@@ -812,18 +813,24 @@ refinements:
         value: 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|topless'
       - when: {selected: {base-clips: ['connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported']}}
         value: 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported'
+      - when: {selected: {base-clips: ['connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported']}}
+        value: 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|topless'
       - when: {selected: {base-clips: ['connection|magnetic,connection|openlock']}}
         value: 'connection|magnetic,connection|openlock'
       - when: {selected: {base-clips: ['connection|magnetic,connection|openlock,connection|openlock|topless']}}
         value: 'connection|magnetic,connection|openlock,connection|openlock|topless'
       - when: {selected: {base-clips: ['connection|magnetic,connection|openlock,connection|openlock|unsupported']}}
         value: 'connection|magnetic,connection|openlock,connection|openlock|unsupported'
+      - when: {selected: {base-clips: ['connection|magnetic,connection|openlock,connection|openlock|unsupported']}}
+        value: 'connection|magnetic,connection|openlock,connection|openlock|topless'
       - when: {selected: {base-clips: ['connection|openlock']}}
         value: 'connection|openlock'
       - when: {selected: {base-clips: ['connection|openlock,connection|openlock|topless']}}
         value: 'connection|openlock,connection|openlock|topless'
       - when: {selected: {base-clips: ['connection|openlock,connection|openlock|unsupported']}}
         value: 'connection|openlock,connection|openlock|unsupported'
+      - when: {selected: {base-clips: ['connection|openlock,connection|openlock|unsupported']}}
+        value: 'connection|openlock,connection|openlock|topless'
       - value: 'connection|magnetic,connection|openlock,connection|openlock|topless'
     titles:
       'connection|openlock': OpenLOCK
@@ -880,8 +887,7 @@ refinements:
       'connection|magnetic': Magnets
     exclude: ['connection|side', 'connection|openforge']
 
-  # Only s2w has a floor base the wall stands on. A floor size with no
-  # wall-lock base falls back to the magnetic one.
+  # Only s2w has a floor base the wall stands on.
   - key: wall-locks
     role: floor-base
     group: How do the pieces clip together?
