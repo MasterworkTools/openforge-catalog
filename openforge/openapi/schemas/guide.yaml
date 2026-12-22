@@ -53,10 +53,7 @@ properties:
 
       Absolute, because production and staging share the object bucket:
       one URL describes the object for both environments, so there is no
-      host to resolve per environment. Unlike the option-level `image`
-      beside it, which was authored as a relative path and is still
-      rendered nowhere; when those are finally shown the two should be
-      made to agree.
+      host to resolve per environment.
   steps:
     type: array
     minItems: 1
@@ -311,12 +308,10 @@ $defs:
           pattern: "^https://"
       image:
         type: string
+        format: uri
+        pattern: "^https://"
         description: >
-          Path to an illustration, relative to the image host. Authored
-          for the three wall methods and not rendered anywhere yet —
-          the explainer shows prose. Kept because the paths are real
-          and the intent is to show them; a reviewer will otherwise
-          keep reporting it as an orphan.
+          Absolute for the same reason as `hero_image`.
       views:
         type: object
         minProperties: 1

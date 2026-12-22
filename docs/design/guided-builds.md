@@ -265,7 +265,7 @@ steps:
       - key: s2w
         title: Modular (s2w)
         blurb: Wall, floor and base print separately and stack.
-        image: sets/dungeon_stone.s2w.wall.1.door+arched.png
+        image: https://objects.openforge.tools/guides/door.s2w.webp
         roles:                                  # two openforge pieces,
           floor: {require: ['build|s2w', 'shape|floor|wall']}   # so two bases
           wall: {require: ['build|separate wall', 'component|wall']}

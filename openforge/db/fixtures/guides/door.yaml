@@ -49,7 +49,6 @@ steps:
           Aether Studios: https://aether-studios.com/
           Fat Dragon Games: https://www.fatdragongames.com
           Dwarven Forge: https://dwarvenforge.com
-        image: sets/dungeon_stone.wall_on_tile.wall.1.png
         roles:
           # One base, shared. The wall is part of the tile, so there is
           # one openforge piece here rather than two — this is the only
@@ -89,7 +88,6 @@ steps:
           to go with their releases.
         links:
           Printable Scenery: https://www.printablescenery.com
-        image: sets/dungeon_stone.separate_wall.primary_wall.1.png
         roles:
           # Both bases belong to the print steps on this method: either
           # piece can be printed with its base built in. The floor takes
@@ -117,7 +115,6 @@ steps:
           I developed this system to merge the two approaches, and this
           is the most flexible. I recommend this approach — but you
           don't have to be pure, you can mix all three.
-        image: sets/dungeon_stone.s2w.wall.1.png
         roles:
           # The wall base is not here: it is the wall-print step's, so
           # that a single-piece wall can simply not have one. The floor
