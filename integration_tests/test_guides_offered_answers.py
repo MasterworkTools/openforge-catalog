@@ -17,7 +17,7 @@ and the availability endpoint says what is *refused* there.
 # Not `wall`: it offers mortar_and_stone at its widest sizes with no
 # wall base of that texture to stand on, which is a gap in the catalog
 # rather than in the guide.
-GUARDED = ("corner", "door", "floor", "window")
+GUARDED = ("corner", "door", "drain", "floor", "window")
 
 #: Reachability is the weaker claim and holds for more guides: it asks
 #: only that a documented answer be reachable somewhere, which a guide
