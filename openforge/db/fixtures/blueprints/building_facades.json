@@ -13190,6 +13190,132 @@
     },
     {
         "file_metadata": {
+            "file": "brick#foundation,wall+low.IA.magnetic+snap.stl",
+            "file_modified_at": "2026-12-22T23:16:20.681173",
+            "full_name": "tiles/building_facades/foundations/walls/magnetic+snap/brick#foundation,wall+low.IA.magnetic+snap.stl",
+            "md5": "ef3c483118072883565a0ae92791734b",
+            "size": 4190784,
+            "storage_address": "https://objects.openforge.tools/models/ef3c48/ef3c483118072883565a0ae92791734b.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/ef3c48/ef3c483118072883565a0ae92791734b.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "component|foundation",
+            "component|wall|low",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "shape|wall|low",
+            "size|openlock|IA",
+            "size|width|1",
+            "texture|brick"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
             "file": "brick#foundation,wall+medium.IA.magnetic+snap.stl",
             "file_modified_at": "2026-12-08T03:14:45.676294",
             "full_name": "tiles/building_facades/foundations/walls/magnetic+snap/brick#foundation,wall+medium.IA.magnetic+snap.stl",
@@ -13562,6 +13688,134 @@
             "connection|side",
             "connection|side|openlock",
             "shape|wall",
+            "size|openlock|IA",
+            "size|width|1",
+            "texture|brick"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "brick#foundation,wall+low.IA.magnetic+snap,side.stl",
+            "file_modified_at": "2026-12-22T23:16:20.585174",
+            "full_name": "tiles/building_facades/foundations/walls/magnetic+snap/side/brick#foundation,wall+low.IA.magnetic+snap,side.stl",
+            "md5": "1bdbca3f79e3dfbb302e22dc8ab45142",
+            "size": 4205184,
+            "storage_address": "https://objects.openforge.tools/models/1bdbca/1bdbca3f79e3dfbb302e22dc8ab45142.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/1bdbca/1bdbca3f79e3dfbb302e22dc8ab45142.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "component|foundation",
+            "component|wall|low",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|side",
+            "connection|side|openlock",
+            "shape|wall|low",
             "size|openlock|IA",
             "size|width|1",
             "texture|brick"
@@ -49796,6 +50050,136 @@
             "size|width|2",
             "texture|stone_brick",
             "texture|stone_brick|ground"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "stone_brick%upper#wall,timber_c.IA.magnetic+snap,side.stl",
+            "file_modified_at": "2026-12-22T23:16:22.867152",
+            "full_name": "tiles/building_facades/stone_brick/separate_wall/wall/magnetic+snap/side/stone_brick%upper#wall,timber_c.IA.magnetic+snap,side.stl",
+            "md5": "04663fad27f66b7e328da1d162ef9b80",
+            "size": 15097484,
+            "storage_address": "https://objects.openforge.tools/models/04663f/04663fad27f66b7e328da1d162ef9b80.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/04663f/04663fad27f66b7e328da1d162ef9b80.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|separate wall",
+            "component|wall",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|side",
+            "connection|side|openlock",
+            "decoration|timber|c",
+            "shape|wall",
+            "size|openlock|IA",
+            "size|width|1",
+            "texture|stone_brick",
+            "texture|stone_brick|upper"
         ],
         "type": "model"
     },

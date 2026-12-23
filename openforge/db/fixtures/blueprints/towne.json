@@ -30543,6 +30543,394 @@
     },
     {
         "file_metadata": {
+            "file": "towne%wood#floor+internal_corner+s2w.2x2.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-22T23:29:46.481777",
+            "full_name": "tiles/towne/s2w/internal_corner/floor#internal_corner+s2w/openlock+unsupported,magnetic+snap/towne%wood#floor+internal_corner+s2w.2x2.openlock+unsupported,magnetic+snap.stl",
+            "md5": "11eed71de5ede46e16c2b734807021e1",
+            "size": 21112484,
+            "storage_address": "https://objects.openforge.tools/models/11eed7/11eed71de5ede46e16c2b734807021e1.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/11eed7/11eed71de5ede46e16c2b734807021e1.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|s2w",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|floor|s2w",
+            "shape|floor|wall|internal_corner",
+            "shape|square",
+            "size|depth|2",
+            "size|width|2",
+            "texture|towne",
+            "texture|towne|wood"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "towne%wood#floor+internal_corner+s2w.2x2.openlock+unsupported.stl",
+            "file_modified_at": "2026-12-22T23:29:54.419133",
+            "full_name": "tiles/towne/s2w/internal_corner/floor#internal_corner+s2w/openlock+unsupported/towne%wood#floor+internal_corner+s2w.2x2.openlock+unsupported.stl",
+            "md5": "96db69b4538bd42f4932174cdbd7dcde",
+            "size": 19749284,
+            "storage_address": "https://objects.openforge.tools/models/96db69/96db69b4538bd42f4932174cdbd7dcde.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/96db69/96db69b4538bd42f4932174cdbd7dcde.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|s2w",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|floor|s2w",
+            "shape|floor|wall|internal_corner",
+            "shape|square",
+            "size|depth|2",
+            "size|width|2",
+            "texture|towne",
+            "texture|towne|wood"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "towne%wood#floor+internal_corner+s2w.2x2.openlock.stl",
+            "file_modified_at": "2026-12-22T23:29:57.400945",
+            "full_name": "tiles/towne/s2w/internal_corner/floor#internal_corner+s2w/openlock/towne%wood#floor+internal_corner+s2w.2x2.openlock.stl",
+            "md5": "822c1f0991eb94ce30115961dfc80d7a",
+            "size": 19809284,
+            "storage_address": "https://objects.openforge.tools/models/822c1f/822c1f0991eb94ce30115961dfc80d7a.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/822c1f/822c1f0991eb94ce30115961dfc80d7a.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|s2w",
+            "connection|openlock",
+            "shape|floor",
+            "shape|floor|s2w",
+            "shape|floor|wall|internal_corner",
+            "shape|square",
+            "size|depth|2",
+            "size|width|2",
+            "texture|towne",
+            "texture|towne|wood"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
             "file": "towne%wood#floor+internal_corner+s2w.2x2.openforge.stl",
             "file_modified_at": "2025-05-30T09:55:56.193501",
             "full_name": "tiles/towne/s2w/internal_corner/floor#internal_corner+s2w/towne%wood#floor+internal_corner+s2w.2x2.openforge.stl",
@@ -140497,6 +140885,270 @@
             "size|width|4",
             "texture|towne",
             "texture|towne|stucco-stone"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "towne+stone#window+square.IA.magnetic+snap,side.stl",
+            "file_modified_at": "2026-12-22T23:35:52.664981",
+            "full_name": "tiles/towne/separate_wall/primary_walls/window+square/magnetic+snap/side/towne+stone#window+square.IA.magnetic+snap,side.stl",
+            "md5": "ad3a1bd26aa72d3c5ad08cad88194390",
+            "size": 11610984,
+            "storage_address": "https://objects.openforge.tools/models/ad3a1b/ad3a1bd26aa72d3c5ad08cad88194390.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/ad3a1b/ad3a1bd26aa72d3c5ad08cad88194390.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|separate wall",
+            "component|wall",
+            "component|window",
+            "component|window|square",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|side",
+            "connection|side|openlock",
+            "shape|square",
+            "shape|wall",
+            "size|openlock|IA",
+            "size|width|1",
+            "texture|towne",
+            "texture|towne|stone"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "towne+stucco#window+square.IA.magnetic+snap,side.stl",
+            "file_modified_at": "2026-12-22T23:35:53.458974",
+            "full_name": "tiles/towne/separate_wall/primary_walls/window+square/magnetic+snap/side/towne+stucco#window+square.IA.magnetic+snap,side.stl",
+            "md5": "b3057b525b08aa00d248f0c580fd975d",
+            "size": 12468984,
+            "storage_address": "https://objects.openforge.tools/models/b3057b/b3057b525b08aa00d248f0c580fd975d.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/b3057b/b3057b525b08aa00d248f0c580fd975d.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|separate wall",
+            "component|wall",
+            "component|window",
+            "component|window|square",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|side",
+            "connection|side|openlock",
+            "shape|square",
+            "shape|wall",
+            "size|openlock|IA",
+            "size|width|1",
+            "texture|towne",
+            "texture|towne|stucco"
         ],
         "type": "model"
     },
