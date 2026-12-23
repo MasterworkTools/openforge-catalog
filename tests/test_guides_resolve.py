@@ -2807,6 +2807,65 @@ def test_an_arched_door_wall_offers_only_a_door():
     assert "wall.lintel" not in parts
 
 
+def _window_wall():
+    wall = _wall("a window wall", "frame")
+    wall["blueprint_config"]["parts"].insert(
+        0,
+        {
+            "name": "shutters",
+            "optional": True,
+            "tags": {"require": [{"tag": "interface|shutters"}]},
+        },
+    )
+    return wall
+
+
+SHUTTERS = {"id": "s", "blueprint_name": "shutters", "tags": ["interface|shutters"]}
+FRAME = {"id": "f", "blueprint_name": "frame", "tags": ["interface|frame"]}
+
+
+def _window(selections=None):
+    finder = matching_finder([_window_wall(), BASE, SHUTTERS, FRAME])
+    selections = {"method": "separate", **(selections or {})}
+    # Any md5 finds the shutters, so only the left-out guard keeps `none` unpinned.
+    pinned = {**SHUTTERS, "id": "pinned shutters"}
+    return parts_by_role(
+        resolve(SLOT_GUIDE, selections, finder, find_pinned=lambda md5: pinned)
+    )
+
+
+def test_an_optional_fitting_is_recommended_where_one_exists():
+    shutters = _window()["wall.shutters"]
+
+    assert shutters["blueprint"]["id"] == "s"
+    assert shutters["optional"] is True
+    assert shutters["left_out"] is False
+
+
+def test_an_optional_fitting_can_be_left_out():
+    shutters = _window({"part.wall.shutters": "none"})["wall.shutters"]
+
+    assert shutters["blueprint"] is None
+    assert shutters["left_out"] is True
+    assert shutters["pinned"] is False
+
+
+def test_an_optional_fitting_can_be_picked_by_hand():
+    shutters = _window({"part.wall.shutters": "abc123"})["wall.shutters"]
+
+    assert shutters["blueprint"]["id"] == "pinned shutters"
+    assert shutters["pinned"] is True
+    assert shutters["left_out"] is False
+
+
+def test_a_fitting_the_wall_needs_cannot_be_left_out():
+    frame = _window({"part.wall.frame": "none"})["wall.frame"]
+
+    assert frame["optional"] is False
+    assert frame["left_out"] is False
+    assert frame["blueprint"] is not None
+
+
 def _choice(tag):
     return {"tag": tag}
 

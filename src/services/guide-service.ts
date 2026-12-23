@@ -191,6 +191,8 @@ export interface GuidePart {
   relaxable: string[];
   /** True when this part is the one the person picked, not the search's. */
   pinned: boolean;
+  optional: boolean;
+  left_out: boolean;
   /**
    * The angle this piece reads best from, when it is not the one the
    * list is turned to. Held as an offset from the list's angle rather
@@ -206,6 +208,9 @@ export function pinKey(role: string): string {
 }
 
 const PIN = 'part.';
+
+/** Must match `LEFT_OUT` in resolve.py. */
+export const LEFT_OUT = 'none';
 
 export interface GuideDocument {
   key: string;
