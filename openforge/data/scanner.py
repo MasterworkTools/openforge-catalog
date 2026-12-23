@@ -438,6 +438,9 @@ def filter_shape(tags):
     # all. None of these 15 sources collides with the shape moves
     # below, so this is only a question of when.
     _handle_decorations(tags)
+    # `,hidden` in a form marks a guide-only part. Before the wall check,
+    # which would count it as a second component.
+    _move_tag_chain(tags, ["component", "hidden"], ["hidden"])
     if ("shape", "wall") in tags:
         if not _check_wall_alone(tags):
             tags.discard(("component", "wall"))

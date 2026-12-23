@@ -8,6 +8,10 @@ import openforge.db.sql.tags as tag_sql
 from openforge.db.sql.tag_utils import array_to_tag
 from openforge.openapi import validate_schema
 
+# Guide-only parts. Part search never shows them; the guide routes call
+# the tag SQL directly, so they still do.
+HIDDEN = {"tag": "hidden"}
+
 
 def get_blueprint_tags(blueprint_id: uuid.UUID):
     with current_app.db.connection() as conn:
@@ -85,6 +89,8 @@ def query_tags():
                 # the counts describe the same set as the results.
                 deny_children = request.json.get("deny_children", [])
                 allow = request.json.get("allow", [])
+            deny = deny + [HIDDEN]
+            deny_children = deny_children + [HIDDEN]
             next = request.args.get("next")
             previous = request.args.get("previous")
             limit = request.args.get("limit", 20)

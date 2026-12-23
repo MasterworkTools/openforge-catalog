@@ -291,3 +291,31 @@ def test_query_tags_start_count_describes_the_same_set(auth_client, wall_variant
     ]
     assert second.json["paging"]["start_count"] == 1
     assert second.json["paging"]["total_count"] == 2
+
+
+def test_part_search_leaves_out_hidden_parts(auth_client, test_db):
+    """Guide-only parts: absent from search results, counts and facets.
+
+    The guide resolves through the tag SQL directly, which still finds
+    them.
+    """
+    shown = named_blueprint_with_tags(test_db, "a shown base", ["shape|base"])
+    named_blueprint_with_tags(test_db, "b hidden base", ["shape|base", "hidden"])
+    named_blueprint_with_tags(
+        test_db, "c hidden child", ["shape|base", "hidden|guide_only"]
+    )
+
+    resp = auth_client.post(
+        "/api/blueprints/tags", json={"require": [{"tag": "shape|base"}]}
+    )
+
+    assert resp.status_code == 200
+    assert [b["id"] for b in resp.json["blueprints"]] == [str(shown["id"])]
+    assert resp.json["paging"]["total_count"] == 1
+    assert resp.json["tag_counts"]["shape|base"] == 1
+    assert not any(t.startswith("hidden") for t in resp.json["tag_counts"])
+
+    with test_db.connection() as conn:
+        with conn.cursor(row_factory=dict_row) as curs:
+            found = tag_sql.tag_search_blueprints(curs, [], [{"tag": "shape|base"}], [])
+    assert len(found) == 3
