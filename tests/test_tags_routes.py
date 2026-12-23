@@ -299,10 +299,10 @@ def test_part_search_leaves_out_hidden_parts(auth_client, test_db):
     The guide resolves through the tag SQL directly, which still finds
     them.
     """
-    shown = named_blueprint_with_tags(test_db, "a shown base", ["shape|base"])
-    named_blueprint_with_tags(test_db, "b hidden base", ["shape|base", "hidden"])
+    shown = named_blueprint_with_tags(test_db, "c shown base", ["shape|base"])
+    named_blueprint_with_tags(test_db, "a hidden base", ["shape|base", "hidden"])
     named_blueprint_with_tags(
-        test_db, "c hidden child", ["shape|base", "hidden|guide_only"]
+        test_db, "b hidden child", ["shape|base", "hidden|guide_only"]
     )
 
     resp = auth_client.post(
@@ -312,6 +312,8 @@ def test_part_search_leaves_out_hidden_parts(auth_client, test_db):
     assert resp.status_code == 200
     assert [b["id"] for b in resp.json["blueprints"]] == [str(shown["id"])]
     assert resp.json["paging"]["total_count"] == 1
+    # The hidden parts sort first, so they would show here as rows before.
+    assert resp.json["paging"]["start_count"] == 0
     assert resp.json["tag_counts"]["shape|base"] == 1
     assert not any(t.startswith("hidden") for t in resp.json["tag_counts"])
 
