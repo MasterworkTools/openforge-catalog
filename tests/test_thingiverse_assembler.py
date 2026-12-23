@@ -137,6 +137,23 @@ class TestModelResolution:
         md5s = {m["file_md5"] for m in thing["files"]["models"]}
         assert md5s == {"md5a"}
 
+    def test_select_leaves_out_hidden_parts(self, test_db, tmp_path):
+        manifest = make_manifest(
+            tmp_path,
+            "name: X\nfiles:\n  models:\n"
+            "    - select:\n        require: ['texture|cave']\n",
+        )
+        with test_db.connection() as conn:
+            with conn.cursor(row_factory=dict_row) as curs:
+                insert_model(curs, "plain", "md5a", ["texture|cave"])
+                insert_model(curs, "hidden", "md5b", ["texture|cave", "hidden"])
+                insert_model(
+                    curs, "hidden_child", "md5c", ["texture|cave", "hidden|guide_only"]
+                )
+                thing = assemble_thing(curs, manifest)
+        md5s = {m["file_md5"] for m in thing["files"]["models"]}
+        assert md5s == {"md5a"}
+
     def test_select_matching_nothing_raises(self, test_db, tmp_path):
         manifest = make_manifest(
             tmp_path,

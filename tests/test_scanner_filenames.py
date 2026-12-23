@@ -2288,3 +2288,28 @@ def test_a_wall_with_no_other_component_keeps_component_wall():
 
     assert ("shape", "wall") in tags
     assert ("component", "wall") in tags
+
+
+@pytest.mark.parametrize(
+    "filename, kept",
+    [
+        (
+            "plain#base+single_piece+square,hidden.2x2.openlock.stl",
+            ("shape", "base", "single_piece"),
+        ),
+        ("dungeon_stone#wall,hidden.A.openlock.stl", ("component", "wall")),
+    ],
+)
+def test_hidden_in_a_form_marks_a_guide_only_part(filename, kept):
+    """The marker is its own tag and changes nothing else about the part.
+
+    The wall case is why the move runs before the wall check: left as
+    `component|hidden`, it counts as a second component and the wall
+    loses `component|wall`.
+    """
+    tags = set()
+    parse_file_tags({"file": filename, "full_name": filename, "path": []}, tags, None)
+
+    assert ("hidden",) in tags
+    assert ("component", "hidden") not in tags
+    assert kept in tags
