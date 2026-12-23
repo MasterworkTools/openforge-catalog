@@ -8,6 +8,10 @@ from openforge.db import get_logger
 
 from .tag_utils import array_to_tag, convert_tag_dict, tag_to_array
 
+# Guide-only parts. Part search and Thingiverse selectors exclude them;
+# the guide routes call these queries without it, so guides still see them.
+HIDDEN = {"tag": "hidden"}
+
 
 def _log_query(query: sql.Composed | sql.SQL) -> None:
     """Dump a query, but only when something is listening.

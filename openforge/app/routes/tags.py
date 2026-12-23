@@ -85,6 +85,8 @@ def query_tags():
                 # the counts describe the same set as the results.
                 deny_children = request.json.get("deny_children", [])
                 allow = request.json.get("allow", [])
+            deny = deny + [tag_sql.HIDDEN]
+            deny_children = deny_children + [tag_sql.HIDDEN]
             next = request.args.get("next")
             previous = request.args.get("previous")
             limit = request.args.get("limit", 20)
