@@ -1,5 +1,6 @@
 key: drain
 title: Drain
+hero_image: https://objects.openforge.tools/guides/guide.drain.webp
 summary: A wall with a drain at its foot
 position: 6
 
@@ -210,9 +211,10 @@ steps:
   - key: connectors
     prompt: Side clips on the wall ends?
     blurb: >
-      The 1×1 drain opens onto both ends of the wall. In dungeon stone
-      it keeps only the upper clip; in cut stone the drain fills the
-      clip bays, so a cut stone 1×1 has no side clips.
+      The 1×1 drain opens onto both ends of the wall, so it keeps only
+      the upper clip. In cut stone, a 1×1 with side clips comes only as
+      a separate wall printed in one piece, base included, with
+      unsupported OpenLOCK or magnetic snap.
     default:
       - {when: {selected: {method: [wall-on-tile]}}, value: none}
       - {value: side-openlock}
