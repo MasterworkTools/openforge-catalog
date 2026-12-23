@@ -1,6 +1,726 @@
 [
     {
         "file_metadata": {
+            "file": "manhole_cover_bird.stl",
+            "file_modified_at": "2018-11-13T21:28:39",
+            "full_name": "tiles/streets/floors/manhole_covers/manhole_cover_bird.stl",
+            "md5": "9f135131b2e1e36043908ca05e97b139",
+            "size": 103084,
+            "storage_address": "https://objects.openforge.tools/models/9f1351/9f135131b2e1e36043908ca05e97b139.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/9f1351/9f135131b2e1e36043908ca05e97b139.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": true,
+        "tags": [
+            "interface|manhole|round",
+            "part|manhole_cover"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "manhole_cover_laurel-crown.stl",
+            "file_modified_at": "2018-11-13T21:28:39",
+            "full_name": "tiles/streets/floors/manhole_covers/manhole_cover_laurel-crown.stl",
+            "md5": "8c6b8538c783eed5f8d4a6230a16d4c5",
+            "size": 140684,
+            "storage_address": "https://objects.openforge.tools/models/8c6b85/8c6b8538c783eed5f8d4a6230a16d4c5.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/8c6b85/8c6b8538c783eed5f8d4a6230a16d4c5.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": true,
+        "tags": [
+            "interface|manhole|round",
+            "part|manhole_cover"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "manhole_half_round_grate.stl",
+            "file_modified_at": "2018-11-13T21:28:39",
+            "full_name": "tiles/streets/floors/manhole_covers/manhole_half_round_grate.stl",
+            "md5": "e57960765c017cc406e78fc1e29691b7",
+            "size": 95284,
+            "storage_address": "https://objects.openforge.tools/models/e57960/e57960765c017cc406e78fc1e29691b7.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/e57960/e57960765c017cc406e78fc1e29691b7.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": true,
+        "tags": [
+            "interface|manhole|half_round",
+            "part|manhole_cover"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "manhole_rectangle_grate.stl",
+            "file_modified_at": "2018-11-13T21:28:39",
+            "full_name": "tiles/streets/floors/manhole_covers/manhole_rectangle_grate.stl",
+            "md5": "7357204742d3a8b5ea33e03eb8de39ab",
+            "size": 74484,
+            "storage_address": "https://objects.openforge.tools/models/735720/7357204742d3a8b5ea33e03eb8de39ab.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/735720/7357204742d3a8b5ea33e03eb8de39ab.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": true,
+        "tags": [
+            "interface|manhole|rectangle",
+            "part|manhole_cover"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "manhole_round_grate.stl",
+            "file_modified_at": "2018-11-13T21:28:39",
+            "full_name": "tiles/streets/floors/manhole_covers/manhole_round_grate.stl",
+            "md5": "f4626098d98a03648155ea96fedefd74",
+            "size": 117684,
+            "storage_address": "https://objects.openforge.tools/models/f46260/f4626098d98a03648155ea96fedefd74.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/f46260/f4626098d98a03648155ea96fedefd74.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": true,
+        "tags": [
+            "interface|manhole|round",
+            "part|manhole_cover"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "manhole_square_grate.stl",
+            "file_modified_at": "2018-11-13T21:28:39",
+            "full_name": "tiles/streets/floors/manhole_covers/manhole_square_grate.stl",
+            "md5": "773ec2285b5e08a7b206399e4f90583d",
+            "size": 74484,
+            "storage_address": "https://objects.openforge.tools/models/773ec2/773ec2285b5e08a7b206399e4f90583d.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/773ec2/773ec2285b5e08a7b206399e4f90583d.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": true,
+        "tags": [
+            "interface|manhole|square",
+            "part|manhole_cover"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
             "file": "streets%brick_sidewalk#floor,curb+a.2x1.magnetic+snap,openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:16:17.553531",
             "full_name": "tiles/streets/floors/sidewalk/openlock+unsupported,magnetic+snap/streets%brick_sidewalk#floor,curb+a.2x1.magnetic+snap,openlock+unsupported.stl",
@@ -16377,6 +17097,17 @@
         "config": {
             "parts": [
                 {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|half_round"
+                            }
+                        ]
+                    }
+                },
+                {
                     "name": "base",
                     "optional": true,
                     "tags": {
@@ -16523,7 +17254,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|edge_gutter",
             "component|edge_gutter|straight",
@@ -16542,6 +17273,17 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|half_round"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -16689,7 +17431,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|edge_gutter",
             "component|edge_gutter|straight",
@@ -16708,6 +17450,17 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|rectangle"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -16855,7 +17608,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|edge_gutter",
             "component|edge_gutter|straight",
@@ -16874,6 +17627,17 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|rectangle"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -17021,7 +17785,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|edge_gutter",
             "component|edge_gutter|straight",
@@ -19621,6 +20385,17 @@
         "config": {
             "parts": [
                 {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|round"
+                            }
+                        ]
+                    }
+                },
+                {
                     "name": "base",
                     "optional": true,
                     "tags": {
@@ -19767,7 +20542,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|gutter",
             "component|gutter|corner",
@@ -19786,6 +20561,17 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|square"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -19933,7 +20719,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|gutter",
             "component|gutter|corner",
@@ -20117,6 +20903,17 @@
         "config": {
             "parts": [
                 {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|round"
+                            }
+                        ]
+                    }
+                },
+                {
                     "name": "base",
                     "optional": true,
                     "tags": {
@@ -20263,7 +21060,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|gutter",
             "component|gutter|cross",
@@ -20282,6 +21079,17 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|round"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -20429,7 +21237,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|gutter",
             "component|gutter|cross",
@@ -20448,6 +21256,17 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|square"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -20595,7 +21414,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|gutter",
             "component|gutter|cross",
@@ -20614,6 +21433,17 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|square"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -20761,7 +21591,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|gutter",
             "component|gutter|cross",
@@ -21109,6 +21939,17 @@
         "config": {
             "parts": [
                 {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|round"
+                            }
+                        ]
+                    }
+                },
+                {
                     "name": "base",
                     "optional": true,
                     "tags": {
@@ -21255,7 +22096,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|gutter",
             "component|gutter|end",
@@ -21274,6 +22115,17 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|round"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -21421,7 +22273,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|gutter",
             "component|gutter|end",
@@ -21440,6 +22292,17 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|square"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -21587,7 +22450,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|gutter",
             "component|gutter|end",
@@ -21606,6 +22469,17 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|square"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -21753,7 +22627,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|gutter",
             "component|gutter|end",
@@ -22101,6 +22975,17 @@
         "config": {
             "parts": [
                 {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|half_round"
+                            }
+                        ]
+                    }
+                },
+                {
                     "name": "base",
                     "optional": true,
                     "tags": {
@@ -22247,7 +23132,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|edge_manhole",
             "component|edge_manhole|round",
@@ -22266,6 +23151,17 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|half_round"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -22413,7 +23309,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|edge_manhole",
             "component|edge_manhole|round",
@@ -22432,6 +23328,17 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|rectangle"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -22579,7 +23486,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|edge_manhole",
             "component|edge_manhole|square",
@@ -22598,6 +23505,17 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|rectangle"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -22745,7 +23663,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|edge_manhole",
             "component|edge_manhole|square",
@@ -22764,6 +23682,17 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|round"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -22911,7 +23840,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|gutter",
             "component|gutter|straight",
@@ -22930,6 +23859,17 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|round"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -23077,7 +24017,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|gutter",
             "component|gutter|straight",
@@ -23096,6 +24036,17 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|square"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -23243,7 +24194,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|gutter",
             "component|gutter|straight",
@@ -23262,6 +24213,17 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|square"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -23409,7 +24371,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|gutter",
             "component|gutter|straight",
@@ -23921,6 +24883,17 @@
         "config": {
             "parts": [
                 {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|round"
+                            }
+                        ]
+                    }
+                },
+                {
                     "name": "base",
                     "optional": true,
                     "tags": {
@@ -24067,7 +25040,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|gutter",
             "component|gutter|tee",
@@ -24086,6 +25059,17 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|round"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -24233,7 +25217,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|gutter",
             "component|gutter|tee",
@@ -24252,6 +25236,17 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|square"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -24399,7 +25394,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|gutter",
             "component|gutter|tee",
@@ -24418,6 +25413,17 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "manhole cover",
+                    "optional": true,
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|manhole|square"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -24565,7 +25571,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "component|gutter",
             "component|gutter|tee",
