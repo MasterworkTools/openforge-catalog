@@ -17,6 +17,7 @@ import {
 } from '@/hooks/use-drag-rotation';
 import { ConfigTags } from '@/types';
 import { downloadFiles, downloadUrl } from '@/utils/blueprint-utils';
+import { downloadOnePiece, onePieceParts } from '@/utils/one-piece';
 import PartSelectionModal from '../part-selection-modal';
 import { GuideSprite } from './guide-sprite';
 import { SpriteControls } from '../sprite-controls';
@@ -138,6 +139,7 @@ export function GuideParts({
     ),
   ];
   const repeats = repeatsOf(parts);
+  const joined = onePieceParts(parts);
   // Re-read every render, so the dialog describes the resolution on
   // screen rather than the one it was opened on.
   const inspected = parts.find((part) => part.role === inspecting) ?? null;
@@ -195,6 +197,7 @@ export function GuideParts({
           <p className="text-xs text-gray-500 max-w-[10rem]">
             Pick a side, or drag the pieces. They all turn together.
           </p>
+          {joined && <OnePieceButton joined={joined} parts={parts} />}
           {urls.length > 0 && (
             <button
               type="button"
@@ -236,6 +239,61 @@ export function GuideParts({
         }
       />
     </section>
+  );
+}
+
+/**
+ * Saves the floor, wall and base joined into one STL, and every other
+ * part (a door, a pane) as its own file beside it.
+ */
+function OnePieceButton({
+  joined,
+  parts,
+}: {
+  joined: NonNullable<ReturnType<typeof onePieceParts>>;
+  parts: GuidePart[];
+}) {
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const inJoin = new Set(Object.values(joined).map((part) => part.role));
+  const rest = [
+    ...new Set(
+      parts.flatMap((part) =>
+        part.blueprint && !inJoin.has(part.role)
+          ? [downloadUrl(part.blueprint.id)]
+          : []
+      )
+    ),
+  ];
+  const download = async () => {
+    setBusy(true);
+    setFailed(false);
+    try {
+      await downloadOnePiece(joined);
+      if (rest.length > 0) downloadFiles(rest);
+    } catch (e) {
+      console.error('Error joining the one-piece print:', e);
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="flex flex-col gap-1 max-w-[10rem]">
+      <button
+        type="button"
+        disabled={busy}
+        className="border border-blue-700 bg-blue-50 rounded px-3 py-2 text-sm font-semibold"
+        onClick={download}
+      >
+        {busy ? 'Joining…' : 'Download as one piece'}
+      </button>
+      {failed && (
+        <p role="alert" className="text-xs text-red-700">
+          The parts could not be joined. Download them separately instead.
+        </p>
+      )}
+    </div>
   );
 }
 

@@ -1,0 +1,103 @@
+/** @jest-environment node */
+import { bounds, joinStl, parseStl } from '../stl-join';
+
+/** A box's twelve triangles as an ASCII STL. */
+function asciiBox(lo: number[], hi: number[]): string {
+  const c = (i: number) => [
+    i & 1 ? hi[0] : lo[0],
+    i & 2 ? hi[1] : lo[1],
+    i & 4 ? hi[2] : lo[2],
+  ];
+  const faces = [
+    [0, 1, 3], [0, 3, 2], [4, 6, 7], [4, 7, 5],
+    [0, 4, 5], [0, 5, 1], [2, 3, 7], [2, 7, 6],
+    [0, 2, 6], [0, 6, 4], [1, 5, 7], [1, 7, 3],
+  ];
+  const body = faces
+    .map((f) =>
+      [
+        'facet normal 0 0 0',
+        'outer loop',
+        ...f.map((i) => `vertex ${c(i).join(' ')}`),
+        'endloop',
+        'endfacet',
+      ].join('\n')
+    )
+    .join('\n');
+  return `solid box\n${body}\nendsolid box\n`;
+}
+
+function buffer(text: string): ArrayBuffer {
+  return new TextEncoder().encode(text).buffer as ArrayBuffer;
+}
+
+/** The bounds of the triangles at [from, from + count) in a joined STL. */
+function partBounds(joined: ArrayBuffer, from: number, count: number) {
+  const mesh = parseStl(joined).slice(from * 9, (from + count) * 9);
+  const b = bounds(mesh);
+  const r = (v: number[]) => v.map((x) => Math.round(x * 100) / 100);
+  return { min: r(b.min), max: r(b.max) };
+}
+
+describe('joinStl', () => {
+  // A 2x2 one-piece base, an s2w floor authored at y 12.7..50.8 the way
+  // the catalog's are, and a wall centred on the origin standing at z 6.
+  const base = asciiBox([0, 0, 0], [50.8, 50.8, 6]);
+  const floor = asciiBox([0, 12.7, 0], [50.8, 50.8, 4]);
+  const wall = asciiBox([-25.4, -6.35, 6], [25.4, 6.35, 56]);
+
+  const joined = joinStl({
+    'floor-base': buffer(base),
+    floor: buffer(floor),
+    wall: buffer(wall),
+  });
+
+  it('writes every triangle of the three parts as one binary STL', () => {
+    expect(new DataView(joined).getUint32(80, true)).toBe(36);
+    expect(joined.byteLength).toBe(84 + 36 * 50);
+  });
+
+  it('leaves the base on the origin', () => {
+    expect(partBounds(joined, 0, 12)).toEqual({
+      min: [0, 0, 0],
+      max: [50.8, 50.8, 6],
+    });
+  });
+
+  it('seats the floor on the base, clear of the wall strip', () => {
+    expect(partBounds(joined, 12, 12)).toEqual({
+      min: [0, 0, 6],
+      max: [50.8, 38.1, 10],
+    });
+  });
+
+  it('stands the wall on the wall strip, on the base', () => {
+    expect(partBounds(joined, 24, 12)).toEqual({
+      min: [0, 38.1, 6],
+      max: [50.8, 50.8, 56],
+    });
+  });
+
+  it('places a wall by its own footprint, wherever it was authored', () => {
+    const offset = asciiBox([0, 23.65, 0], [50.8, 36.35, 50]);
+    const moved = joinStl({
+      'floor-base': buffer(base),
+      floor: buffer(floor),
+      wall: buffer(offset),
+    });
+    expect(partBounds(moved, 24, 12)).toEqual({
+      min: [0, 38.1, 6],
+      max: [50.8, 50.8, 56],
+    });
+  });
+
+  it('reads back a binary STL it wrote', () => {
+    expect(parseStl(joined).length).toBe(36 * 9);
+  });
+
+  it('refuses something that is not an STL', () => {
+    expect(() => parseStl(buffer('<html>Not found</html>'))).toThrow(
+      'Not an STL file'
+    );
+  });
+});
