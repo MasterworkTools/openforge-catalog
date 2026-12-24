@@ -2331,6 +2331,32 @@ def test_a_fallback_ignores_a_later_answer_only_assumed(guide):
     assert _clips_recommended(guide, {**sent, "clips": CLIP_PLAIN}) == CLIP_PLAIN
 
 
+def test_a_fallback_reads_an_earlier_answer_only_assumed(guide):
+    guide = _clips_guide(
+        guide,
+        [
+            {"value": "connection|openlock|unsupported"},
+            {"when": {"selected": {"pre": ["on"]}}, "value": CLIP_SNAP},
+            {"value": CLIP_PLAIN},
+        ],
+    )
+    guide["refinements"].insert(
+        0,
+        {
+            "key": "pre",
+            "role": "*",
+            "prompt": "Pre?",
+            "on_tags": {"require": ["connection|side"]},
+            "off_tags": {"deny": ["connection|side"]},
+            "default": "on",
+        },
+    )
+    sent = {"method": "separate-wall"}
+
+    assert _clips_recommended(guide, sent) == CLIP_SNAP
+    assert _clips_recommended(guide, {**sent, "clips": CLIP_PLAIN}) == CLIP_SNAP
+
+
 def test_a_fallback_reads_an_earlier_answer(guide):
     guide = _clips_guide(
         guide,
