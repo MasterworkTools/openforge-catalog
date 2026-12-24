@@ -4,49 +4,60 @@ import { JoinRole, joinStl } from './stl-join';
 /** The base tag that turns a wall-on-tile build into one print. */
 export const SINGLE_PIECE_BASE = 'shape|base|single_piece';
 
+/**
+ * A floor or wall with no base of its own. One with its base built in
+ * would stand a base's height too high on the one-piece base.
+ */
+const BARE = 'connection|openforge';
+
 const ROLES: JoinRole[] = ['floor-base', 'floor', 'wall'];
 
+/** A part to join: where to fetch it and its file name. */
+export interface JoinFile {
+  url: string;
+  name: string;
+}
+
+export type OnePiece = Record<JoinRole, JoinFile>;
+
 /**
- * The floor, wall and one-piece base to join, by role, or null when this
+ * The one-piece base, bare floor and bare wall to join, or null when this
  * build is not a one-piece print or one of the three is missing.
  */
-export function onePieceParts(
-  parts: GuidePart[]
-): Record<JoinRole, GuidePart> | null {
+export function onePieceParts(parts: GuidePart[]): OnePiece | null {
   const byRole = new Map(parts.map((part) => [part.role, part]));
-  const found = ROLES.map((role) => byRole.get(role));
-  if (found.some((part) => !part?.blueprint?.storage_address || part.left_out)) {
-    return null;
+  const files: Partial<OnePiece> = {};
+  for (const role of ROLES) {
+    const part = byRole.get(role);
+    const url = part?.blueprint?.storage_address;
+    if (!part?.blueprint || !url || part.left_out) return null;
+    const tags = part.blueprint.tags ?? [];
+    if (!tags.includes(role === 'floor-base' ? SINGLE_PIECE_BASE : BARE)) {
+      return null;
+    }
+    files[role] = { url, name: part.blueprint.blueprint_name };
   }
-  const [base, floor, wall] = found as GuidePart[];
-  if (!base.blueprint!.tags?.includes(SINGLE_PIECE_BASE)) return null;
-  return { 'floor-base': base, floor, wall };
+  return files as OnePiece;
 }
 
 /** Fetches the three parts and saves them joined as one STL. */
-export async function downloadOnePiece(
-  parts: Record<JoinRole, GuidePart>
-): Promise<void> {
-  const files = await Promise.all(ROLES.map((role) => fetchStl(parts[role])));
-  const joined = joinStl({
-    'floor-base': files[0],
-    floor: files[1],
-    wall: files[2],
-  });
+export async function downloadOnePiece(parts: OnePiece): Promise<void> {
+  const [base, floor, wall] = await Promise.all(
+    ROLES.map((role) => fetchStl(parts[role]))
+  );
+  const joined = joinStl({ 'floor-base': base, floor, wall });
   const url = URL.createObjectURL(new Blob([joined], { type: 'model/stl' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = joinedName(parts.wall, parts['floor-base']);
+  link.download = joinedName(parts.wall.name, parts['floor-base'].name);
   link.click();
   // Long enough for the browser to start reading it.
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
-async function fetchStl(part: GuidePart): Promise<ArrayBuffer> {
-  const response = await fetch(part.blueprint!.storage_address!);
-  if (!response.ok) {
-    throw new Error(`${part.blueprint!.blueprint_name}: ${response.status}`);
-  }
+async function fetchStl(file: JoinFile): Promise<ArrayBuffer> {
+  const response = await fetch(file.url);
+  if (!response.ok) throw new Error(`${file.name}: ${response.status}`);
   return response.arrayBuffer();
 }
 
@@ -56,8 +67,8 @@ async function fetchStl(part: GuidePart): Promise<ArrayBuffer> {
  * `dungeon_stone#wall,door+arched.A.openforge.stl` on a 2x2 OpenLOCK base
  * becomes `dungeon_stone#wall,door+arched.A.2x2.one_piece.openlock.stl`.
  */
-export function joinedName(wall: GuidePart, base: GuidePart): string {
-  const stem = wall.blueprint!.blueprint_name.replace(/\.[^.]+\.stl$/i, '');
-  const [size, connector] = base.blueprint!.blueprint_name.split('.').slice(-3, -1);
+export function joinedName(wall: string, base: string): string {
+  const stem = wall.replace(/\.[^.]+\.stl$/i, '');
+  const [size, connector] = base.split('.').slice(-3, -1);
   return `${stem}.${size}.one_piece.${connector}.stl`;
 }

@@ -40,8 +40,6 @@ function partBounds(joined: ArrayBuffer, from: number, count: number) {
 }
 
 describe('joinStl', () => {
-  // A 2x2 one-piece base, an s2w floor authored at y 12.7..50.8 the way
-  // the catalog's are, and a wall centred on the origin standing at z 6.
   const base = asciiBox([0, 0, 0], [50.8, 50.8, 6]);
   const floor = asciiBox([0, 12.7, 0], [50.8, 50.8, 4]);
   const wall = asciiBox([-25.4, -6.35, 6], [25.4, 6.35, 56]);
@@ -91,8 +89,19 @@ describe('joinStl', () => {
     });
   });
 
-  it('reads back a binary STL it wrote', () => {
-    expect(parseStl(joined).length).toBe(36 * 9);
+  it('reads a binary STL, skipping each normal and attribute', () => {
+    const file = new ArrayBuffer(84 + 50);
+    const view = new DataView(file);
+    view.setUint32(80, 1, true);
+    [9, 9, 9, 1, 2, 3, 4, 5, 6, 7, 8, 9].forEach((v, k) =>
+      view.setFloat32(84 + k * 4, v, true)
+    );
+    view.setUint16(84 + 48, 0xffff, true);
+    expect(Array.from(parseStl(file))).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  });
+
+  it('refuses a binary STL with no triangles', () => {
+    expect(() => parseStl(new ArrayBuffer(84))).toThrow('Not an STL file');
   });
 
   it('refuses something that is not an STL', () => {

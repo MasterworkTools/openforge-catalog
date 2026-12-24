@@ -17,7 +17,7 @@ import {
 } from '@/hooks/use-drag-rotation';
 import { ConfigTags } from '@/types';
 import { downloadFiles, downloadUrl } from '@/utils/blueprint-utils';
-import { downloadOnePiece, onePieceParts } from '@/utils/one-piece';
+import { downloadOnePiece, OnePiece, onePieceParts } from '@/utils/one-piece';
 import PartSelectionModal from '../part-selection-modal';
 import { GuideSprite } from './guide-sprite';
 import { SpriteControls } from '../sprite-controls';
@@ -197,7 +197,14 @@ export function GuideParts({
           <p className="text-xs text-gray-500 max-w-[10rem]">
             Pick a side, or drag the pieces. They all turn together.
           </p>
-          {joined && <OnePieceButton joined={joined} parts={parts} />}
+          {joined && (
+            <OnePieceButton
+              // A new build starts without the last one's error.
+              key={Object.values(joined).map((file) => file.url).join()}
+              joined={joined}
+              parts={parts}
+            />
+          )}
           {urls.length > 0 && (
             <button
               type="button"
@@ -250,27 +257,27 @@ function OnePieceButton({
   joined,
   parts,
 }: {
-  joined: NonNullable<ReturnType<typeof onePieceParts>>;
+  joined: OnePiece;
   parts: GuidePart[];
 }) {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
-  const inJoin = new Set(Object.values(joined).map((part) => part.role));
   const rest = [
     ...new Set(
       parts.flatMap((part) =>
-        part.blueprint && !inJoin.has(part.role)
+        part.blueprint && !(part.role in joined)
           ? [downloadUrl(part.blueprint.id)]
           : []
       )
     ),
   ];
   const download = async () => {
+    // Before the await, while the click still counts as the user's.
+    if (rest.length > 0) downloadFiles(rest);
     setBusy(true);
     setFailed(false);
     try {
       await downloadOnePiece(joined);
-      if (rest.length > 0) downloadFiles(rest);
     } catch (e) {
       console.error('Error joining the one-piece print:', e);
       setFailed(true);

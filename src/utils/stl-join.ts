@@ -37,7 +37,9 @@ export function parseStl(buffer: ArrayBuffer): Mesh {
   const view = new DataView(buffer);
   if (buffer.byteLength >= 84) {
     const count = view.getUint32(80, true);
-    if (84 + count * 50 === buffer.byteLength) return parseBinary(view, count);
+    if (count > 0 && 84 + count * 50 === buffer.byteLength) {
+      return parseBinary(view, count);
+    }
   }
   return parseAscii(new TextDecoder().decode(buffer));
 }
