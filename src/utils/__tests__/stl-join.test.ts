@@ -105,8 +105,8 @@ describe('joinStl', () => {
     });
   });
 
-  it('sets a floor drawn below z 0 on the base', () => {
-    const low = asciiBox([0, 0, -3], [50.8, 50.8, 3]);
+  it('sets a floor drawn off the origin on the base', () => {
+    const low = asciiBox([-25.4, -25.4, -3], [25.4, 25.4, 3]);
     const moved = joinStl({
       'floor-base': buffer(base),
       floor: buffer(low),
@@ -129,6 +129,8 @@ describe('joinStl', () => {
       min: [0, 0, 0],
       max: [50.8, 50.8, 6],
     });
+    expect(partBounds(moved, 12, 12).min[2]).toBe(6);
+    expect(partBounds(moved, 24, 12).min[2]).toBe(6);
   });
 
   it('reads a binary STL, skipping each normal and attribute', () => {
