@@ -26,18 +26,17 @@ export type OnePiece = Record<JoinRole, JoinFile>;
  */
 export function onePieceParts(parts: GuidePart[]): OnePiece | null {
   const byRole = new Map(parts.map((part) => [part.role, part]));
-  const files: Partial<OnePiece> = {};
-  for (const role of ROLES) {
-    const part = byRole.get(role);
-    const url = part?.blueprint?.storage_address;
-    if (!part?.blueprint || !url || part.left_out) return null;
-    const tags = part.blueprint.tags ?? [];
-    if (!tags.includes(role === 'floor-base' ? SINGLE_PIECE_BASE : BARE)) {
-      return null;
-    }
-    files[role] = { url, name: part.blueprint.blueprint_name };
-  }
-  return files as OnePiece;
+  const base = joinFile(byRole.get('floor-base'), SINGLE_PIECE_BASE);
+  const floor = joinFile(byRole.get('floor'), BARE);
+  const wall = joinFile(byRole.get('wall'), BARE);
+  return base && floor && wall ? { 'floor-base': base, floor, wall } : null;
+}
+
+function joinFile(part: GuidePart | undefined, tag: string): JoinFile | null {
+  const url = part?.blueprint?.storage_address;
+  if (!part?.blueprint || !url || part.left_out) return null;
+  if (!part.blueprint.tags?.includes(tag)) return null;
+  return { url, name: part.blueprint.blueprint_name };
 }
 
 /** Fetches the three parts and saves them joined as one STL. */

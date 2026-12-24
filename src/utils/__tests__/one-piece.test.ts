@@ -139,6 +139,17 @@ describe('downloadOnePiece', () => {
     expect(link.download).toBe(
       'dungeon_stone#wall,door+arched.A.2x2.one_piece.openlock.stl'
     );
+    expect(link.href).toBe('blob:joined');
+  });
+
+  it('frees the joined file a minute after saving it', async () => {
+    jest.useFakeTimers();
+    fetchReturning(200);
+    await downloadOnePiece(joined);
+    expect(URL.revokeObjectURL).not.toHaveBeenCalled();
+    jest.advanceTimersByTime(60_000);
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:joined');
+    jest.useRealTimers();
   });
 
   it('fails, saving nothing, when a part cannot be fetched', async () => {

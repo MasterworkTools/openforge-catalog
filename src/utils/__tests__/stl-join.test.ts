@@ -89,6 +89,35 @@ describe('joinStl', () => {
     });
   });
 
+  it('places a wall by its foot, not by a wider top', () => {
+    // A cap overhanging the wall's front by 5 mm, well above the foot.
+    const capped =
+      asciiBox([-25.4, -6.35, 6], [25.4, 6.35, 50]) +
+      asciiBox([-25.4, -11.35, 50], [25.4, 6.35, 56]);
+    const moved = joinStl({
+      'floor-base': buffer(base),
+      floor: buffer(floor),
+      wall: buffer(capped),
+    });
+    expect(partBounds(moved, 24, 12)).toEqual({
+      min: [0, 38.1, 6],
+      max: [50.8, 50.8, 50],
+    });
+  });
+
+  it('moves a base drawn off the origin onto it', () => {
+    const offset = asciiBox([-25.4, -25.4, 3], [25.4, 25.4, 9]);
+    const moved = joinStl({
+      'floor-base': buffer(offset),
+      floor: buffer(floor),
+      wall: buffer(wall),
+    });
+    expect(partBounds(moved, 0, 12)).toEqual({
+      min: [0, 0, 0],
+      max: [50.8, 50.8, 6],
+    });
+  });
+
   it('reads a binary STL, skipping each normal and attribute', () => {
     const file = new ArrayBuffer(84 + 50);
     const view = new DataView(file);
@@ -102,6 +131,13 @@ describe('joinStl', () => {
 
   it('refuses a binary STL with no triangles', () => {
     expect(() => parseStl(new ArrayBuffer(84))).toThrow('Not an STL file');
+  });
+
+  it('refuses an ASCII STL with a partial triangle or a bad number', () => {
+    const partial = 'solid x\nvertex 0 0 0\nvertex 1 0 0\nendsolid x';
+    expect(() => parseStl(buffer(partial))).toThrow('Not an STL file');
+    const bad = asciiBox([0, 0, 0], [1, 1, 1]).replace('vertex 0', 'vertex x');
+    expect(() => parseStl(buffer(bad))).toThrow('Not an STL file');
   });
 
   it('refuses something that is not an STL', () => {

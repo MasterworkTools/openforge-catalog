@@ -273,7 +273,7 @@ function OnePieceButton({
   ];
   const download = async () => {
     // Before the await, while the click still counts as the user's.
-    if (rest.length > 0) downloadFiles(rest);
+    downloadFiles(rest);
     setBusy(true);
     setFailed(false);
     try {

@@ -94,6 +94,19 @@ describe('GuideParts one-piece download', () => {
     expect(screen.queryByRole('alert')).toBeNull();
   });
 
+  it('cannot be clicked again while it is joining', async () => {
+    let finish: () => void = () => {};
+    (downloadOnePiece as jest.Mock).mockReturnValue(
+      new Promise<void>((resolve) => (finish = resolve))
+    );
+    renderWith(build(ONE_PIECE));
+    await act(async () => fireEvent.click(button()!));
+    const joining = screen.getByRole('button', { name: 'Joining…' });
+    expect(joining).toBeDisabled();
+    await act(async () => finish());
+    expect(button()).toBeEnabled();
+  });
+
   it('says so when the join fails, and forgets it for another build', async () => {
     jest.spyOn(console, 'error').mockImplementation(() => {});
     (downloadOnePiece as jest.Mock).mockRejectedValue(new Error('403'));
