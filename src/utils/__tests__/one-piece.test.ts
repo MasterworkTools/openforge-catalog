@@ -146,8 +146,9 @@ describe('downloadOnePiece', () => {
     jest.useFakeTimers();
     fetchReturning(200);
     await downloadOnePiece(joined);
+    jest.advanceTimersByTime(59_999);
     expect(URL.revokeObjectURL).not.toHaveBeenCalled();
-    jest.advanceTimersByTime(60_000);
+    jest.advanceTimersByTime(1);
     expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:joined');
     jest.useRealTimers();
   });

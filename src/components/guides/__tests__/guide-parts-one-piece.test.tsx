@@ -103,6 +103,7 @@ describe('GuideParts one-piece download', () => {
     await act(async () => fireEvent.click(button()!));
     const joining = screen.getByRole('button', { name: 'Joining…' });
     expect(joining).toBeDisabled();
+    expect(downloadFiles).toHaveBeenCalled();
     await act(async () => finish());
     expect(button()).toBeEnabled();
   });
@@ -116,6 +117,18 @@ describe('GuideParts one-piece download', () => {
       'The parts could not be joined'
     );
     rerender(build(ONE_PIECE, 'dungeon_stone#wall,door.A.openforge.stl'));
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('clears the failure when a retry succeeds', async () => {
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+    (downloadOnePiece as jest.Mock)
+      .mockRejectedValueOnce(new Error('403'))
+      .mockResolvedValueOnce(undefined);
+    renderWith(build(ONE_PIECE));
+    await act(async () => fireEvent.click(button()!));
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+    await act(async () => fireEvent.click(button()!));
     expect(screen.queryByRole('alert')).toBeNull();
   });
 });
