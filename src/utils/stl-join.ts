@@ -115,7 +115,6 @@ export function placement(
   return [width / 2 - cx, depth - WALL_STRIP / 2 - cy, top - part.min[2]];
 }
 
-/** The parts, moved into place, as one binary STL. */
 export function joinStl(parts: Record<JoinRole, ArrayBuffer>): ArrayBuffer {
   const meshes = {
     'floor-base': parseStl(parts['floor-base']),

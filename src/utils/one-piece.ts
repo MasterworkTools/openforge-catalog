@@ -12,7 +12,6 @@ const BARE = 'connection|openforge';
 
 const ROLES: JoinRole[] = ['floor-base', 'floor', 'wall'];
 
-/** A part to join: where to fetch it and its file name. */
 export interface JoinFile {
   url: string;
   name: string;
@@ -39,7 +38,6 @@ function joinFile(part: GuidePart | undefined, tag: string): JoinFile | null {
   return { url, name: part.blueprint.blueprint_name };
 }
 
-/** Fetches the three parts and saves them joined as one STL. */
 export async function downloadOnePiece(parts: OnePiece): Promise<void> {
   const [base, floor, wall] = await Promise.all(
     ROLES.map((role) => fetchStl(parts[role]))

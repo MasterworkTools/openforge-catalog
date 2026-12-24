@@ -105,6 +105,19 @@ describe('joinStl', () => {
     });
   });
 
+  it('sets a floor drawn below z 0 on the base', () => {
+    const low = asciiBox([0, 0, -3], [50.8, 50.8, 3]);
+    const moved = joinStl({
+      'floor-base': buffer(base),
+      floor: buffer(low),
+      wall: buffer(wall),
+    });
+    expect(partBounds(moved, 12, 12)).toEqual({
+      min: [0, 0, 6],
+      max: [50.8, 50.8, 12],
+    });
+  });
+
   it('moves a base drawn off the origin onto it', () => {
     const offset = asciiBox([-25.4, -25.4, 3], [25.4, 25.4, 9]);
     const moved = joinStl({

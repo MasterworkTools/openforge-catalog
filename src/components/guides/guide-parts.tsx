@@ -249,10 +249,6 @@ export function GuideParts({
   );
 }
 
-/**
- * Saves the floor, wall and base joined into one STL, and every other
- * part (a door, a pane) as its own file beside it.
- */
 function OnePieceButton({
   joined,
   parts,
