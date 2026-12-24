@@ -131,6 +131,38 @@ steps:
           floor-base:
             require: ['shape|base|s2w', 'shape|base|wall', 'shape|base|square']
 
+  # Wall on tile only: the other methods already ask how each piece
+  # prints. The one-piece base is a plain square with the connector
+  # built in, so the floor and wall standing on it must be the bare
+  # openforge pieces, or they would sit a base's height too high.
+  - key: tile-print
+    prompt: Print it as one piece?
+    default: one-piece
+    when: {selected: {method: [wall-on-tile]}}
+    options:
+      - key: one-piece
+        title: One piece
+        blurb: >
+          The floor, the wall and the base download as a single STL,
+          already stacked, so the tile prints in one go and there is
+          nothing to glue.
+
+          The base comes with OpenLOCK, DragonLock or snap magnets.
+          If you want topless, unsupported or flex magnetic bases,
+          print it in separate pieces.
+        roles:
+          floor: {require: ['connection|openforge']}
+          wall: {require: ['connection|openforge']}
+          floor-base: {require: ['shape|base|single_piece']}
+      - key: separate
+        title: Separate pieces
+        blurb: >
+          The floor, the wall and the base are separate files that you
+          glue together. Any base fits, so this is the one to take for
+          topless, unsupported or flex magnetic bases.
+        roles:
+          floor-base: {deny: ['shape|base|single_piece']}
+
   # Both print steps do the same thing from opposite ends: the
   # "with a base" option puts a base role in play, and the single-piece
   # option does not — it denies connection|openforge on the piece
@@ -718,7 +750,12 @@ refinements:
     # Magnets and topless openlock: the clips print without supports
     # and the magnets hold in any orientation, which is the set most
     # people end up with.
-    default: 'connection|magnetic,connection|openlock,connection|openlock|topless'
+    # A one-piece base comes in OpenLOCK, DragonLock and snap magnets
+    # only, so the usual default is not among its answers.
+    default:
+      - when: {selected: {tile-print: [one-piece]}}
+        value: 'connection|openlock'
+      - value: 'connection|magnetic,connection|openlock,connection|openlock|topless'
     blurb: >
       Clips are how the bases join to each other. There are two
       systems, and the honest answer is that it rarely matters: the
