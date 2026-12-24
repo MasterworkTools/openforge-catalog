@@ -1102,6 +1102,9 @@ def _with_defaults(document: dict, selections: dict) -> tuple[dict, dict]:
     equal the recommendation — the difference is invisible in the
     parts and very visible in the wizard, where answering is what
     opens the next question.
+    A recommendation also reads what the person sent for a later
+    question, never what was assumed for it: a link that already names
+    an answer the recommended one cannot be had with keeps its build.
     """
     assumed = dict(selections)
     answered: dict = {}
@@ -1110,7 +1113,7 @@ def _with_defaults(document: dict, selections: dict) -> tuple[dict, dict]:
         if not _when_holds(question.get("when"), answered):
             continue
         key = question["key"]
-        value = _recommendation(question, answered)
+        value = _recommendation(question, {**selections, **answered})
         if value is not None:
             recommended[key] = value
             assumed.setdefault(key, value)

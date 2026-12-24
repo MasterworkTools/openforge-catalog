@@ -1386,6 +1386,28 @@ def test_a_recommendation_can_depend_on_an_earlier_answer(guide):
     assert "size|width|2" in wall["query"]["require"]
 
 
+def test_a_recommendation_reads_a_later_answer_the_person_sent(guide):
+    """A link that names a later answer keeps the build it was made for.
+
+    Only what was sent: the later question's own recommendation is not
+    an answer yet, so with none sent the step's catch-all applies.
+    """
+    guide["steps"][1]["options"].append({"key": "any", "title": "Any width"})
+    guide["steps"][1]["default"] = [
+        {"when": {"selected": {"texture": ["texture|cave"]}}, "value": "two"},
+        {"value": "any"},
+    ]
+    guide["refinements"][0]["default"] = "texture|cave"
+
+    def recommended(selections):
+        resolved = resolve(guide, selections, find_candidates)
+        return resolved["steps"][1]["recommended"]
+
+    sent = {"method": "s2w-modular", "texture": "texture|cave"}
+    assert recommended(sent) == "two"
+    assert recommended({"method": "s2w-modular"}) == "any"
+
+
 def test_a_recommendation_with_no_matching_clause_recommends_nothing(guide):
     """A clause list that matches nothing is not an error.
 
