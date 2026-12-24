@@ -1408,6 +1408,53 @@ def test_a_recommendation_reads_a_later_answer_the_person_sent(guide):
     assert recommended({"method": "s2w-modular"}) == "any"
 
 
+def test_a_recommendation_reads_an_earlier_answer_that_was_assumed(guide):
+    """An earlier default is in force, so a later one can follow it."""
+    guide["steps"][0]["default"] = "separate-wall"
+    guide["steps"][1]["options"].append({"key": "any", "title": "Any width"})
+    guide["steps"][1]["default"] = [
+        {"when": {"selected": {"method": ["separate-wall"]}}, "value": "two"},
+        {"value": "any"},
+    ]
+
+    resolved = resolve(guide, {}, find_candidates)
+
+    # Only the first question is on screen, so the parts say it.
+    wall = next(p for p in resolved["parts"] if p["role"] == "wall")
+    assert "size|width|2" in wall["query"]["require"]
+
+
+def test_a_stale_answer_off_the_branch_steers_no_recommendation(guide):
+    """Sent for an earlier question this branch skips, it is not read.
+
+    A URL can keep an answer from a branch the person has left; reading
+    it would recommend off a build they are no longer looking at.
+    """
+    guide["steps"][1]["when"] = {"selected": {"method": ["separate-wall"]}}
+    guide["refinements"][0]["default"] = [
+        {"when": {"selected": {"size": ["two"]}}, "value": "texture|dungeon_stone"},
+        {"value": "texture|cave"},
+    ]
+
+    resolved = resolve(guide, {"method": "s2w-modular", "size": "two"}, find_candidates)
+
+    texture = {r["key"]: r for r in resolved["refinements"]}["texture"]
+    assert texture["recommended"] == "texture|cave"
+
+
+def test_fallbacks_read_a_later_answer_the_person_sent_too(guide):
+    """The fallback list and the recommendation must agree on what a
+    clause can read, or a replaced default skips the clause that held.
+    """
+    guide["steps"][1]["default"] = [
+        {"when": {"selected": {"texture": ["texture|cave"]}}, "value": "two"},
+        {"value": "any"},
+    ]
+    sent = {"method": "s2w-modular", "texture": "texture|cave"}
+
+    assert _fallbacks(guide, sent, sent)["size"] == ["two", "any"]
+
+
 def test_a_recommendation_with_no_matching_clause_recommends_nothing(guide):
     """A clause list that matches nothing is not an error.
 
@@ -2962,7 +3009,8 @@ def test_a_fallback_clause_whose_when_fails_is_not_offered(guide):
         ],
     }
 
-    assert _fallbacks(guide, {"method": "s2w-modular"}) == {"clips": ["a", "c"]}
+    sent = {"method": "s2w-modular"}
+    assert _fallbacks(guide, sent, sent) == {"clips": ["a", "c"]}
 
 
 def test_an_answer_to_an_unreached_question_holds_no_fallback(guide):
@@ -2981,7 +3029,7 @@ def test_an_answer_to_an_unreached_question_holds_no_fallback(guide):
     }
 
     assumed = {"method": "s2w-modular", "size": "two"}
-    assert _fallbacks(guide, assumed) == {"clips": ["c"]}
+    assert _fallbacks(guide, assumed, assumed) == {"clips": ["c"]}
 
 
 def test_the_marked_recommendation_falls_back_too(guide):
