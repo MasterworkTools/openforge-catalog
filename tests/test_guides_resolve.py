@@ -2277,6 +2277,73 @@ def _offering(*tags):
 OFFERED = _offering("connection|dragonlock", "connection|openforge")
 
 
+CLIP_SNAP, CLIP_PLAIN = "connection|magnetic|snap", "connection|openlock"
+
+
+def _side_locks_guide(guide, side_locks_default=None):
+    """Clips whose fallback depends on a later toggle, with an unoffered
+    first clause so the fallback list has to choose."""
+    guide = _clips_guide(
+        guide,
+        [
+            {"value": "connection|openlock|unsupported"},
+            {"when": {"selected": {"side-locks": ["on"]}}, "value": CLIP_SNAP},
+            {"value": CLIP_PLAIN},
+        ],
+    )
+    side_locks = {
+        "key": "side-locks",
+        "role": "*",
+        "prompt": "Side locks?",
+        "on_tags": {"require": ["connection|side"]},
+        "off_tags": {"deny": ["connection|side"]},
+    }
+    if side_locks_default:
+        side_locks["default"] = side_locks_default
+    guide["refinements"].insert(1, side_locks)
+    return guide
+
+
+def _clips_recommended(guide, selections):
+    resolved = resolve(
+        guide,
+        selections,
+        find_candidates,
+        facets=find_facets,
+        combinations=_offering(CLIP_SNAP, CLIP_PLAIN),
+    )
+    return {r["key"]: r for r in resolved["refinements"]}["clips"]["recommended"]
+
+
+def test_a_fallback_follows_a_later_answer_the_person_sent(guide):
+    guide = _side_locks_guide(guide)
+    sent = {"method": "separate-wall", "side-locks": "on"}
+
+    assert _clips_recommended(guide, sent) == CLIP_SNAP
+    assert _clips_recommended(guide, {**sent, "clips": CLIP_PLAIN}) == CLIP_SNAP
+
+
+def test_a_fallback_ignores_a_later_answer_only_assumed(guide):
+    guide = _side_locks_guide(guide, side_locks_default="on")
+    sent = {"method": "separate-wall"}
+
+    assert _clips_recommended(guide, sent) == CLIP_PLAIN
+    assert _clips_recommended(guide, {**sent, "clips": CLIP_PLAIN}) == CLIP_PLAIN
+
+
+def test_a_fallback_reads_an_earlier_answer(guide):
+    guide = _clips_guide(
+        guide,
+        [
+            {"when": {"selected": {"method": ["s2w-modular"]}}, "value": "a"},
+            {"value": "c"},
+        ],
+    )
+    sent = {"method": "s2w-modular"}
+
+    assert _fallbacks(guide, sent, sent) == {"clips": ["a", "c"]}
+
+
 def test_resolve_does_not_apply_a_default_the_question_withholds(guide):
     """The 1x1 floor base in miniature. The document asks for a
     combination this build cannot carry, and the role that answer
