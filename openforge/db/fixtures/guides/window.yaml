@@ -97,7 +97,25 @@ steps:
   # openforge pieces, or they would sit a base's height too high.
   - key: tile-print
     prompt: Print it as one piece?
-    default: one-piece
+    # A base answer no one-piece base has means the tile prints in
+    # pieces, so a link that already names one keeps its base.
+    default:
+      - when:
+          selected:
+            base-clips:
+              - 'connection|dragonlock,connection|magnetic'
+              - 'connection|dragonlock,connection|magnetic,connection|magnetic|snap'
+              - 'connection|magnetic'
+              - 'connection|magnetic,connection|magnetic|snap,connection|openlock'
+              - 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|topless'
+              - 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported'
+              - 'connection|magnetic,connection|openlock'
+              - 'connection|magnetic,connection|openlock,connection|openlock|topless'
+              - 'connection|magnetic,connection|openlock,connection|openlock|unsupported'
+              - 'connection|openlock,connection|openlock|topless'
+              - 'connection|openlock,connection|openlock|unsupported'
+        value: separate
+      - value: one-piece
     when: {selected: {method: [wall-on-tile]}}
     options:
       - key: one-piece
