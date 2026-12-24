@@ -133,6 +133,23 @@ describe('joinStl', () => {
     expect(partBounds(moved, 24, 12).min[2]).toBe(6);
   });
 
+  it('centres the wall on the long side of an oblong base', () => {
+    const oblong = asciiBox([-60, -30, 3], [41.6, 20.8, 9]);
+    const moved = joinStl({
+      'floor-base': buffer(oblong),
+      floor: buffer(floor),
+      wall: buffer(wall),
+    });
+    expect(partBounds(moved, 12, 12)).toEqual({
+      min: [0, 0, 6],
+      max: [50.8, 38.1, 10],
+    });
+    expect(partBounds(moved, 24, 12)).toEqual({
+      min: [25.4, 38.1, 6],
+      max: [76.2, 50.8, 56],
+    });
+  });
+
   it('reads a binary STL, skipping each normal and attribute', () => {
     const file = new ArrayBuffer(84 + 50);
     const view = new DataView(file);
