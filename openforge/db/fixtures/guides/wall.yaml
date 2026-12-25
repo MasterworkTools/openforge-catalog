@@ -114,13 +114,6 @@ steps:
           is the most flexible. I recommend this approach — but you
           don't have to be pure, you can mix all three.
         roles:
-          # The wall base is not here: it is the wall-print step's, so
-          # that a single-piece wall can simply not have one.
-          #
-          # Neither base is an s2w piece: the composition blueprints ask
-          # their base part for build|s2w, but that is not what a wall
-          # stands on — of the 35 dungeon stone wall bases in the
-          # catalog, none carries build|s2w.
           floor:
             require: ['build|s2w', 'shape|floor|wall']
             allow: ['shape|floor|s2w']
@@ -186,6 +179,12 @@ steps:
     prompt: How should the wall print?
     # A link that names a base keeps it.
     default:
+      # No one-piece mortar and stone wall yet.
+      - when:
+          selected:
+            method: [s2w]
+            texture: ['texture|mortar_and_stone']
+        value: with-base
       - when:
           selected:
             method: [s2w]
@@ -957,8 +956,6 @@ refinements:
     group: How do the pieces clip together?
     prompt: The wall
     when: {selected: {wall-print: [single-piece]}}
-    # On s2w: OpenLOCK unsupported and snap magnets, then a magnet
-    # answer if the other piece has magnets, then OpenLOCK.
     default:
       - when: {selected: {method: [s2w]}}
         value: 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported'
@@ -1026,8 +1023,6 @@ refinements:
     group: How do the pieces clip together?
     prompt: The floor
     when: {selected: {floor-print: [single-piece]}}
-    # On s2w: OpenLOCK unsupported and snap magnets, then a magnet
-    # answer if the other piece has magnets, then OpenLOCK.
     default:
       - when: {selected: {method: [s2w]}}
         value: 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported'

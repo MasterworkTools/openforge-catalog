@@ -540,8 +540,6 @@ refinements:
     group: How do the pieces clip together?
     prompt: The wall
     when: {selected: {wall-print: [single-piece]}}
-    # On s2w: OpenLOCK unsupported and snap magnets, then a magnet
-    # answer if the other piece has magnets, then OpenLOCK.
     default:
       - when: {selected: {method: [s2w]}}
         value: 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported'
@@ -604,8 +602,6 @@ refinements:
     group: How do the pieces clip together?
     prompt: The floor
     when: {selected: {floor-print: [single-piece]}}
-    # On s2w: OpenLOCK unsupported and snap magnets, then a magnet
-    # answer if the other piece has magnets, then OpenLOCK.
     default:
       - when: {selected: {method: [s2w]}}
         value: 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported'
