@@ -174,6 +174,13 @@ def _role_reference_errors(data: dict) -> list[str]:
         for r in data.get("refinements", [])
         if r["role"] != "*" and r["role"] not in roles
     ]
+    errors += [
+        f"incompatible {position}: unknown role {role!r}"
+        for position, rule in enumerate(data.get("incompatible", []))
+        for group in rule["between"]
+        for role in group
+        if role not in roles
+    ]
     errors += _under_cycle_errors(roles)
     errors += _orphan_role_errors(data, roles)
     return errors

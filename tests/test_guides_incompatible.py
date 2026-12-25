@@ -1,0 +1,171 @@
+"""An `incompatible` rule: one piece's clips rule out the other's."""
+
+import copy
+
+import pytest
+
+from openforge.guides.resolve import resolve
+from openforge.guides.validation import validate_guide_document
+
+DL, OL, MAG = "connection|dragonlock", "connection|openlock", "connection|magnetic"
+
+GUIDE = {
+    "key": "pair",
+    "title": "A floor and a wall",
+    "steps": [
+        {
+            "key": "method",
+            "prompt": "How?",
+            "options": [
+                {"key": "one", "title": "One", "roles": {"floor": None, "wall": None}}
+            ],
+        }
+    ],
+    "roles": {
+        "floor": {"title": "Floor", "query": {"require": ["shape|floor"]}},
+        "wall": {"title": "Wall", "query": {"require": ["shape|wall"]}},
+    },
+    "refinements": [
+        {
+            "key": "wall-clips",
+            "role": "wall",
+            "prompt": "The wall",
+            "from_combination": "connection",
+        },
+        {
+            "key": "floor-clips",
+            "role": "floor",
+            "prompt": "The floor",
+            "from_combination": "connection",
+        },
+    ],
+    "incompatible": [{"between": [["floor"], ["wall"]], "tags": [DL, OL]}],
+}
+
+BOTH = f"{DL},{OL}"
+CATALOG = [
+    {"id": f"{shape}-{clips}", "tags": [f"shape|{shape}", *clips.split(",")]}
+    for shape in ("floor", "wall")
+    for clips in (DL, OL, MAG, BOTH)
+]
+
+
+def _under(tag: str, parent: str) -> bool:
+    return tag == parent or tag.startswith(f"{parent}|")
+
+
+def find(predicate):
+    spared = set(predicate.get("require", [])) | set(predicate.get("allow", []))
+    return [
+        piece
+        for piece in CATALOG
+        if all(r in piece["tags"] for r in predicate.get("require", []))
+        and not any(
+            _under(t, d) for t in piece["tags"] for d in predicate.get("deny", [])
+        )
+        and not any(
+            t.startswith(f"{parent}|") and t not in spared
+            for parent in predicate.get("deny_children", [])
+            for t in piece["tags"]
+        )
+    ]
+
+
+def combinations(predicate, namespace, exclude):
+    found = {}
+    for piece in find(predicate):
+        tags = tuple(sorted(t for t in piece["tags"] if _under(t, namespace)))
+        found[tags] = found.get(tags, 0) + 1
+    return [{"tags": list(tags), "count": n} for tags, n in found.items()]
+
+
+@pytest.fixture
+def guide():
+    return validate_guide_document(copy.deepcopy(GUIDE))
+
+
+def _resolve(guide, **answers):
+    return resolve(
+        guide,
+        {"method": "one", **answers},
+        find,
+        facets=lambda predicate, namespace: [],
+        combinations=combinations,
+    )
+
+
+def _choices(resolved, key):
+    refinement = {r["key"]: r for r in resolved["refinements"]}[key]
+    return sorted(c["tag"] for c in refinement["choices"])
+
+
+def _part(resolved, role):
+    return {p["role"]: p for p in resolved["parts"]}[role]["blueprint"]["id"]
+
+
+def test_dragonlock_on_the_floor_takes_openlock_off_the_wall(guide):
+    resolved = _resolve(guide, **{"floor-clips": DL})
+
+    assert _choices(resolved, "wall-clips") == [DL, MAG]
+    assert _part(resolved, "wall") not in (f"wall-{OL}", f"wall-{BOTH}")
+
+
+def test_openlock_on_the_wall_takes_dragonlock_off_the_floor(guide):
+    resolved = _resolve(guide, **{"wall-clips": OL})
+
+    assert _choices(resolved, "floor-clips") == [MAG, OL]
+
+
+def test_a_piece_keeps_every_choice_when_the_other_says_nothing(guide):
+    resolved = _resolve(guide, **{"wall-clips": MAG})
+
+    assert _choices(resolved, "wall-clips") == [DL, BOTH, MAG, OL]
+    assert _choices(resolved, "floor-clips") == [DL, BOTH, MAG, OL]
+
+
+def test_a_recommendation_falls_through_to_one_the_other_piece_allows(guide):
+    guide["refinements"][0]["default"] = [{"value": OL}, {"value": MAG}]
+
+    resolved = _resolve(guide, **{"floor-clips": DL})
+
+    wall_clips = {r["key"]: r for r in resolved["refinements"]}["wall-clips"]
+    assert wall_clips["recommended"] == MAG
+
+
+def test_an_answer_that_reaches_both_pieces_is_their_own(guide):
+    """One answer for both is not one piece's answer refusing the other's."""
+    guide["refinements"] = [
+        {
+            "key": "clips",
+            "role": "*",
+            "prompt": "Clips?",
+            "from_combination": "connection",
+        }
+    ]
+
+    resolved = _resolve(guide, clips=BOTH)
+
+    assert _part(resolved, "wall") == f"wall-{BOTH}"
+    assert _part(resolved, "floor") == f"floor-{BOTH}"
+
+
+def test_a_role_in_neither_group_is_untouched(guide):
+    guide["incompatible"][0]["between"] = [["floor"], ["floor"]]
+
+    resolved = _resolve(guide, **{"floor-clips": DL})
+
+    assert _choices(resolved, "wall-clips") == [DL, BOTH, MAG, OL]
+
+
+def test_a_rule_naming_an_unknown_role_is_refused(guide):
+    guide["incompatible"][0]["between"][1] = ["wal"]
+
+    with pytest.raises(ValueError, match="incompatible 0: unknown role 'wal'"):
+        validate_guide_document(guide)
+
+
+def test_a_rule_pairs_exactly_two_tags(guide):
+    guide["incompatible"][0]["tags"].append(MAG)
+
+    with pytest.raises(ValueError):
+        validate_guide_document(guide)

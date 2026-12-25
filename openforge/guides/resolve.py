@@ -919,7 +919,14 @@ def _first_empty_role(
         if name in held:
             continue
         role = document["roles"][name]
-        predicate = _compose(role["query"], chosen, refinements, selections, name)
+        predicate = _compose(
+            role["query"],
+            chosen,
+            refinements,
+            selections,
+            name,
+            incompatible=document.get("incompatible", []),
+        )
         key = _predicate_key(predicate)
         if baseline.get(name) == key:
             continue
@@ -1003,6 +1010,7 @@ def _derive_choices(
                 refinements,
                 selections,
                 name,
+                incompatible=document.get("incompatible", []),
                 without=refinement["key"],
             )
             # The size a base copies from the piece it sits under is
@@ -1475,7 +1483,14 @@ def _parts(
         name = order[position]
         position += 1
         role = roles[name]
-        predicate = _compose(role["query"], chosen, refinements, selections, name)
+        predicate = _compose(
+            role["query"],
+            chosen,
+            refinements,
+            selections,
+            name,
+            incompatible=document.get("incompatible", []),
+        )
         inherited = _matched(role, parts)
         if inherited is not None:
             predicate = _union([predicate, inherited])
@@ -1888,6 +1903,8 @@ def _compose(
     refinements: list[dict],
     selections: dict,
     role_name: str,
+    *,
+    incompatible: list[dict],
     without: str | None = None,
 ) -> dict:
     """Everything asked of one role, optionally minus one refinement.
@@ -1900,22 +1917,64 @@ def _compose(
     predicates = [query]
     for option in chosen:
         predicates += _option_predicates(option, role_name)
-    answered = [
+    answered_anywhere = [
         refinement
         for refinement in refinements
-        if refinement["key"] in selections
-        and refinement["key"] != without
-        and _reaches(refinement, role_name)
+        if refinement["key"] in selections and refinement["key"] != without
     ]
+    answered = [r for r in answered_anywhere if _reaches(r, role_name)]
     predicates += [
         _refinement_predicate(refinement, selections[refinement["key"]], role_name)
         for refinement in answered
     ]
+    predicates.append(
+        _incompatible_predicate(incompatible, answered_anywhere, selections, role_name)
+    )
     composed = _union(predicates)
     for refinement in answered:
         if refinement.get("from_combination"):
             composed = _exact(composed, refinement, selections[refinement["key"]])
     return composed
+
+
+def _incompatible_predicate(
+    rules: list[dict], answered: list[dict], selections: dict, role_name: str
+) -> dict:
+    """The tags this role may not carry because of the other piece's answer.
+
+    Each rule pairs two groups of roles and two tags: an answer reaching
+    one group that carries one tag denies the other tag to every role in
+    the other group. An answer that also reaches this role is this
+    role's own, and is left alone.
+    """
+    deny = []
+    for rule in rules:
+        mine, theirs = _sides(rule["between"], role_name)
+        if mine is None:
+            continue
+        for wanted, refused in (rule["tags"], rule["tags"][::-1]):
+            if refused not in deny and any(
+                _carries(selections[r["key"]], wanted)
+                for r in answered
+                if not _reaches(r, role_name)
+                and any(_reaches(r, other) for other in theirs)
+            ):
+                deny.append(refused)
+    return {"deny": deny}
+
+
+def _sides(between: list[list[str]], role_name: str):
+    """This role's group and the other one, or `(None, None)`."""
+    first, second = between
+    if role_name in first:
+        return first, second
+    if role_name in second:
+        return second, first
+    return None, None
+
+
+def _carries(value: str, tag: str) -> bool:
+    return any(t == tag or t.startswith(f"{tag}|") for t in value.split(","))
 
 
 def _exact(predicate: dict, refinement: dict, value: str) -> dict:
