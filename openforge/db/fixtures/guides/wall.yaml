@@ -650,10 +650,8 @@ roles:
   floor-base:
     title: Base for the floor
     query:
-      # Square, and nothing else under shape|base. Which children are
-      # wanted is the method's business — s2w asks for the s2w base as
-      # well — so the options add to this and the sweep spares whatever
-      # they required.
+      # Square, and nothing else under shape|base. The options add the
+      # children they want, and the sweep spares whatever they required.
       require: ['shape|base', 'shape|base|square']
       deny_children: ['shape|base']
     # No connection preference here any more. It used to default both

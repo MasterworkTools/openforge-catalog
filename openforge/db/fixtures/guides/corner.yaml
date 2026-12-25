@@ -476,9 +476,9 @@ roles:
     title: Base for the floor
     position: 5
     query:
-      # Which child of shape|base is wanted is the method's business:
-      # wall on tile and separate wall take the full square, s2w takes
-      # the corner-shaped one.
+      # Which child of shape|base is wanted is the options' business:
+      # wall on tile and separate wall take the full square, s2w's
+      # floor-plus-base the corner-shaped one.
       require: ['shape|base']
       deny_children: ['shape|base']
       allow: ['shape|base|square', 'shape|base|corner', 'shape|base|s2w']
