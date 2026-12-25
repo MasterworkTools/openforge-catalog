@@ -207,3 +207,10 @@ def test_deprecated_blueprints_page_past_the_end_is_404(client, test_db):
 @pytest.mark.parametrize("query", ["limit=251", "limit=0", "offset=-1"])
 def test_deprecated_blueprints_rejects_bad_page(client, query):
     assert client.get(f"/api/blueprints/deprecated?{query}").status_code == 400
+
+
+def test_deprecated_blueprints_default_page_is_the_maximum(client, test_db):
+    _insert_deprecated(test_db, 251)
+    resp = client.get("/api/blueprints/deprecated")
+    assert resp.status_code == 200
+    assert len(resp.json) == 250
