@@ -318,10 +318,9 @@ def resolve(
         if exists is not None
         else ({}, {})
     )
+    # The sweep never reaches a derived question, so nothing is replaced.
     for key, reasons in refused.items():
-        dead[key] = dead.get(key, []) + [
-            v for v in reasons if v not in dead.get(key, [])
-        ]
+        dead[key] = list(reasons)
         because.update({f"{key}:{value}": why for value, why in reasons.items()})
     answered_with = _answered_with(dead, because, recommended)
     return {
@@ -1973,17 +1972,21 @@ def _refusals(
         if mine is None:
             continue
         for wanted, refused in (rule["tags"], rule["tags"][::-1]):
-            for r in answered:
-                other = next((o for o in theirs if _reaches(r, o)), None)
-                if (
-                    other is not None
-                    and not _reaches(r, role_name)
-                    and wanted in selections[r["key"]].split(",")
-                ):
-                    found.append(
-                        {"refused": refused, "wanted": wanted, "by": r, "other": other}
-                    )
+            found += [
+                {"refused": refused, "wanted": wanted, "by": r, "other": other}
+                for r, other in _their_answers(answered, role_name, theirs)
+                if wanted in selections[r["key"]].split(",")
+            ]
     return found
+
+
+def _their_answers(answered: list[dict], role_name: str, theirs: list):
+    """Each answer for the other group and not this role, with the role
+    of the other group it reaches first."""
+    for r in answered:
+        other = next((o for o in theirs if _reaches(r, o)), None)
+        if other is not None and not _reaches(r, role_name):
+            yield r, other
 
 
 def _refused_answers(
@@ -2003,12 +2006,15 @@ def _refused_answers(
             if not _reaches(refinement, role_name):
                 continue
             for refusal in _refusals(rules, answered, sent, role_name):
-                for choice in derived.get(refinement["key"], []):
-                    if refusal["refused"] in choice["tag"].split(","):
-                        refused.setdefault(refinement["key"], {}).setdefault(
-                            choice["tag"], _refusal_reason(document, role_name, refusal)
-                        )
+                reason = _refusal_reason(document, role_name, refusal)
+                for tag in _carrying(derived.get(refinement["key"], []), refusal):
+                    refused.setdefault(refinement["key"], {}).setdefault(tag, reason)
     return refused
+
+
+def _carrying(choices: list[dict], refusal: dict) -> list[str]:
+    """The choices that carry the refused tag."""
+    return [c["tag"] for c in choices if refusal["refused"] in c["tag"].split(",")]
 
 
 def _refusal_reason(document: dict, role_name: str, refusal: dict) -> dict:

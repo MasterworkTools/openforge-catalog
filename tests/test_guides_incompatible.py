@@ -260,3 +260,15 @@ def test_a_ruled_out_answer_names_the_system_and_piece_it_conflicts_with(guide):
         "with": "DragonLock",
         "part": "Floor",
     }
+
+
+def test_a_sent_answer_ruled_out_is_not_recommended(guide):
+    """A sent wall answer the floor rules out still shows, but the
+    recommendation moves to one the floor allows."""
+    guide["refinements"][0]["default"] = [{"value": OL}, {"value": MAG}]
+
+    resolved = _resolve(guide, **{"floor-clips": DL, "wall-clips": OL})
+
+    wall_clips = {r["key"]: r for r in resolved["refinements"]}["wall-clips"]
+    assert wall_clips["selected"] == OL
+    assert wall_clips["recommended"] == MAG
