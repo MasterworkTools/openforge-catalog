@@ -332351,6 +332351,31 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+arched+narrow.A.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:28.427605",
@@ -332463,7 +332488,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -332618,6 +332643,31 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+arched+narrow.BA+mirror.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:34.020764",
@@ -332730,7 +332780,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -332887,6 +332937,31 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+arched+narrow.BA.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:28.675668",
@@ -332999,7 +333074,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -333154,6 +333229,31 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|standard"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+arched+standard.A.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:28.882814",
@@ -333266,7 +333366,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -333421,6 +333521,52 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+arched+wide.D.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:29.172114",
@@ -333533,7 +333679,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -333688,6 +333834,52 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+arched+wide.Q.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:29.502646",
@@ -333800,7 +333992,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -333955,6 +334147,31 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+arched+narrow.A.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:29.972804",
@@ -334067,7 +334284,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -334222,6 +334439,31 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+arched+narrow.BA+mirror.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:34.229930",
@@ -334334,7 +334576,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -334491,6 +334733,31 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+arched+narrow.BA.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:30.308706",
@@ -334603,7 +334870,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -334758,6 +335025,31 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|standard"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+arched+standard.A.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:30.500806",
@@ -334870,7 +335162,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -335025,6 +335317,52 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+arched+wide.D.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:30.768872",
@@ -335137,7 +335475,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -335292,6 +335630,52 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+arched+wide.Q.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:31.132648",
@@ -335404,7 +335788,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -335559,6 +335943,31 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+arched+narrow.A.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-25T02:08:31.515789",
@@ -335671,7 +336080,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -335830,6 +336239,52 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+arched+wide.D.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-25T02:08:31.808200",
@@ -335942,7 +336397,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -336101,6 +336556,52 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+arched+wide.Q.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-25T02:08:32.201782",
@@ -336213,7 +336714,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -336372,6 +336873,31 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+arched+narrow.A.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-25T02:08:32.593935",
@@ -336484,7 +337010,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -336643,6 +337169,52 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+arched+wide.D.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-25T02:08:33.194772",
@@ -336755,7 +337327,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -336914,6 +337486,52 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+arched+wide.Q.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-25T02:08:33.665473",
@@ -337026,7 +337644,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -337185,6 +337803,31 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+arched+narrow.A.openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:14:17.509931",
@@ -337297,7 +337940,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -337316,6 +337959,31 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+arched+narrow.BA.openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:14:17.887866",
@@ -337428,7 +338096,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -337447,6 +338115,31 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|standard"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+arched+standard.A.openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:14:18.796433",
@@ -337559,7 +338252,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -337841,6 +338534,52 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+arched+wide.D.openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:14:19.773945",
@@ -337953,7 +338692,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -337972,6 +338711,52 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+arched+wide.Q.openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:14:20.090013",
@@ -338084,7 +338869,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -338103,6 +338888,31 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+arched+narrow.A.openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:14:21.531995",
@@ -338215,7 +339025,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -338234,6 +339044,31 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+arched+narrow.BA.openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:14:22.294730",
@@ -338346,7 +339181,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -338365,6 +339200,31 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|standard"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+arched+standard.A.openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:14:22.990387",
@@ -338477,7 +339337,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -338759,6 +339619,52 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+arched+wide.D.openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:14:24.688449",
@@ -338871,7 +339777,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -338890,6 +339796,52 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+arched+wide.Q.openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:14:25.372831",
@@ -339002,7 +339954,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -339021,6 +339973,31 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+arched+narrow.A.openlock+unsupported,side.stl",
             "file_modified_at": "2026-12-01T01:14:26.248028",
@@ -339133,7 +340110,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -339154,6 +340131,52 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+arched+wide.D.openlock+unsupported,side.stl",
             "file_modified_at": "2026-12-01T01:14:26.629709",
@@ -339266,7 +340289,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -339287,6 +340310,52 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+arched+wide.Q.openlock+unsupported,side.stl",
             "file_modified_at": "2026-12-01T01:14:26.914704",
@@ -339399,7 +340468,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -339420,6 +340489,31 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+arched+narrow.A.openlock+unsupported,side.stl",
             "file_modified_at": "2026-12-01T01:14:27.223809",
@@ -339532,7 +340626,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -339553,6 +340647,52 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+arched+wide.D.openlock+unsupported,side.stl",
             "file_modified_at": "2026-12-01T01:14:27.753221",
@@ -339665,7 +340805,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -339686,6 +340826,52 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            },
+                            {
+                                "tag": "part|door|arched|corner"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|arched"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+arched+wide.Q.openlock+unsupported,side.stl",
             "file_modified_at": "2026-12-01T01:14:28.106362",
@@ -339798,7 +340984,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -351697,6 +352883,65 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|rectangular"
+                            },
+                            {
+                                "tag": "size|double"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|rectangular"
+                            },
+                            {
+                                "tag": "size|double"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "lintel",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|lintel"
+                            },
+                            {
+                                "tag": "shape|square"
+                            },
+                            {
+                                "tag": "size|double"
+                            },
+                            {
+                                "tag": "size|width|sw"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+rectangular+wide.D.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:35.730651",
@@ -351809,7 +353054,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -351964,6 +353209,65 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|rectangular"
+                            },
+                            {
+                                "tag": "size|double"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|rectangular"
+                            },
+                            {
+                                "tag": "size|double"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "lintel",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|lintel"
+                            },
+                            {
+                                "tag": "shape|square"
+                            },
+                            {
+                                "tag": "size|double"
+                            },
+                            {
+                                "tag": "size|width|sw"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+rectangular+wide.Q.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:35.933745",
@@ -352076,7 +353380,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -352231,6 +353535,47 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|rectangular"
+                            },
+                            {
+                                "tag": "size|single"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "lintel",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|lintel"
+                            },
+                            {
+                                "tag": "shape|square"
+                            },
+                            {
+                                "tag": "size|single"
+                            },
+                            {
+                                "tag": "size|width|sw"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+rectangular.A.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:36.226515",
@@ -352343,7 +353688,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -353299,6 +354644,65 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|rectangular"
+                            },
+                            {
+                                "tag": "size|double"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|rectangular"
+                            },
+                            {
+                                "tag": "size|double"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "lintel",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|lintel"
+                            },
+                            {
+                                "tag": "shape|square"
+                            },
+                            {
+                                "tag": "size|double"
+                            },
+                            {
+                                "tag": "size|width|sw"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+rectangular+wide.D.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:36.989787",
@@ -353411,7 +354815,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -353566,6 +354970,65 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|rectangular"
+                            },
+                            {
+                                "tag": "size|double"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|rectangular"
+                            },
+                            {
+                                "tag": "size|double"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "lintel",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|lintel"
+                            },
+                            {
+                                "tag": "shape|square"
+                            },
+                            {
+                                "tag": "size|double"
+                            },
+                            {
+                                "tag": "size|width|sw"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+rectangular+wide.Q.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:37.236493",
@@ -353678,7 +355141,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -353833,6 +355296,47 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|rectangular"
+                            },
+                            {
+                                "tag": "size|single"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "lintel",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|lintel"
+                            },
+                            {
+                                "tag": "shape|square"
+                            },
+                            {
+                                "tag": "size|single"
+                            },
+                            {
+                                "tag": "size|width|sw"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+rectangular.A.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:37.534914",
@@ -353945,7 +355449,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -354913,6 +356417,65 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|rectangular"
+                            },
+                            {
+                                "tag": "size|double"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|rectangular"
+                            },
+                            {
+                                "tag": "size|double"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "lintel",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|lintel"
+                            },
+                            {
+                                "tag": "shape|square"
+                            },
+                            {
+                                "tag": "size|double"
+                            },
+                            {
+                                "tag": "size|width|sw"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+rectangular+wide.Q.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-25T02:08:38.438498",
@@ -355025,7 +356588,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -355184,6 +356747,47 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|rectangular"
+                            },
+                            {
+                                "tag": "size|single"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "lintel",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|lintel"
+                            },
+                            {
+                                "tag": "shape|square"
+                            },
+                            {
+                                "tag": "size|single"
+                            },
+                            {
+                                "tag": "size|width|sw"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#wall,door+rectangular.A.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-25T02:08:40.809309",
@@ -355296,7 +356900,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -356268,6 +357872,65 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door-left",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|rectangular"
+                            },
+                            {
+                                "tag": "size|double"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "door-right",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|rectangular"
+                            },
+                            {
+                                "tag": "size|double"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "lintel",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|lintel"
+                            },
+                            {
+                                "tag": "shape|square"
+                            },
+                            {
+                                "tag": "size|double"
+                            },
+                            {
+                                "tag": "size|width|sw"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+rectangular+wide.Q.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-25T02:08:39.875151",
@@ -356380,7 +358043,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -356539,6 +358202,47 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "door",
+                    "tags": {
+                        "deny": [
+                            {
+                                "tag": "build|wall on tile"
+                            }
+                        ],
+                        "require": [
+                            {
+                                "tag": "interface|door|rectangular"
+                            },
+                            {
+                                "tag": "size|single"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "lintel",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|lintel"
+                            },
+                            {
+                                "tag": "shape|square"
+                            },
+                            {
+                                "tag": "size|single"
+                            },
+                            {
+                                "tag": "size|width|sw"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#wall,door+rectangular.A.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-25T02:08:41.029468",
@@ -356651,7 +358355,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|door",
@@ -381682,6 +383386,19 @@
         "config": {
             "parts": [
                 {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                },
+                {
                     "name": "base",
                     "optional": true,
                     "tags": {
@@ -381817,7 +383534,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -381837,6 +383554,19 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -381973,7 +383703,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -384042,6 +385772,19 @@
         "config": {
             "parts": [
                 {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                },
+                {
                     "name": "base",
                     "optional": true,
                     "tags": {
@@ -384177,7 +385920,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -384197,6 +385940,19 @@
     {
         "config": {
             "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                },
                 {
                     "name": "base",
                     "optional": true,
@@ -384333,7 +386089,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -384351,6 +386107,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#portcullis+narrow.A.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:00.922090",
@@ -384463,7 +386236,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -384614,6 +386387,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#portcullis+narrow.BA+mirror.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:05.691412",
@@ -384726,7 +386516,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -384879,6 +386669,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#portcullis+narrow.BA.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:01.209670",
@@ -384991,7 +386798,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -385142,6 +386949,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#portcullis+wide.D.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:01.429085",
@@ -385254,7 +387078,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -385405,6 +387229,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#portcullis+wide.Q.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:01.805418",
@@ -385517,7 +387358,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -385668,6 +387509,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|standard"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#portcullis.A.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:02.973812",
@@ -385780,7 +387638,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -385929,6 +387787,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#portcullis+narrow.A.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:03.274709",
@@ -386041,7 +387916,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -386192,6 +388067,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#portcullis+narrow.BA+mirror.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:05.866041",
@@ -386304,7 +388196,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -386457,6 +388349,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#portcullis+narrow.BA.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:03.586213",
@@ -386569,7 +388478,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -386720,6 +388629,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#portcullis+wide.D.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:03.836790",
@@ -386832,7 +388758,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -386983,6 +388909,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#portcullis+wide.Q.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:04.236057",
@@ -387095,7 +389038,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -387246,6 +389189,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|standard"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#portcullis.A.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:08:04.669036",
@@ -387358,7 +389318,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -387507,6 +389467,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#portcullis+wide.Q.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-25T02:08:04.986794",
@@ -387619,7 +389596,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -387774,6 +389751,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#portcullis+wide.Q.openlock+unsupported,magnetic+snap,side.stl",
             "file_modified_at": "2026-12-25T02:08:05.364046",
@@ -387886,7 +389880,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -388041,6 +390035,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#portcullis+narrow.A.openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:14:04.641156",
@@ -388153,7 +390164,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -388170,6 +390181,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#portcullis+narrow.BA.openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:14:05.032805",
@@ -388282,7 +390310,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -388299,6 +390327,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#portcullis+wide.D.openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:14:05.508524",
@@ -388411,7 +390456,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -388428,6 +390473,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#portcullis+wide.Q.openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:14:06.108477",
@@ -388540,7 +390602,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -388557,6 +390619,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|standard"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#portcullis.A.openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:14:06.531183",
@@ -388669,7 +390748,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -388685,6 +390764,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#portcullis+narrow.A.openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:14:07.019107",
@@ -388797,7 +390893,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -388814,6 +390910,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|narrow"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#portcullis+narrow.BA.openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:14:07.431828",
@@ -388926,7 +391039,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -388943,6 +391056,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#portcullis+wide.D.openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:14:07.661200",
@@ -389055,7 +391185,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -389072,6 +391202,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#portcullis+wide.Q.openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:14:07.924109",
@@ -389184,7 +391331,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -389201,6 +391348,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|standard"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#portcullis.A.openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:14:08.716000",
@@ -389313,7 +391477,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -389329,6 +391493,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#portcullis+wide.Q.openlock+unsupported,side.stl",
             "file_modified_at": "2026-12-01T01:14:09.261212",
@@ -389441,7 +391622,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -389460,6 +391641,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#portcullis+wide.Q.openlock+unsupported,side.stl",
             "file_modified_at": "2026-12-01T01:14:10.416401",
@@ -389572,7 +391770,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -391039,6 +393237,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%block#portcullis+wide.Q.openlock,side.stl",
             "file_modified_at": "2026-12-01T01:14:10.634860",
@@ -391151,7 +393366,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -391169,6 +393384,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "portcullis",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|portcullis"
+                            },
+                            {
+                                "tag": "size|wide"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone%eroded#portcullis+wide.Q.openlock,side.stl",
             "file_modified_at": "2026-12-01T01:14:10.966483",
@@ -391281,7 +393513,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|portcullis",
@@ -394636,6 +396868,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "torch",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|torch"
+                            },
+                            {
+                                "tag": "part|torch"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone#wall,torch+high.IA.magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:07:57.820590",
@@ -394748,7 +396997,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|torch",
@@ -394893,6 +397142,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "torch",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|torch"
+                            },
+                            {
+                                "tag": "part|torch"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone#wall,torch+low.IA.magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:07:58.033118",
@@ -395005,7 +397271,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|torch",
@@ -395150,6 +397416,23 @@
         "type": "model"
     },
     {
+        "config": {
+            "parts": [
+                {
+                    "name": "torch",
+                    "tags": {
+                        "require": [
+                            {
+                                "tag": "interface|torch"
+                            },
+                            {
+                                "tag": "part|torch"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
         "file_metadata": {
             "file": "dungeon_stone#wall,torch+mid.IA.magnetic+snap.stl",
             "file_modified_at": "2026-12-25T02:07:58.269116",
@@ -395262,7 +397545,7 @@
                 }
             }
         ],
-        "metadata": false,
+        "metadata": true,
         "tags": [
             "build|separate wall",
             "component|torch",
