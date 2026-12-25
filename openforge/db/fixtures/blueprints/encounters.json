@@ -2129,260 +2129,6 @@
         "type": "model"
     },
     {
-        "file_metadata": {
-            "file": "necro#corner,floor+s2w.1x1.openforge.stl",
-            "file_modified_at": "2024-03-14T14:49:01.591935",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/necro#corner,floor+s2w.1x1.openforge.stl",
-            "md5": "99de0d15d4ea38836252f1942f08b98b",
-            "size": 615684,
-            "storage_address": "https://objects.openforge.tools/models/99de0d/99de0d15d4ea38836252f1942f08b98b.stl"
-        },
-        "images": [
-            {
-                "image_name": "thumbnail",
-                "image_url": "https://objects.openforge.tools/sprites/99de0d/99de0d15d4ea38836252f1942f08b98b.png",
-                "sprite_metadata": {
-                    "angles": [
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 0,
-                            "name": "front"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 1,
-                            "name": "front-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 2,
-                            "name": "right"
-                        },
-                        {
-                            "camera_pos": [
-                                2,
-                                3,
-                                3
-                            ],
-                            "index": 3,
-                            "name": "back-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 4,
-                            "name": "back"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 5,
-                            "name": "back-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 6,
-                            "name": "left"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                -3,
-                                2
-                            ],
-                            "index": 7,
-                            "name": "front-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                0,
-                                5
-                            ],
-                            "index": 8,
-                            "name": "top"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                -3,
-                                0
-                            ],
-                            "index": 9,
-                            "name": "bottom"
-                        }
-                    ],
-                    "default_angle": 0,
-                    "grid_cols": 5,
-                    "grid_rows": 2,
-                    "tile_size": 512
-                }
-            }
-        ],
-        "metadata": false,
-        "tags": [
-            "build|s2w",
-            "connection|openforge",
-            "shape|floor",
-            "shape|floor|s2w",
-            "shape|floor|wall|corner",
-            "shape|square",
-            "size|depth|1",
-            "size|width|1",
-            "texture|necro"
-        ],
-        "type": "model"
-    },
-    {
-        "file_metadata": {
-            "file": "necro#corner,floor+s2w.2x2.openforge.stl",
-            "file_modified_at": "2026-10-25T12:00:43.961051",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/necro#corner,floor+s2w.2x2.openforge.stl",
-            "md5": "28061ad8b26364871a89f51a4787fb81",
-            "size": 5287184,
-            "storage_address": "https://objects.openforge.tools/models/28061a/28061ad8b26364871a89f51a4787fb81.stl"
-        },
-        "images": [
-            {
-                "image_name": "thumbnail",
-                "image_url": "https://objects.openforge.tools/sprites/28061a/28061ad8b26364871a89f51a4787fb81.png",
-                "sprite_metadata": {
-                    "angles": [
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 0,
-                            "name": "front"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 1,
-                            "name": "front-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 2,
-                            "name": "right"
-                        },
-                        {
-                            "camera_pos": [
-                                2,
-                                3,
-                                3
-                            ],
-                            "index": 3,
-                            "name": "back-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 4,
-                            "name": "back"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 5,
-                            "name": "back-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 6,
-                            "name": "left"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                -3,
-                                2
-                            ],
-                            "index": 7,
-                            "name": "front-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                0,
-                                5
-                            ],
-                            "index": 8,
-                            "name": "top"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                -3,
-                                0
-                            ],
-                            "index": 9,
-                            "name": "bottom"
-                        }
-                    ],
-                    "default_angle": 0,
-                    "grid_cols": 5,
-                    "grid_rows": 2,
-                    "tile_size": 512
-                }
-            }
-        ],
-        "metadata": false,
-        "tags": [
-            "build|s2w",
-            "connection|openforge",
-            "shape|floor",
-            "shape|floor|s2w",
-            "shape|floor|wall|corner",
-            "shape|square",
-            "size|depth|2",
-            "size|width|2",
-            "texture|necro"
-        ],
-        "type": "model"
-    },
-    {
         "deprecated": true,
         "file_metadata": {
             "file": "necro#corner,floor+s2w.2x2.openforge.stl",
@@ -2506,133 +2252,6 @@
             "shape|square",
             "size|depth|2",
             "size|width|2",
-            "texture|necro"
-        ],
-        "type": "model"
-    },
-    {
-        "file_metadata": {
-            "file": "necro#corner,floor+s2w.3x3.openforge.stl",
-            "file_modified_at": "2026-10-25T12:00:44.518929",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/necro#corner,floor+s2w.3x3.openforge.stl",
-            "md5": "c52585bb5c6dc6d097078316ed5be5e3",
-            "size": 13573384,
-            "storage_address": "https://objects.openforge.tools/models/c52585/c52585bb5c6dc6d097078316ed5be5e3.stl"
-        },
-        "images": [
-            {
-                "image_name": "thumbnail",
-                "image_url": "https://objects.openforge.tools/sprites/c52585/c52585bb5c6dc6d097078316ed5be5e3.png",
-                "sprite_metadata": {
-                    "angles": [
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 0,
-                            "name": "front"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 1,
-                            "name": "front-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 2,
-                            "name": "right"
-                        },
-                        {
-                            "camera_pos": [
-                                2,
-                                3,
-                                3
-                            ],
-                            "index": 3,
-                            "name": "back-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 4,
-                            "name": "back"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 5,
-                            "name": "back-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 6,
-                            "name": "left"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                -3,
-                                2
-                            ],
-                            "index": 7,
-                            "name": "front-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                0,
-                                5
-                            ],
-                            "index": 8,
-                            "name": "top"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                -3,
-                                0
-                            ],
-                            "index": 9,
-                            "name": "bottom"
-                        }
-                    ],
-                    "default_angle": 0,
-                    "grid_cols": 5,
-                    "grid_rows": 2,
-                    "tile_size": 512
-                }
-            }
-        ],
-        "metadata": false,
-        "tags": [
-            "build|s2w",
-            "connection|openforge",
-            "shape|floor",
-            "shape|floor|s2w",
-            "shape|floor|wall|corner",
-            "shape|square",
-            "size|depth|3",
-            "size|width|3",
             "texture|necro"
         ],
         "type": "model"
@@ -2766,18 +2385,19 @@
         "type": "model"
     },
     {
+        "deprecated": true,
         "file_metadata": {
             "file": "necro#corner,floor+s2w.4x4.openforge.stl",
-            "file_modified_at": "2026-10-25T12:00:45.675953",
+            "file_modified_at": "2024-03-14T15:15:24.063949",
             "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/necro#corner,floor+s2w.4x4.openforge.stl",
-            "md5": "67ada722761544c16e9af93f2b61c694",
+            "md5": "91feee4f6d2113e0e86b8032b6632bd2",
             "size": 25630384,
-            "storage_address": "https://objects.openforge.tools/models/67ada7/67ada722761544c16e9af93f2b61c694.stl"
+            "storage_address": "https://objects.openforge.tools/models/91feee/91feee4f6d2113e0e86b8032b6632bd2.stl"
         },
         "images": [
             {
                 "image_name": "thumbnail",
-                "image_url": "https://objects.openforge.tools/sprites/67ada7/67ada722761544c16e9af93f2b61c694.png",
+                "image_url": "https://objects.openforge.tools/sprites/91feee/91feee4f6d2113e0e86b8032b6632bd2.png",
                 "sprite_metadata": {
                     "angles": [
                         {
@@ -2893,19 +2513,399 @@
         "type": "model"
     },
     {
-        "deprecated": true,
         "file_metadata": {
-            "file": "necro#corner,floor+s2w.4x4.openforge.stl",
-            "file_modified_at": "2024-03-14T15:15:24.063949",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/necro#corner,floor+s2w.4x4.openforge.stl",
-            "md5": "91feee4f6d2113e0e86b8032b6632bd2",
-            "size": 25630384,
-            "storage_address": "https://objects.openforge.tools/models/91feee/91feee4f6d2113e0e86b8032b6632bd2.stl"
+            "file": "necro#floor+s2w+corner.1x1.openforge.stl",
+            "file_modified_at": "2024-03-14T20:49:01",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/necro#floor+s2w+corner.1x1.openforge.stl",
+            "md5": "99de0d15d4ea38836252f1942f08b98b",
+            "size": 615684,
+            "storage_address": "https://objects.openforge.tools/models/99de0d/99de0d15d4ea38836252f1942f08b98b.stl"
         },
         "images": [
             {
                 "image_name": "thumbnail",
-                "image_url": "https://objects.openforge.tools/sprites/91feee/91feee4f6d2113e0e86b8032b6632bd2.png",
+                "image_url": "https://objects.openforge.tools/sprites/99de0d/99de0d15d4ea38836252f1942f08b98b.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|s2w",
+            "connection|openforge",
+            "shape|floor",
+            "shape|floor|s2w",
+            "shape|floor|wall|corner",
+            "shape|square",
+            "size|depth|1",
+            "size|width|1",
+            "texture|necro"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "necro#floor+s2w+corner.2x2.openforge.stl",
+            "file_modified_at": "2026-10-25T18:00:43",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/necro#floor+s2w+corner.2x2.openforge.stl",
+            "md5": "28061ad8b26364871a89f51a4787fb81",
+            "size": 5287184,
+            "storage_address": "https://objects.openforge.tools/models/28061a/28061ad8b26364871a89f51a4787fb81.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/28061a/28061ad8b26364871a89f51a4787fb81.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|s2w",
+            "connection|openforge",
+            "shape|floor",
+            "shape|floor|s2w",
+            "shape|floor|wall|corner",
+            "shape|square",
+            "size|depth|2",
+            "size|width|2",
+            "texture|necro"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "necro#floor+s2w+corner.3x3.openforge.stl",
+            "file_modified_at": "2026-10-25T18:00:44",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/necro#floor+s2w+corner.3x3.openforge.stl",
+            "md5": "c52585bb5c6dc6d097078316ed5be5e3",
+            "size": 13573384,
+            "storage_address": "https://objects.openforge.tools/models/c52585/c52585bb5c6dc6d097078316ed5be5e3.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/c52585/c52585bb5c6dc6d097078316ed5be5e3.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|s2w",
+            "connection|openforge",
+            "shape|floor",
+            "shape|floor|s2w",
+            "shape|floor|wall|corner",
+            "shape|square",
+            "size|depth|3",
+            "size|width|3",
+            "texture|necro"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "necro#floor+s2w+corner.4x4.openforge.stl",
+            "file_modified_at": "2026-10-25T18:00:45",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/necro#floor+s2w+corner.4x4.openforge.stl",
+            "md5": "67ada722761544c16e9af93f2b61c694",
+            "size": 25630384,
+            "storage_address": "https://objects.openforge.tools/models/67ada7/67ada722761544c16e9af93f2b61c694.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/67ada7/67ada722761544c16e9af93f2b61c694.png",
                 "sprite_metadata": {
                     "angles": [
                         {
@@ -3414,136 +3414,6 @@
         "type": "model"
     },
     {
-        "file_metadata": {
-            "file": "necro#corner,floor+s2w.2x2.openlock+unsupported,magnetic+snap.stl",
-            "file_modified_at": "2026-12-25T04:15:57.304275",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/openlock+unsupported,magnetic+snap/necro#corner,floor+s2w.2x2.openlock+unsupported,magnetic+snap.stl",
-            "md5": "0b2d27fcf647ccfc58c18c899736b8fd",
-            "size": 6500484,
-            "storage_address": "https://objects.openforge.tools/models/0b2d27/0b2d27fcf647ccfc58c18c899736b8fd.stl"
-        },
-        "images": [
-            {
-                "image_name": "thumbnail",
-                "image_url": "https://objects.openforge.tools/sprites/0b2d27/0b2d27fcf647ccfc58c18c899736b8fd.png",
-                "sprite_metadata": {
-                    "angles": [
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 0,
-                            "name": "front"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 1,
-                            "name": "front-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 2,
-                            "name": "right"
-                        },
-                        {
-                            "camera_pos": [
-                                2,
-                                3,
-                                3
-                            ],
-                            "index": 3,
-                            "name": "back-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 4,
-                            "name": "back"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 5,
-                            "name": "back-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 6,
-                            "name": "left"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                -3,
-                                2
-                            ],
-                            "index": 7,
-                            "name": "front-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                0,
-                                5
-                            ],
-                            "index": 8,
-                            "name": "top"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                -3,
-                                0
-                            ],
-                            "index": 9,
-                            "name": "bottom"
-                        }
-                    ],
-                    "default_angle": 0,
-                    "grid_cols": 5,
-                    "grid_rows": 2,
-                    "tile_size": 512
-                }
-            }
-        ],
-        "metadata": false,
-        "tags": [
-            "build|s2w",
-            "connection|magnetic",
-            "connection|magnetic|snap",
-            "connection|openlock",
-            "connection|openlock|unsupported",
-            "shape|floor",
-            "shape|floor|s2w",
-            "shape|floor|wall|corner",
-            "shape|square",
-            "size|depth|2",
-            "size|width|2",
-            "texture|necro"
-        ],
-        "type": "model"
-    },
-    {
         "deprecated": true,
         "file_metadata": {
             "file": "necro#corner,floor+s2w.2x2.openlock+unsupported,magnetic+snap.stl",
@@ -3675,136 +3545,6 @@
         "type": "model"
     },
     {
-        "file_metadata": {
-            "file": "necro#corner,floor+s2w.3x3.openlock+unsupported,magnetic+snap.stl",
-            "file_modified_at": "2026-12-25T04:15:59.141884",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/openlock+unsupported,magnetic+snap/necro#corner,floor+s2w.3x3.openlock+unsupported,magnetic+snap.stl",
-            "md5": "80b6b1fe56ea54f002992f4fae2ccb94",
-            "size": 15994984,
-            "storage_address": "https://objects.openforge.tools/models/80b6b1/80b6b1fe56ea54f002992f4fae2ccb94.stl"
-        },
-        "images": [
-            {
-                "image_name": "thumbnail",
-                "image_url": "https://objects.openforge.tools/sprites/80b6b1/80b6b1fe56ea54f002992f4fae2ccb94.png",
-                "sprite_metadata": {
-                    "angles": [
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 0,
-                            "name": "front"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 1,
-                            "name": "front-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 2,
-                            "name": "right"
-                        },
-                        {
-                            "camera_pos": [
-                                2,
-                                3,
-                                3
-                            ],
-                            "index": 3,
-                            "name": "back-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 4,
-                            "name": "back"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 5,
-                            "name": "back-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 6,
-                            "name": "left"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                -3,
-                                2
-                            ],
-                            "index": 7,
-                            "name": "front-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                0,
-                                5
-                            ],
-                            "index": 8,
-                            "name": "top"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                -3,
-                                0
-                            ],
-                            "index": 9,
-                            "name": "bottom"
-                        }
-                    ],
-                    "default_angle": 0,
-                    "grid_cols": 5,
-                    "grid_rows": 2,
-                    "tile_size": 512
-                }
-            }
-        ],
-        "metadata": false,
-        "tags": [
-            "build|s2w",
-            "connection|magnetic",
-            "connection|magnetic|snap",
-            "connection|openlock",
-            "connection|openlock|unsupported",
-            "shape|floor",
-            "shape|floor|s2w",
-            "shape|floor|wall|corner",
-            "shape|square",
-            "size|depth|3",
-            "size|width|3",
-            "texture|necro"
-        ],
-        "type": "model"
-    },
-    {
         "deprecated": true,
         "file_metadata": {
             "file": "necro#corner,floor+s2w.3x3.openlock+unsupported,magnetic+snap.stl",
@@ -3931,136 +3671,6 @@
             "shape|square",
             "size|depth|3",
             "size|width|3",
-            "texture|necro"
-        ],
-        "type": "model"
-    },
-    {
-        "file_metadata": {
-            "file": "necro#corner,floor+s2w.4x4.openlock+unsupported,magnetic+snap.stl",
-            "file_modified_at": "2026-12-25T04:16:01.120068",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/openlock+unsupported,magnetic+snap/necro#corner,floor+s2w.4x4.openlock+unsupported,magnetic+snap.stl",
-            "md5": "2003dadc2913cbc79991bd38e5223a7a",
-            "size": 29249384,
-            "storage_address": "https://objects.openforge.tools/models/2003da/2003dadc2913cbc79991bd38e5223a7a.stl"
-        },
-        "images": [
-            {
-                "image_name": "thumbnail",
-                "image_url": "https://objects.openforge.tools/sprites/2003da/2003dadc2913cbc79991bd38e5223a7a.png",
-                "sprite_metadata": {
-                    "angles": [
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 0,
-                            "name": "front"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 1,
-                            "name": "front-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 2,
-                            "name": "right"
-                        },
-                        {
-                            "camera_pos": [
-                                2,
-                                3,
-                                3
-                            ],
-                            "index": 3,
-                            "name": "back-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 4,
-                            "name": "back"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 5,
-                            "name": "back-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 6,
-                            "name": "left"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                -3,
-                                2
-                            ],
-                            "index": 7,
-                            "name": "front-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                0,
-                                5
-                            ],
-                            "index": 8,
-                            "name": "top"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                -3,
-                                0
-                            ],
-                            "index": 9,
-                            "name": "bottom"
-                        }
-                    ],
-                    "default_angle": 0,
-                    "grid_cols": 5,
-                    "grid_rows": 2,
-                    "tile_size": 512
-                }
-            }
-        ],
-        "metadata": false,
-        "tags": [
-            "build|s2w",
-            "connection|magnetic",
-            "connection|magnetic|snap",
-            "connection|openlock",
-            "connection|openlock|unsupported",
-            "shape|floor",
-            "shape|floor|s2w",
-            "shape|floor|wall|corner",
-            "shape|square",
-            "size|depth|4",
-            "size|width|4",
             "texture|necro"
         ],
         "type": "model"
@@ -4198,9 +3808,399 @@
     },
     {
         "file_metadata": {
-            "file": "necro#corner,floor+s2w.2x2.openlock+unsupported.stl",
+            "file": "necro#floor+s2w+corner.2x2.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:15:57.304275",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/openlock+unsupported,magnetic+snap/necro#floor+s2w+corner.2x2.openlock+unsupported,magnetic+snap.stl",
+            "md5": "0b2d27fcf647ccfc58c18c899736b8fd",
+            "size": 6500484,
+            "storage_address": "https://objects.openforge.tools/models/0b2d27/0b2d27fcf647ccfc58c18c899736b8fd.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/0b2d27/0b2d27fcf647ccfc58c18c899736b8fd.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|s2w",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|floor|s2w",
+            "shape|floor|wall|corner",
+            "shape|square",
+            "size|depth|2",
+            "size|width|2",
+            "texture|necro"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "necro#floor+s2w+corner.3x3.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:15:59.141884",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/openlock+unsupported,magnetic+snap/necro#floor+s2w+corner.3x3.openlock+unsupported,magnetic+snap.stl",
+            "md5": "80b6b1fe56ea54f002992f4fae2ccb94",
+            "size": 15994984,
+            "storage_address": "https://objects.openforge.tools/models/80b6b1/80b6b1fe56ea54f002992f4fae2ccb94.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/80b6b1/80b6b1fe56ea54f002992f4fae2ccb94.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|s2w",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|floor|s2w",
+            "shape|floor|wall|corner",
+            "shape|square",
+            "size|depth|3",
+            "size|width|3",
+            "texture|necro"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "necro#floor+s2w+corner.4x4.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:16:01.120068",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/openlock+unsupported,magnetic+snap/necro#floor+s2w+corner.4x4.openlock+unsupported,magnetic+snap.stl",
+            "md5": "2003dadc2913cbc79991bd38e5223a7a",
+            "size": 29249384,
+            "storage_address": "https://objects.openforge.tools/models/2003da/2003dadc2913cbc79991bd38e5223a7a.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/2003da/2003dadc2913cbc79991bd38e5223a7a.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|s2w",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|floor|s2w",
+            "shape|floor|wall|corner",
+            "shape|square",
+            "size|depth|4",
+            "size|width|4",
+            "texture|necro"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "necro#floor+s2w+corner.2x2.openlock+unsupported.stl",
             "file_modified_at": "2026-12-08T19:12:17.017116",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/openlock+unsupported/necro#corner,floor+s2w.2x2.openlock+unsupported.stl",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/openlock+unsupported/necro#floor+s2w+corner.2x2.openlock+unsupported.stl",
             "md5": "c53d467b086c31a754887ba79ace9b3c",
             "size": 5303684,
             "storage_address": "https://objects.openforge.tools/models/c53d46/c53d467b086c31a754887ba79ace9b3c.stl"
@@ -4326,9 +4326,9 @@
     },
     {
         "file_metadata": {
-            "file": "necro#corner,floor+s2w.3x3.openlock+unsupported.stl",
+            "file": "necro#floor+s2w+corner.3x3.openlock+unsupported.stl",
             "file_modified_at": "2026-12-08T19:12:17.215848",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/openlock+unsupported/necro#corner,floor+s2w.3x3.openlock+unsupported.stl",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/openlock+unsupported/necro#floor+s2w+corner.3x3.openlock+unsupported.stl",
             "md5": "81e73c4ba7e640e8985e90c50f1b2eab",
             "size": 13610784,
             "storage_address": "https://objects.openforge.tools/models/81e73c/81e73c4ba7e640e8985e90c50f1b2eab.stl"
@@ -4454,9 +4454,9 @@
     },
     {
         "file_metadata": {
-            "file": "necro#corner,floor+s2w.4x4.openlock+unsupported.stl",
+            "file": "necro#floor+s2w+corner.4x4.openlock+unsupported.stl",
             "file_modified_at": "2026-12-08T19:12:17.701594",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/openlock+unsupported/necro#corner,floor+s2w.4x4.openlock+unsupported.stl",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/openlock+unsupported/necro#floor+s2w+corner.4x4.openlock+unsupported.stl",
             "md5": "6c81cad50813e9f1744b2986e98972d8",
             "size": 25679884,
             "storage_address": "https://objects.openforge.tools/models/6c81ca/6c81cad50813e9f1744b2986e98972d8.stl"
@@ -4582,9 +4582,9 @@
     },
     {
         "file_metadata": {
-            "file": "necro#corner,floor+s2w.2x2.openlock.stl",
+            "file": "necro#floor+s2w+corner.2x2.openlock.stl",
             "file_modified_at": "2026-12-08T19:12:17.121494",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/openlock/necro#corner,floor+s2w.2x2.openlock.stl",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/openlock/necro#floor+s2w+corner.2x2.openlock.stl",
             "md5": "0302af11f7520b38de374af2eed03e33",
             "size": 5351684,
             "storage_address": "https://objects.openforge.tools/models/0302af/0302af11f7520b38de374af2eed03e33.stl"
@@ -4709,9 +4709,9 @@
     },
     {
         "file_metadata": {
-            "file": "necro#corner,floor+s2w.3x3.openlock.stl",
+            "file": "necro#floor+s2w+corner.3x3.openlock.stl",
             "file_modified_at": "2026-12-08T19:12:17.490515",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/openlock/necro#corner,floor+s2w.3x3.openlock.stl",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/openlock/necro#floor+s2w+corner.3x3.openlock.stl",
             "md5": "84f13e82a1389148c59a76d737ec1f47",
             "size": 13705584,
             "storage_address": "https://objects.openforge.tools/models/84f13e/84f13e82a1389148c59a76d737ec1f47.stl"
@@ -4836,9 +4836,9 @@
     },
     {
         "file_metadata": {
-            "file": "necro#corner,floor+s2w.4x4.openlock.stl",
+            "file": "necro#floor+s2w+corner.4x4.openlock.stl",
             "file_modified_at": "2026-12-08T19:12:18.056067",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/openlock/necro#corner,floor+s2w.4x4.openlock.stl",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#corner+s2w/openlock/necro#floor+s2w+corner.4x4.openlock.stl",
             "md5": "9f1ec718420de0bb61da7eb498fb8ab7",
             "size": 25823884,
             "storage_address": "https://objects.openforge.tools/models/9f1ec7/9f1ec718420de0bb61da7eb498fb8ab7.stl"
@@ -4963,9 +4963,9 @@
     },
     {
         "file_metadata": {
-            "file": "necro#wall,floor+s2w.1x1.openforge.stl",
-            "file_modified_at": "2024-03-14T10:15:41.593406",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/necro#wall,floor+s2w.1x1.openforge.stl",
+            "file": "necro#floor+s2w+wall.1x1.openforge.stl",
+            "file_modified_at": "2024-03-14T16:15:41",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/necro#floor+s2w+wall.1x1.openforge.stl",
             "md5": "a89b7f861654cc68f03f66e2dd48f030",
             "size": 1151584,
             "storage_address": "https://objects.openforge.tools/models/a89b7f/a89b7f861654cc68f03f66e2dd48f030.stl"
@@ -5077,10 +5077,11 @@
         "metadata": false,
         "tags": [
             "build|s2w",
-            "component|wall",
             "connection|openforge",
             "shape|floor",
             "shape|floor|s2w",
+            "shape|floor|wall",
+            "shape|square",
             "size|depth|1",
             "size|width|1",
             "texture|necro"
@@ -5089,9 +5090,9 @@
     },
     {
         "file_metadata": {
-            "file": "necro#wall,floor+s2w.2x1.openforge.stl",
-            "file_modified_at": "2024-03-14T10:15:09.559695",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/necro#wall,floor+s2w.2x1.openforge.stl",
+            "file": "necro#floor+s2w+wall.2x1.openforge.stl",
+            "file_modified_at": "2024-03-14T16:15:09",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/necro#floor+s2w+wall.2x1.openforge.stl",
             "md5": "410f83dd6e30066dc349e7b884be2305",
             "size": 2697384,
             "storage_address": "https://objects.openforge.tools/models/410f83/410f83dd6e30066dc349e7b884be2305.stl"
@@ -5203,10 +5204,11 @@
         "metadata": false,
         "tags": [
             "build|s2w",
-            "component|wall",
             "connection|openforge",
             "shape|floor",
             "shape|floor|s2w",
+            "shape|floor|wall",
+            "shape|square",
             "size|depth|1",
             "size|width|2",
             "texture|necro"
@@ -5215,9 +5217,9 @@
     },
     {
         "file_metadata": {
-            "file": "necro#wall,floor+s2w.2x2.openforge.stl",
-            "file_modified_at": "2026-10-25T12:00:21.866486",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/necro#wall,floor+s2w.2x2.openforge.stl",
+            "file": "necro#floor+s2w+wall.2x2.openforge.stl",
+            "file_modified_at": "2026-10-25T18:00:21",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/necro#floor+s2w+wall.2x2.openforge.stl",
             "md5": "0b8297928f665d13683acb740ce1ae42",
             "size": 6705384,
             "storage_address": "https://objects.openforge.tools/models/0b8297/0b8297928f665d13683acb740ce1ae42.stl"
@@ -5329,12 +5331,648 @@
         "metadata": false,
         "tags": [
             "build|s2w",
-            "component|wall",
             "connection|openforge",
             "shape|floor",
             "shape|floor|s2w",
+            "shape|floor|wall",
+            "shape|square",
             "size|depth|2",
             "size|width|2",
+            "texture|necro"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "necro#floor+s2w+wall.3x1.openforge.stl",
+            "file_modified_at": "2024-03-14T16:13:39",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/necro#floor+s2w+wall.3x1.openforge.stl",
+            "md5": "adddfea72a7ec68452c906f9478b2466",
+            "size": 3914484,
+            "storage_address": "https://objects.openforge.tools/models/adddfe/adddfea72a7ec68452c906f9478b2466.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/adddfe/adddfea72a7ec68452c906f9478b2466.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|s2w",
+            "connection|openforge",
+            "shape|floor",
+            "shape|floor|s2w",
+            "shape|floor|wall",
+            "shape|square",
+            "size|depth|1",
+            "size|width|3",
+            "texture|necro"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "necro#floor+s2w+wall.3x3.openforge.stl",
+            "file_modified_at": "2026-10-25T18:00:22",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/necro#floor+s2w+wall.3x3.openforge.stl",
+            "md5": "eff30757ad2d6cebd32835db08d65489",
+            "size": 16668384,
+            "storage_address": "https://objects.openforge.tools/models/eff307/eff30757ad2d6cebd32835db08d65489.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/eff307/eff30757ad2d6cebd32835db08d65489.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|s2w",
+            "connection|openforge",
+            "shape|floor",
+            "shape|floor|s2w",
+            "shape|floor|wall",
+            "shape|square",
+            "size|depth|3",
+            "size|width|3",
+            "texture|necro"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "necro#floor+s2w+wall.4x1.openforge.stl",
+            "file_modified_at": "2024-03-14T16:10:26",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/necro#floor+s2w+wall.4x1.openforge.stl",
+            "md5": "eff1372d04f23c6d3390109a34d2223e",
+            "size": 5051884,
+            "storage_address": "https://objects.openforge.tools/models/eff137/eff1372d04f23c6d3390109a34d2223e.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/eff137/eff1372d04f23c6d3390109a34d2223e.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|s2w",
+            "connection|openforge",
+            "shape|floor",
+            "shape|floor|s2w",
+            "shape|floor|wall",
+            "shape|square",
+            "size|depth|1",
+            "size|width|4",
+            "texture|necro"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "necro#floor+s2w+wall.4x2.openforge.stl",
+            "file_modified_at": "2026-10-25T18:00:22",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/necro#floor+s2w+wall.4x2.openforge.stl",
+            "md5": "4d7eabf96a2af7d8f7711479b3686b8a",
+            "size": 13663984,
+            "storage_address": "https://objects.openforge.tools/models/4d7eab/4d7eabf96a2af7d8f7711479b3686b8a.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/4d7eab/4d7eabf96a2af7d8f7711479b3686b8a.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|s2w",
+            "connection|openforge",
+            "shape|floor",
+            "shape|floor|s2w",
+            "shape|floor|wall",
+            "shape|square",
+            "size|depth|2",
+            "size|width|4",
+            "texture|necro"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "necro#floor+s2w+wall.4x4.openforge.stl",
+            "file_modified_at": "2026-10-25T18:00:23",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/necro#floor+s2w+wall.4x4.openforge.stl",
+            "md5": "49b12064ae832aaf7b4dcc3e1c610483",
+            "size": 30353684,
+            "storage_address": "https://objects.openforge.tools/models/49b120/49b12064ae832aaf7b4dcc3e1c610483.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/49b120/49b12064ae832aaf7b4dcc3e1c610483.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|s2w",
+            "connection|openforge",
+            "shape|floor",
+            "shape|floor|s2w",
+            "shape|floor|wall",
+            "shape|square",
+            "size|depth|4",
+            "size|width|4",
             "texture|necro"
         ],
         "type": "model"
@@ -5467,258 +6105,6 @@
         "type": "model"
     },
     {
-        "file_metadata": {
-            "file": "necro#wall,floor+s2w.3x1.openforge.stl",
-            "file_modified_at": "2024-03-14T10:13:39.431554",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/necro#wall,floor+s2w.3x1.openforge.stl",
-            "md5": "adddfea72a7ec68452c906f9478b2466",
-            "size": 3914484,
-            "storage_address": "https://objects.openforge.tools/models/adddfe/adddfea72a7ec68452c906f9478b2466.stl"
-        },
-        "images": [
-            {
-                "image_name": "thumbnail",
-                "image_url": "https://objects.openforge.tools/sprites/adddfe/adddfea72a7ec68452c906f9478b2466.png",
-                "sprite_metadata": {
-                    "angles": [
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 0,
-                            "name": "front"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 1,
-                            "name": "front-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 2,
-                            "name": "right"
-                        },
-                        {
-                            "camera_pos": [
-                                2,
-                                3,
-                                3
-                            ],
-                            "index": 3,
-                            "name": "back-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 4,
-                            "name": "back"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 5,
-                            "name": "back-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 6,
-                            "name": "left"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                -3,
-                                2
-                            ],
-                            "index": 7,
-                            "name": "front-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                0,
-                                5
-                            ],
-                            "index": 8,
-                            "name": "top"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                -3,
-                                0
-                            ],
-                            "index": 9,
-                            "name": "bottom"
-                        }
-                    ],
-                    "default_angle": 0,
-                    "grid_cols": 5,
-                    "grid_rows": 2,
-                    "tile_size": 512
-                }
-            }
-        ],
-        "metadata": false,
-        "tags": [
-            "build|s2w",
-            "component|wall",
-            "connection|openforge",
-            "shape|floor",
-            "shape|floor|s2w",
-            "size|depth|1",
-            "size|width|3",
-            "texture|necro"
-        ],
-        "type": "model"
-    },
-    {
-        "file_metadata": {
-            "file": "necro#wall,floor+s2w.3x3.openforge.stl",
-            "file_modified_at": "2026-10-25T12:00:22.410963",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/necro#wall,floor+s2w.3x3.openforge.stl",
-            "md5": "eff30757ad2d6cebd32835db08d65489",
-            "size": 16668384,
-            "storage_address": "https://objects.openforge.tools/models/eff307/eff30757ad2d6cebd32835db08d65489.stl"
-        },
-        "images": [
-            {
-                "image_name": "thumbnail",
-                "image_url": "https://objects.openforge.tools/sprites/eff307/eff30757ad2d6cebd32835db08d65489.png",
-                "sprite_metadata": {
-                    "angles": [
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 0,
-                            "name": "front"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 1,
-                            "name": "front-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 2,
-                            "name": "right"
-                        },
-                        {
-                            "camera_pos": [
-                                2,
-                                3,
-                                3
-                            ],
-                            "index": 3,
-                            "name": "back-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 4,
-                            "name": "back"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 5,
-                            "name": "back-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 6,
-                            "name": "left"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                -3,
-                                2
-                            ],
-                            "index": 7,
-                            "name": "front-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                0,
-                                5
-                            ],
-                            "index": 8,
-                            "name": "top"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                -3,
-                                0
-                            ],
-                            "index": 9,
-                            "name": "bottom"
-                        }
-                    ],
-                    "default_angle": 0,
-                    "grid_cols": 5,
-                    "grid_rows": 2,
-                    "tile_size": 512
-                }
-            }
-        ],
-        "metadata": false,
-        "tags": [
-            "build|s2w",
-            "component|wall",
-            "connection|openforge",
-            "shape|floor",
-            "shape|floor|s2w",
-            "size|depth|3",
-            "size|width|3",
-            "texture|necro"
-        ],
-        "type": "model"
-    },
-    {
         "deprecated": true,
         "file_metadata": {
             "file": "necro#wall,floor+s2w.3x3.openforge.stl",
@@ -5841,258 +6227,6 @@
             "shape|floor|s2w",
             "size|depth|3",
             "size|width|3",
-            "texture|necro"
-        ],
-        "type": "model"
-    },
-    {
-        "file_metadata": {
-            "file": "necro#wall,floor+s2w.4x1.openforge.stl",
-            "file_modified_at": "2024-03-14T10:10:26.249010",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/necro#wall,floor+s2w.4x1.openforge.stl",
-            "md5": "eff1372d04f23c6d3390109a34d2223e",
-            "size": 5051884,
-            "storage_address": "https://objects.openforge.tools/models/eff137/eff1372d04f23c6d3390109a34d2223e.stl"
-        },
-        "images": [
-            {
-                "image_name": "thumbnail",
-                "image_url": "https://objects.openforge.tools/sprites/eff137/eff1372d04f23c6d3390109a34d2223e.png",
-                "sprite_metadata": {
-                    "angles": [
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 0,
-                            "name": "front"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 1,
-                            "name": "front-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 2,
-                            "name": "right"
-                        },
-                        {
-                            "camera_pos": [
-                                2,
-                                3,
-                                3
-                            ],
-                            "index": 3,
-                            "name": "back-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 4,
-                            "name": "back"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 5,
-                            "name": "back-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 6,
-                            "name": "left"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                -3,
-                                2
-                            ],
-                            "index": 7,
-                            "name": "front-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                0,
-                                5
-                            ],
-                            "index": 8,
-                            "name": "top"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                -3,
-                                0
-                            ],
-                            "index": 9,
-                            "name": "bottom"
-                        }
-                    ],
-                    "default_angle": 0,
-                    "grid_cols": 5,
-                    "grid_rows": 2,
-                    "tile_size": 512
-                }
-            }
-        ],
-        "metadata": false,
-        "tags": [
-            "build|s2w",
-            "component|wall",
-            "connection|openforge",
-            "shape|floor",
-            "shape|floor|s2w",
-            "size|depth|1",
-            "size|width|4",
-            "texture|necro"
-        ],
-        "type": "model"
-    },
-    {
-        "file_metadata": {
-            "file": "necro#wall,floor+s2w.4x2.openforge.stl",
-            "file_modified_at": "2026-10-25T12:00:22.931370",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/necro#wall,floor+s2w.4x2.openforge.stl",
-            "md5": "4d7eabf96a2af7d8f7711479b3686b8a",
-            "size": 13663984,
-            "storage_address": "https://objects.openforge.tools/models/4d7eab/4d7eabf96a2af7d8f7711479b3686b8a.stl"
-        },
-        "images": [
-            {
-                "image_name": "thumbnail",
-                "image_url": "https://objects.openforge.tools/sprites/4d7eab/4d7eabf96a2af7d8f7711479b3686b8a.png",
-                "sprite_metadata": {
-                    "angles": [
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 0,
-                            "name": "front"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 1,
-                            "name": "front-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 2,
-                            "name": "right"
-                        },
-                        {
-                            "camera_pos": [
-                                2,
-                                3,
-                                3
-                            ],
-                            "index": 3,
-                            "name": "back-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 4,
-                            "name": "back"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 5,
-                            "name": "back-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 6,
-                            "name": "left"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                -3,
-                                2
-                            ],
-                            "index": 7,
-                            "name": "front-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                0,
-                                5
-                            ],
-                            "index": 8,
-                            "name": "top"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                -3,
-                                0
-                            ],
-                            "index": 9,
-                            "name": "bottom"
-                        }
-                    ],
-                    "default_angle": 0,
-                    "grid_cols": 5,
-                    "grid_rows": 2,
-                    "tile_size": 512
-                }
-            }
-        ],
-        "metadata": false,
-        "tags": [
-            "build|s2w",
-            "component|wall",
-            "connection|openforge",
-            "shape|floor",
-            "shape|floor|s2w",
-            "size|depth|2",
-            "size|width|4",
             "texture|necro"
         ],
         "type": "model"
@@ -6225,132 +6359,6 @@
         "type": "model"
     },
     {
-        "file_metadata": {
-            "file": "necro#wall,floor+s2w.4x4.openforge.stl",
-            "file_modified_at": "2026-10-25T12:00:23.787869",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/necro#wall,floor+s2w.4x4.openforge.stl",
-            "md5": "49b12064ae832aaf7b4dcc3e1c610483",
-            "size": 30353684,
-            "storage_address": "https://objects.openforge.tools/models/49b120/49b12064ae832aaf7b4dcc3e1c610483.stl"
-        },
-        "images": [
-            {
-                "image_name": "thumbnail",
-                "image_url": "https://objects.openforge.tools/sprites/49b120/49b12064ae832aaf7b4dcc3e1c610483.png",
-                "sprite_metadata": {
-                    "angles": [
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 0,
-                            "name": "front"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 1,
-                            "name": "front-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 2,
-                            "name": "right"
-                        },
-                        {
-                            "camera_pos": [
-                                2,
-                                3,
-                                3
-                            ],
-                            "index": 3,
-                            "name": "back-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 4,
-                            "name": "back"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 5,
-                            "name": "back-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 6,
-                            "name": "left"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                -3,
-                                2
-                            ],
-                            "index": 7,
-                            "name": "front-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                0,
-                                5
-                            ],
-                            "index": 8,
-                            "name": "top"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                -3,
-                                0
-                            ],
-                            "index": 9,
-                            "name": "bottom"
-                        }
-                    ],
-                    "default_angle": 0,
-                    "grid_cols": 5,
-                    "grid_rows": 2,
-                    "tile_size": 512
-                }
-            }
-        ],
-        "metadata": false,
-        "tags": [
-            "build|s2w",
-            "component|wall",
-            "connection|openforge",
-            "shape|floor",
-            "shape|floor|s2w",
-            "size|depth|4",
-            "size|width|4",
-            "texture|necro"
-        ],
-        "type": "model"
-    },
-    {
         "deprecated": true,
         "file_metadata": {
             "file": "necro#wall,floor+s2w.4x4.openforge.stl",
@@ -6471,6 +6479,526 @@
             "connection|openforge",
             "shape|floor",
             "shape|floor|s2w",
+            "size|depth|4",
+            "size|width|4",
+            "texture|necro"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "necro#floor+s2w+wall.2x2.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:16:02.525417",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock+unsupported,magnetic+snap/necro#floor+s2w+wall.2x2.openlock+unsupported,magnetic+snap.stl",
+            "md5": "5c07be7623c301401af73f18e153dd91",
+            "size": 8488484,
+            "storage_address": "https://objects.openforge.tools/models/5c07be/5c07be7623c301401af73f18e153dd91.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/5c07be/5c07be7623c301401af73f18e153dd91.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|s2w",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|floor|s2w",
+            "shape|floor|wall",
+            "shape|square",
+            "size|depth|2",
+            "size|width|2",
+            "texture|necro"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "necro#floor+s2w+wall.3x3.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:16:04.218486",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock+unsupported,magnetic+snap/necro#floor+s2w+wall.3x3.openlock+unsupported,magnetic+snap.stl",
+            "md5": "e41a1c2343a4fb77c78986c5546ca0d6",
+            "size": 19669984,
+            "storage_address": "https://objects.openforge.tools/models/e41a1c/e41a1c2343a4fb77c78986c5546ca0d6.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/e41a1c/e41a1c2343a4fb77c78986c5546ca0d6.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|s2w",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|floor|s2w",
+            "shape|floor|wall",
+            "shape|square",
+            "size|depth|3",
+            "size|width|3",
+            "texture|necro"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "necro#floor+s2w+wall.4x2.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:16:08.879714",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock+unsupported,magnetic+snap/necro#floor+s2w+wall.4x2.openlock+unsupported,magnetic+snap.stl",
+            "md5": "09fea4ad13c52e97896853cc095c4453",
+            "size": 16638984,
+            "storage_address": "https://objects.openforge.tools/models/09fea4/09fea4ad13c52e97896853cc095c4453.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/09fea4/09fea4ad13c52e97896853cc095c4453.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|s2w",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|floor|s2w",
+            "shape|floor|wall",
+            "shape|square",
+            "size|depth|2",
+            "size|width|4",
+            "texture|necro"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "necro#floor+s2w+wall.4x4.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:16:06.345258",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock+unsupported,magnetic+snap/necro#floor+s2w+wall.4x4.openlock+unsupported,magnetic+snap.stl",
+            "md5": "d84c712d5b2d9e13f18b32df160d238e",
+            "size": 34543184,
+            "storage_address": "https://objects.openforge.tools/models/d84c71/d84c712d5b2d9e13f18b32df160d238e.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/d84c71/d84c712d5b2d9e13f18b32df160d238e.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|s2w",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|floor|s2w",
+            "shape|floor|wall",
+            "shape|square",
             "size|depth|4",
             "size|width|4",
             "texture|necro"
@@ -6998,135 +7526,6 @@
         "type": "model"
     },
     {
-        "file_metadata": {
-            "file": "necro#wall,floor+s2w.2x2.openlock+unsupported,magnetic+snap.stl",
-            "file_modified_at": "2026-12-25T04:16:02.525417",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock+unsupported,magnetic+snap/necro#wall,floor+s2w.2x2.openlock+unsupported,magnetic+snap.stl",
-            "md5": "5c07be7623c301401af73f18e153dd91",
-            "size": 8488484,
-            "storage_address": "https://objects.openforge.tools/models/5c07be/5c07be7623c301401af73f18e153dd91.stl"
-        },
-        "images": [
-            {
-                "image_name": "thumbnail",
-                "image_url": "https://objects.openforge.tools/sprites/5c07be/5c07be7623c301401af73f18e153dd91.png",
-                "sprite_metadata": {
-                    "angles": [
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 0,
-                            "name": "front"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 1,
-                            "name": "front-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 2,
-                            "name": "right"
-                        },
-                        {
-                            "camera_pos": [
-                                2,
-                                3,
-                                3
-                            ],
-                            "index": 3,
-                            "name": "back-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 4,
-                            "name": "back"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 5,
-                            "name": "back-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 6,
-                            "name": "left"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                -3,
-                                2
-                            ],
-                            "index": 7,
-                            "name": "front-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                0,
-                                5
-                            ],
-                            "index": 8,
-                            "name": "top"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                -3,
-                                0
-                            ],
-                            "index": 9,
-                            "name": "bottom"
-                        }
-                    ],
-                    "default_angle": 0,
-                    "grid_cols": 5,
-                    "grid_rows": 2,
-                    "tile_size": 512
-                }
-            }
-        ],
-        "metadata": false,
-        "tags": [
-            "build|s2w",
-            "component|wall",
-            "connection|magnetic",
-            "connection|magnetic|snap",
-            "connection|openlock",
-            "connection|openlock|unsupported",
-            "shape|floor",
-            "shape|floor|s2w",
-            "size|depth|2",
-            "size|width|2",
-            "texture|necro"
-        ],
-        "type": "model"
-    },
-    {
         "deprecated": true,
         "file_metadata": {
             "file": "necro#wall,floor+s2w.2x2.openlock+unsupported,magnetic+snap.stl",
@@ -7252,135 +7651,6 @@
             "shape|floor|s2w",
             "size|depth|2",
             "size|width|2",
-            "texture|necro"
-        ],
-        "type": "model"
-    },
-    {
-        "file_metadata": {
-            "file": "necro#wall,floor+s2w.3x3.openlock+unsupported,magnetic+snap.stl",
-            "file_modified_at": "2026-12-25T04:16:04.218486",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock+unsupported,magnetic+snap/necro#wall,floor+s2w.3x3.openlock+unsupported,magnetic+snap.stl",
-            "md5": "e41a1c2343a4fb77c78986c5546ca0d6",
-            "size": 19669984,
-            "storage_address": "https://objects.openforge.tools/models/e41a1c/e41a1c2343a4fb77c78986c5546ca0d6.stl"
-        },
-        "images": [
-            {
-                "image_name": "thumbnail",
-                "image_url": "https://objects.openforge.tools/sprites/e41a1c/e41a1c2343a4fb77c78986c5546ca0d6.png",
-                "sprite_metadata": {
-                    "angles": [
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 0,
-                            "name": "front"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 1,
-                            "name": "front-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 2,
-                            "name": "right"
-                        },
-                        {
-                            "camera_pos": [
-                                2,
-                                3,
-                                3
-                            ],
-                            "index": 3,
-                            "name": "back-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 4,
-                            "name": "back"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 5,
-                            "name": "back-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 6,
-                            "name": "left"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                -3,
-                                2
-                            ],
-                            "index": 7,
-                            "name": "front-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                0,
-                                5
-                            ],
-                            "index": 8,
-                            "name": "top"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                -3,
-                                0
-                            ],
-                            "index": 9,
-                            "name": "bottom"
-                        }
-                    ],
-                    "default_angle": 0,
-                    "grid_cols": 5,
-                    "grid_rows": 2,
-                    "tile_size": 512
-                }
-            }
-        ],
-        "metadata": false,
-        "tags": [
-            "build|s2w",
-            "component|wall",
-            "connection|magnetic",
-            "connection|magnetic|snap",
-            "connection|openlock",
-            "connection|openlock|unsupported",
-            "shape|floor",
-            "shape|floor|s2w",
-            "size|depth|3",
-            "size|width|3",
             "texture|necro"
         ],
         "type": "model"
@@ -7516,135 +7786,6 @@
         "type": "model"
     },
     {
-        "file_metadata": {
-            "file": "necro#wall,floor+s2w.4x2.openlock+unsupported,magnetic+snap.stl",
-            "file_modified_at": "2026-12-25T04:16:08.879714",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock+unsupported,magnetic+snap/necro#wall,floor+s2w.4x2.openlock+unsupported,magnetic+snap.stl",
-            "md5": "09fea4ad13c52e97896853cc095c4453",
-            "size": 16638984,
-            "storage_address": "https://objects.openforge.tools/models/09fea4/09fea4ad13c52e97896853cc095c4453.stl"
-        },
-        "images": [
-            {
-                "image_name": "thumbnail",
-                "image_url": "https://objects.openforge.tools/sprites/09fea4/09fea4ad13c52e97896853cc095c4453.png",
-                "sprite_metadata": {
-                    "angles": [
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 0,
-                            "name": "front"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 1,
-                            "name": "front-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 2,
-                            "name": "right"
-                        },
-                        {
-                            "camera_pos": [
-                                2,
-                                3,
-                                3
-                            ],
-                            "index": 3,
-                            "name": "back-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 4,
-                            "name": "back"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 5,
-                            "name": "back-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 6,
-                            "name": "left"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                -3,
-                                2
-                            ],
-                            "index": 7,
-                            "name": "front-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                0,
-                                5
-                            ],
-                            "index": 8,
-                            "name": "top"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                -3,
-                                0
-                            ],
-                            "index": 9,
-                            "name": "bottom"
-                        }
-                    ],
-                    "default_angle": 0,
-                    "grid_cols": 5,
-                    "grid_rows": 2,
-                    "tile_size": 512
-                }
-            }
-        ],
-        "metadata": false,
-        "tags": [
-            "build|s2w",
-            "component|wall",
-            "connection|magnetic",
-            "connection|magnetic|snap",
-            "connection|openlock",
-            "connection|openlock|unsupported",
-            "shape|floor",
-            "shape|floor|s2w",
-            "size|depth|2",
-            "size|width|4",
-            "texture|necro"
-        ],
-        "type": "model"
-    },
-    {
         "deprecated": true,
         "file_metadata": {
             "file": "necro#wall,floor+s2w.4x2.openlock+unsupported,magnetic+snap.stl",
@@ -7769,135 +7910,6 @@
             "shape|floor",
             "shape|floor|s2w",
             "size|depth|2",
-            "size|width|4",
-            "texture|necro"
-        ],
-        "type": "model"
-    },
-    {
-        "file_metadata": {
-            "file": "necro#wall,floor+s2w.4x4.openlock+unsupported,magnetic+snap.stl",
-            "file_modified_at": "2026-12-25T04:16:06.345258",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock+unsupported,magnetic+snap/necro#wall,floor+s2w.4x4.openlock+unsupported,magnetic+snap.stl",
-            "md5": "d84c712d5b2d9e13f18b32df160d238e",
-            "size": 34543184,
-            "storage_address": "https://objects.openforge.tools/models/d84c71/d84c712d5b2d9e13f18b32df160d238e.stl"
-        },
-        "images": [
-            {
-                "image_name": "thumbnail",
-                "image_url": "https://objects.openforge.tools/sprites/d84c71/d84c712d5b2d9e13f18b32df160d238e.png",
-                "sprite_metadata": {
-                    "angles": [
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 0,
-                            "name": "front"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 1,
-                            "name": "front-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 2,
-                            "name": "right"
-                        },
-                        {
-                            "camera_pos": [
-                                2,
-                                3,
-                                3
-                            ],
-                            "index": 3,
-                            "name": "back-right"
-                        },
-                        {
-                            "camera_pos": [
-                                0,
-                                2,
-                                4
-                            ],
-                            "index": 4,
-                            "name": "back"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                2,
-                                3
-                            ],
-                            "index": 5,
-                            "name": "back-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -4,
-                                0,
-                                2
-                            ],
-                            "index": 6,
-                            "name": "left"
-                        },
-                        {
-                            "camera_pos": [
-                                -3,
-                                -3,
-                                2
-                            ],
-                            "index": 7,
-                            "name": "front-left"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                0,
-                                5
-                            ],
-                            "index": 8,
-                            "name": "top"
-                        },
-                        {
-                            "camera_pos": [
-                                -2,
-                                -3,
-                                0
-                            ],
-                            "index": 9,
-                            "name": "bottom"
-                        }
-                    ],
-                    "default_angle": 0,
-                    "grid_cols": 5,
-                    "grid_rows": 2,
-                    "tile_size": 512
-                }
-            }
-        ],
-        "metadata": false,
-        "tags": [
-            "build|s2w",
-            "component|wall",
-            "connection|magnetic",
-            "connection|magnetic|snap",
-            "connection|openlock",
-            "connection|openlock|unsupported",
-            "shape|floor",
-            "shape|floor|s2w",
-            "size|depth|4",
             "size|width|4",
             "texture|necro"
         ],
@@ -8035,9 +8047,9 @@
     },
     {
         "file_metadata": {
-            "file": "necro#wall,floor+s2w.2x2.openlock+unsupported.stl",
+            "file": "necro#floor+s2w+wall.2x2.openlock+unsupported.stl",
             "file_modified_at": "2026-12-08T19:12:18.419785",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock+unsupported/necro#wall,floor+s2w.2x2.openlock+unsupported.stl",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock+unsupported/necro#floor+s2w+wall.2x2.openlock+unsupported.stl",
             "md5": "69f1af644799b6265c78a095807b316b",
             "size": 6705884,
             "storage_address": "https://objects.openforge.tools/models/69f1af/69f1af644799b6265c78a095807b316b.stl"
@@ -8149,11 +8161,12 @@
         "metadata": false,
         "tags": [
             "build|s2w",
-            "component|wall",
             "connection|openlock",
             "connection|openlock|unsupported",
             "shape|floor",
             "shape|floor|s2w",
+            "shape|floor|wall",
+            "shape|square",
             "size|depth|2",
             "size|width|2",
             "texture|necro"
@@ -8162,9 +8175,9 @@
     },
     {
         "file_metadata": {
-            "file": "necro#wall,floor+s2w.3x3.openlock+unsupported.stl",
+            "file": "necro#floor+s2w+wall.3x3.openlock+unsupported.stl",
             "file_modified_at": "2026-12-08T19:12:18.690859",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock+unsupported/necro#wall,floor+s2w.3x3.openlock+unsupported.stl",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock+unsupported/necro#floor+s2w+wall.3x3.openlock+unsupported.stl",
             "md5": "51aff1920391d4d68b710eb22597b7fd",
             "size": 16707884,
             "storage_address": "https://objects.openforge.tools/models/51aff1/51aff1920391d4d68b710eb22597b7fd.stl"
@@ -8276,11 +8289,12 @@
         "metadata": false,
         "tags": [
             "build|s2w",
-            "component|wall",
             "connection|openlock",
             "connection|openlock|unsupported",
             "shape|floor",
             "shape|floor|s2w",
+            "shape|floor|wall",
+            "shape|square",
             "size|depth|3",
             "size|width|3",
             "texture|necro"
@@ -8289,9 +8303,9 @@
     },
     {
         "file_metadata": {
-            "file": "necro#wall,floor+s2w.4x2.openlock+unsupported.stl",
+            "file": "necro#floor+s2w+wall.4x2.openlock+unsupported.stl",
             "file_modified_at": "2026-12-08T19:12:19.215219",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock+unsupported/necro#wall,floor+s2w.4x2.openlock+unsupported.stl",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock+unsupported/necro#floor+s2w+wall.4x2.openlock+unsupported.stl",
             "md5": "292742cf6297707f883a86a708953341",
             "size": 13703784,
             "storage_address": "https://objects.openforge.tools/models/292742/292742cf6297707f883a86a708953341.stl"
@@ -8403,11 +8417,12 @@
         "metadata": false,
         "tags": [
             "build|s2w",
-            "component|wall",
             "connection|openlock",
             "connection|openlock|unsupported",
             "shape|floor",
             "shape|floor|s2w",
+            "shape|floor|wall",
+            "shape|square",
             "size|depth|2",
             "size|width|4",
             "texture|necro"
@@ -8416,9 +8431,9 @@
     },
     {
         "file_metadata": {
-            "file": "necro#wall,floor+s2w.4x4.openlock+unsupported.stl",
+            "file": "necro#floor+s2w+wall.4x4.openlock+unsupported.stl",
             "file_modified_at": "2026-12-08T19:12:19.649261",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock+unsupported/necro#wall,floor+s2w.4x4.openlock+unsupported.stl",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock+unsupported/necro#floor+s2w+wall.4x4.openlock+unsupported.stl",
             "md5": "6e79c665f8d23bb9bf3e591169661018",
             "size": 30405984,
             "storage_address": "https://objects.openforge.tools/models/6e79c6/6e79c665f8d23bb9bf3e591169661018.stl"
@@ -8530,11 +8545,12 @@
         "metadata": false,
         "tags": [
             "build|s2w",
-            "component|wall",
             "connection|openlock",
             "connection|openlock|unsupported",
             "shape|floor",
             "shape|floor|s2w",
+            "shape|floor|wall",
+            "shape|square",
             "size|depth|4",
             "size|width|4",
             "texture|necro"
@@ -8543,9 +8559,9 @@
     },
     {
         "file_metadata": {
-            "file": "necro#wall,floor+s2w.2x2.openlock.stl",
+            "file": "necro#floor+s2w+wall.2x2.openlock.stl",
             "file_modified_at": "2026-12-08T19:12:18.543500",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock/necro#wall,floor+s2w.2x2.openlock.stl",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock/necro#floor+s2w+wall.2x2.openlock.stl",
             "md5": "4c0aa9381c1064c09435decf4fa75edb",
             "size": 6765984,
             "storage_address": "https://objects.openforge.tools/models/4c0aa9/4c0aa9381c1064c09435decf4fa75edb.stl"
@@ -8657,10 +8673,11 @@
         "metadata": false,
         "tags": [
             "build|s2w",
-            "component|wall",
             "connection|openlock",
             "shape|floor",
             "shape|floor|s2w",
+            "shape|floor|wall",
+            "shape|square",
             "size|depth|2",
             "size|width|2",
             "texture|necro"
@@ -8669,9 +8686,9 @@
     },
     {
         "file_metadata": {
-            "file": "necro#wall,floor+s2w.3x3.openlock.stl",
+            "file": "necro#floor+s2w+wall.3x3.openlock.stl",
             "file_modified_at": "2026-12-08T19:12:18.914628",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock/necro#wall,floor+s2w.3x3.openlock.stl",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock/necro#floor+s2w+wall.3x3.openlock.stl",
             "md5": "4d2c61641fc02f9d7f3f2bed6fd21e67",
             "size": 16815884,
             "storage_address": "https://objects.openforge.tools/models/4d2c61/4d2c61641fc02f9d7f3f2bed6fd21e67.stl"
@@ -8783,10 +8800,11 @@
         "metadata": false,
         "tags": [
             "build|s2w",
-            "component|wall",
             "connection|openlock",
             "shape|floor",
             "shape|floor|s2w",
+            "shape|floor|wall",
+            "shape|square",
             "size|depth|3",
             "size|width|3",
             "texture|necro"
@@ -8795,9 +8813,9 @@
     },
     {
         "file_metadata": {
-            "file": "necro#wall,floor+s2w.4x2.openlock.stl",
+            "file": "necro#floor+s2w+wall.4x2.openlock.stl",
             "file_modified_at": "2026-12-08T19:12:19.401870",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock/necro#wall,floor+s2w.4x2.openlock.stl",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock/necro#floor+s2w+wall.4x2.openlock.stl",
             "md5": "a3aaa0f1f53995729f47142fd9ad038d",
             "size": 13811884,
             "storage_address": "https://objects.openforge.tools/models/a3aaa0/a3aaa0f1f53995729f47142fd9ad038d.stl"
@@ -8909,10 +8927,11 @@
         "metadata": false,
         "tags": [
             "build|s2w",
-            "component|wall",
             "connection|openlock",
             "shape|floor",
             "shape|floor|s2w",
+            "shape|floor|wall",
+            "shape|square",
             "size|depth|2",
             "size|width|4",
             "texture|necro"
@@ -8921,9 +8940,9 @@
     },
     {
         "file_metadata": {
-            "file": "necro#wall,floor+s2w.4x4.openlock.stl",
+            "file": "necro#floor+s2w+wall.4x4.openlock.stl",
             "file_modified_at": "2026-12-08T19:12:20.126908",
-            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock/necro#wall,floor+s2w.4x4.openlock.stl",
+            "full_name": "tiles/encounters/necromancers_ossuary/s2w/floor#wall+s2w/openlock/necro#floor+s2w+wall.4x4.openlock.stl",
             "md5": "f31d669ec1b9cee5325f572be0de24c4",
             "size": 30561984,
             "storage_address": "https://objects.openforge.tools/models/f31d66/f31d669ec1b9cee5325f572be0de24c4.stl"
@@ -9035,10 +9054,11 @@
         "metadata": false,
         "tags": [
             "build|s2w",
-            "component|wall",
             "connection|openlock",
             "shape|floor",
             "shape|floor|s2w",
+            "shape|floor|wall",
+            "shape|square",
             "size|depth|4",
             "size|width|4",
             "texture|necro"
