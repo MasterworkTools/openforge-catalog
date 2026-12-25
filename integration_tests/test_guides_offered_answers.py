@@ -23,6 +23,7 @@ GUARDED = (
     "door",
     "drain",
     "floor",
+    "niche",
     "portcullis",
     "window",
 )
