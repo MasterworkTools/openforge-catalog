@@ -189,16 +189,18 @@ def _insert_deprecated(test_db, count):
 def test_deprecated_blueprints_pages_cover_every_row_once(client, test_db):
     ids = _insert_deprecated(test_db, 5)
     seen = []
-    for offset in (0, 2, 4, 6):
+    for offset in (0, 2, 4):
         resp = client.get(f"/api/blueprints/deprecated?limit=2&offset={offset}")
         assert resp.status_code == 200
         seen += [row["id"] for row in resp.json]
-    assert sorted(seen) == sorted(ids)
+    # One transaction gives every row the same created_at, so id alone orders them.
+    assert seen == sorted(ids)
 
 
-def test_deprecated_blueprints_empty_page_is_200(client):
-    resp = client.get("/api/blueprints/deprecated?offset=0")
-    assert resp.status_code == 200
+def test_deprecated_blueprints_page_past_the_end_is_404(client, test_db):
+    _insert_deprecated(test_db, 1)
+    resp = client.get("/api/blueprints/deprecated?offset=1")
+    assert resp.status_code == 404
     assert resp.json == []
 
 

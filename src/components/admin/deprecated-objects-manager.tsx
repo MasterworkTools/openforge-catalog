@@ -37,12 +37,13 @@ export async function fetchAllDeprecatedBlueprints(): Promise<DeprecatedBlueprin
     const response = await fetch(
       `/api/blueprints/deprecated?limit=${DEPRECATED_PAGE_SIZE}&offset=${offset}`
     );
+    if (response.status === 404) return all;
     if (!response.ok) {
       throw new Error('Failed to fetch deprecated blueprints');
     }
     const page: DeprecatedBlueprint[] = await response.json();
     all.push(...page);
-    if (page.length < DEPRECATED_PAGE_SIZE) return all;
+    if (page.length !== DEPRECATED_PAGE_SIZE) return all;
   }
 }
 

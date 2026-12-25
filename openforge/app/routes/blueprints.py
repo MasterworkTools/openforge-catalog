@@ -64,9 +64,10 @@ def get_deprecated_blueprints():
         return jsonify({"error": f"Limit must be at most {DEPRECATED_PAGE_MAX}"}), 400
     with current_app.db.connection() as conn:
         with conn.cursor(row_factory=dict_row) as cursor:
-            return jsonify(
-                blueprint_sql.get_deprecated_blueprints(cursor, limit, offset)
-            )
+            data = blueprint_sql.get_deprecated_blueprints(cursor, limit, offset)
+            if not data:
+                return jsonify([]), 404
+            return jsonify(data)
 
 
 def _create_blueprint_words(data: dict):
