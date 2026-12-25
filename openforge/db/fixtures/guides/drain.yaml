@@ -90,6 +90,8 @@ steps:
           wall:
           floor-base:
             require: ['shape|base|s2w', 'shape|base|wall', 'shape|base|square']
+            # Wall-lock bases are retired.
+            deny: ['shape|base|wall_locks']
 
   - key: wall-print
     prompt: How should the wall print?
@@ -459,26 +461,3 @@ refinements:
       'connection|dragonlock': DragonLock
       'connection|magnetic': Magnets
     exclude: ['connection|side', 'connection|openforge']
-
-  - key: wall-locks
-    role: floor-base
-    group: How do the pieces clip together?
-    prompt: How does the wall attach to the floor?
-    on_title: Clips (wall locks)
-    off_title: Magnets
-    blurb: >
-      Wall-lock floors have OpenLOCK clip slots along the edge the wall
-      stands on, so the wall clips on with the same clips as the rest of
-      your build. Choose them when your walls use clips only. If your
-      walls use magnets, choose the magnetic floor; with magnets a 1.5"
-      corner needs a normal and a mirrored piece, with clips it needs
-      one.
-    when: {selected: {method: [s2w]}}
-    default:
-      - when: {selected: {wall-base-clips: ['connection|openlock', 'connection|openlock,connection|openlock|topless', 'connection|openlock,connection|openlock|unsupported']}}
-        value: 'on'
-      - when: {selected: {wall-clips: ['connection|openlock', 'connection|openlock,connection|openlock|topless', 'connection|openlock,connection|openlock|unsupported']}}
-        value: 'on'
-      - value: 'off'
-    on_tags: {require: ['shape|base|wall_locks']}
-    off_tags: {deny: ['shape|base|wall_locks']}
