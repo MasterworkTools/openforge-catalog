@@ -12,6 +12,8 @@ Three sources, none interchangeable. The document says what is
 and the availability endpoint says what is *refused* there.
 """
 
+import itertools
+
 #: The guides the empty-part invariant holds for today. A guide joins
 #: once it has no offered answer that resolves empty.
 # Not `wall`: it offers mortar_and_stone at its widest sizes with no
@@ -19,6 +21,7 @@ and the availability endpoint says what is *refused* there.
 # rather than in the guide.
 GUARDED = (
     "arrow-slit",
+    "boss-door",
     "corner",
     "door",
     "drain",
@@ -147,27 +150,34 @@ _SETTLED: dict = {}
 
 
 def _states(client, key, document):
-    """Every texture and build method, walked to a settled state.
+    """Every texture, build method and style, walked to a settled state.
 
     Both dimensions, because an answer can be specific to one method —
     a clip only the glued build uses is not missing when the modular
     build declines to publish it.
     """
-    methods = _documented_options(document).get("method") or [None]
-    for tag in _texture_tags(document):
-        for method in methods:
-            start = {}
-            if tag:
-                start["texture"] = tag
-            if method:
-                start["method"] = method
-            settled = _SETTLED.get((key, tag, method))
-            if settled is None:
-                settled = _walked(client, key, start)
-                _SETTLED[(key, tag, method)] = settled
-            state, payload = settled
-            label = f"{tag or 'default texture'} / {method or 'any method'}"
-            yield label, state, payload
+    documented = _documented_options(document)
+    methods = documented.get("method") or [None]
+    styles = documented.get("style") or [None]
+    for tag, method, style in itertools.product(
+        _texture_tags(document), methods, styles
+    ):
+        start = {}
+        if tag:
+            start["texture"] = tag
+        if method:
+            start["method"] = method
+        if style:
+            start["style"] = style
+        settled = _SETTLED.get((key, tag, method, style))
+        if settled is None:
+            settled = _walked(client, key, start)
+            _SETTLED[(key, tag, method, style)] = settled
+        state, payload = settled
+        label = f"{tag or 'default texture'} / {method or 'any method'}"
+        if style:
+            label += f" / {style}"
+        yield label, state, payload
 
 
 class TestOfferedAnswersResolve:
