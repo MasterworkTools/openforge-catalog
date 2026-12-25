@@ -421,6 +421,8 @@ steps:
     # clip on the end has nothing to join that is not already joined.
     default:
       - {when: {selected: {method: [wall-on-tile]}}, value: none}
+      # The 1" doors have no side clips.
+      - {when: {selected: {size: [1x1]}}, value: none}
       - {value: side-openlock}
     # Every method, but not before one is chosen. A wizard's first
     # screen asks one question; listing all three methods here is how a
