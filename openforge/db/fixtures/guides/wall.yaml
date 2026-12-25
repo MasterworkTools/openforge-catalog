@@ -714,7 +714,7 @@ refinements:
       - {tag: 'texture|cut-stone', title: 'Cut stone', blurb: 'Fine masonry with tight joints. 49 walls.'}
       - {tag: 'texture|stone_brick', title: 'Stone brick', blurb: 'A building facade: brick below, timber above. 40 walls, no matching floor.'}
       - {tag: 'texture|aztlan', title: 'Aztlan', blurb: 'Carved stepped stone. 38 walls.'}
-      - {tag: 'texture|necro', title: 'Necro', blurb: 'Bone and black stone. 25 walls, no matching floor.'}
+      - {tag: 'texture|necro', title: 'Necro', blurb: 'Bone and black stone. 25 walls.'}
       - {tag: 'texture|nova_trail', title: 'Nova Trail'}
     # The base that goes under a texture is not always a base of that
     # name. A towne building stands on a wood base: the catalog has 441
@@ -768,10 +768,10 @@ refinements:
     # who wants a dungeon stone floor under a towne wall can still say
     # so.
     #
-    # Three wall textures have no floor of their own name and borrow
-    # one. A wooden-framed building wants a wooden floor, so stone brick
-    # takes towne's planking; mortar and stone and the ossuary take the
-    # blockwork that reads closest to them.
+    # Two wall textures have no floor of their own name and borrow one.
+    # A wooden-framed building wants a wooden floor, so stone brick
+    # takes towne's planking; mortar and stone takes the blockwork that
+    # reads closest to it.
     default:
       - when: {selected: {texture: ['texture|cut-stone']}}
         value: 'texture|cut-stone'
@@ -783,7 +783,9 @@ refinements:
         value: 'texture|nova_trail'
       - when: {selected: {texture: ['texture|towne', 'texture|stone_brick']}}
         value: 'texture|towne'
-      - when: {selected: {texture: ['texture|mortar_and_stone', 'texture|necro']}}
+      - when: {selected: {texture: ['texture|necro']}}
+        value: 'texture|necro'
+      - when: {selected: {texture: ['texture|mortar_and_stone']}}
         value: 'texture|dungeon_stone'
       - {value: 'texture|dungeon_stone'}
     when: {selected: {method: [s2w, wall-on-tile, separate-wall]}}
