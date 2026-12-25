@@ -1386,6 +1386,75 @@ def test_a_recommendation_can_depend_on_an_earlier_answer(guide):
     assert "size|width|2" in wall["query"]["require"]
 
 
+def test_a_recommendation_reads_a_later_answer_the_person_sent(guide):
+    """A link that names a later answer keeps the build it was made for.
+
+    Only what was sent: the later question's own recommendation is not
+    an answer yet, so with none sent the step's catch-all applies.
+    """
+    guide["steps"][1]["options"].append({"key": "any", "title": "Any width"})
+    guide["steps"][1]["default"] = [
+        {"when": {"selected": {"texture": ["texture|cave"]}}, "value": "two"},
+        {"value": "any"},
+    ]
+    guide["refinements"][0]["default"] = "texture|cave"
+
+    def recommended(selections):
+        resolved = resolve(guide, selections, find_candidates)
+        return resolved["steps"][1]["recommended"]
+
+    sent = {"method": "s2w-modular", "texture": "texture|cave"}
+    assert recommended(sent) == "two"
+    assert recommended({"method": "s2w-modular"}) == "any"
+
+
+def test_a_recommendation_reads_an_earlier_answer_that_was_assumed(guide):
+    """An earlier default is in force, so a later one can follow it."""
+    guide["steps"][0]["default"] = "separate-wall"
+    guide["steps"][1]["options"].append({"key": "any", "title": "Any width"})
+    guide["steps"][1]["default"] = [
+        {"when": {"selected": {"method": ["separate-wall"]}}, "value": "two"},
+        {"value": "any"},
+    ]
+
+    resolved = resolve(guide, {}, find_candidates)
+
+    # Only the first question is on screen, so the parts say it.
+    wall = next(p for p in resolved["parts"] if p["role"] == "wall")
+    assert "size|width|2" in wall["query"]["require"]
+
+
+def test_a_stale_answer_off_the_branch_steers_no_recommendation(guide):
+    """Sent for an earlier question this branch skips, it is not read.
+
+    A URL can keep an answer from a branch the person has left; reading
+    it would recommend off a build they are no longer looking at.
+    """
+    guide["steps"][1]["when"] = {"selected": {"method": ["separate-wall"]}}
+    guide["refinements"][0]["default"] = [
+        {"when": {"selected": {"size": ["two"]}}, "value": "texture|dungeon_stone"},
+        {"value": "texture|cave"},
+    ]
+
+    resolved = resolve(guide, {"method": "s2w-modular", "size": "two"}, find_candidates)
+
+    texture = {r["key"]: r for r in resolved["refinements"]}["texture"]
+    assert texture["recommended"] == "texture|cave"
+
+
+def test_fallbacks_read_a_later_answer_the_person_sent_too(guide):
+    """The fallback list and the recommendation must agree on what a
+    clause can read, or a replaced default skips the clause that held.
+    """
+    guide["steps"][1]["default"] = [
+        {"when": {"selected": {"texture": ["texture|cave"]}}, "value": "two"},
+        {"value": "any"},
+    ]
+    sent = {"method": "s2w-modular", "texture": "texture|cave"}
+
+    assert _fallbacks(guide, sent, sent)["size"] == ["two", "any"]
+
+
 def test_a_recommendation_with_no_matching_clause_recommends_nothing(guide):
     """A clause list that matches nothing is not an error.
 
@@ -2208,6 +2277,99 @@ def _offering(*tags):
 OFFERED = _offering("connection|dragonlock", "connection|openforge")
 
 
+CLIP_SNAP, CLIP_PLAIN = "connection|magnetic|snap", "connection|openlock"
+
+
+def _side_locks_guide(guide, side_locks_default=None):
+    """Clips whose fallback depends on a later toggle, with an unoffered
+    first clause so the fallback list has to choose."""
+    guide = _clips_guide(
+        guide,
+        [
+            {"value": "connection|openlock|unsupported"},
+            {"when": {"selected": {"side-locks": ["on"]}}, "value": CLIP_SNAP},
+            {"value": CLIP_PLAIN},
+        ],
+    )
+    side_locks = {
+        "key": "side-locks",
+        "role": "*",
+        "prompt": "Side locks?",
+        "on_tags": {"require": ["connection|side"]},
+        "off_tags": {"deny": ["connection|side"]},
+    }
+    if side_locks_default:
+        side_locks["default"] = side_locks_default
+    guide["refinements"].insert(1, side_locks)
+    return guide
+
+
+def _clips_recommended(guide, selections):
+    resolved = resolve(
+        guide,
+        selections,
+        find_candidates,
+        facets=find_facets,
+        combinations=_offering(CLIP_SNAP, CLIP_PLAIN),
+    )
+    return {r["key"]: r for r in resolved["refinements"]}["clips"]["recommended"]
+
+
+def test_a_fallback_follows_a_later_answer_the_person_sent(guide):
+    guide = _side_locks_guide(guide)
+    sent = {"method": "separate-wall", "side-locks": "on"}
+
+    assert _clips_recommended(guide, sent) == CLIP_SNAP
+    assert _clips_recommended(guide, {**sent, "clips": CLIP_PLAIN}) == CLIP_SNAP
+
+
+def test_a_fallback_ignores_a_later_answer_only_assumed(guide):
+    guide = _side_locks_guide(guide, side_locks_default="on")
+    sent = {"method": "separate-wall"}
+
+    assert _clips_recommended(guide, sent) == CLIP_PLAIN
+    assert _clips_recommended(guide, {**sent, "clips": CLIP_PLAIN}) == CLIP_PLAIN
+
+
+def test_a_fallback_reads_an_earlier_answer_only_assumed(guide):
+    guide = _clips_guide(
+        guide,
+        [
+            {"value": "connection|openlock|unsupported"},
+            {"when": {"selected": {"pre": ["on"]}}, "value": CLIP_SNAP},
+            {"value": CLIP_PLAIN},
+        ],
+    )
+    guide["refinements"].insert(
+        0,
+        {
+            "key": "pre",
+            "role": "*",
+            "prompt": "Pre?",
+            "on_tags": {"require": ["connection|side"]},
+            "off_tags": {"deny": ["connection|side"]},
+            "default": "on",
+        },
+    )
+    sent = {"method": "separate-wall"}
+
+    assert _clips_recommended(guide, sent) == CLIP_SNAP
+    assert _clips_recommended(guide, {**sent, "clips": CLIP_PLAIN}) == CLIP_SNAP
+
+
+def test_a_fallback_reads_an_earlier_answer(guide):
+    guide = _clips_guide(
+        guide,
+        [
+            {"when": {"selected": {"method": ["s2w-modular"]}}, "value": "a"},
+            {"value": "c"},
+        ],
+    )
+    sent = {"method": "s2w-modular"}
+
+    assert _fallbacks(guide, sent, sent) == {"clips": ["a", "c"]}
+
+
 def test_resolve_does_not_apply_a_default_the_question_withholds(guide):
     """The 1x1 floor base in miniature. The document asks for a
     combination this build cannot carry, and the role that answer
@@ -2940,7 +3102,8 @@ def test_a_fallback_clause_whose_when_fails_is_not_offered(guide):
         ],
     }
 
-    assert _fallbacks(guide, {"method": "s2w-modular"}) == {"clips": ["a", "c"]}
+    sent = {"method": "s2w-modular"}
+    assert _fallbacks(guide, sent, sent) == {"clips": ["a", "c"]}
 
 
 def test_an_answer_to_an_unreached_question_holds_no_fallback(guide):
@@ -2959,7 +3122,7 @@ def test_an_answer_to_an_unreached_question_holds_no_fallback(guide):
     }
 
     assumed = {"method": "s2w-modular", "size": "two"}
-    assert _fallbacks(guide, assumed) == {"clips": ["c"]}
+    assert _fallbacks(guide, assumed, assumed) == {"clips": ["c"]}
 
 
 def test_the_marked_recommendation_falls_back_too(guide):

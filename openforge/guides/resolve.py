@@ -220,7 +220,7 @@ def resolve(
     # question does not offer empties the roles it decides, against an
     # answer nobody was shown. The parts are recomputed because they
     # were built from the answer being replaced.
-    fallbacks = _fallbacks(document, assumed)
+    fallbacks = _fallbacks(document, selections, assumed)
     instead = {
         **_unofferable(assumed, selections, derived, fallbacks),
         **_emptying_toggle_defaults(
@@ -270,7 +270,9 @@ def resolve(
     # answer is left alone — that is the map above — but a page that
     # marks nothing as recommended because the marked answer is not on
     # the list is the same bug wearing a different hat.
-    marked = _unofferable(recommended, {}, derived, _fallbacks(document, assumed))
+    marked = _unofferable(
+        recommended, {}, derived, _fallbacks(document, selections, assumed)
+    )
     if marked:
         recommended = {**recommended, **marked}
 
@@ -358,27 +360,41 @@ def _closest_offered(wanted: str, choices: list) -> str | None:
     return max(tags, key=lambda tag: len(asked & set(tag.split(","))))
 
 
-def _fallbacks(document: dict, assumed: dict) -> dict:
+def _fallbacks(document: dict, selections: dict, assumed: dict) -> dict:
     """Each reached clause-list default's values whose `when` holds.
 
-    Walked like `_with_defaults`, so a clause reads only the answers its
-    branch reached and an answer to an unreached question holds nothing.
+    Walked like `_with_defaults`, reading what `_readable` allows.
     """
     fallbacks: dict = {}
     answered: dict = {}
+    walked: set = set()
     for question in [*document["steps"], *document.get("refinements", [])]:
+        key = question["key"]
+        walked.add(key)
         if not _when_holds(question.get("when"), answered):
             continue
-        key = question["key"]
         if isinstance(question.get("default"), list):
+            readable = _readable(selections, answered, walked)
             fallbacks[key] = [
                 clause["value"]
                 for clause in question["default"]
-                if _when_holds(clause.get("when"), answered)
+                if _when_holds(clause.get("when"), readable)
             ]
         if key in assumed:
             answered[key] = assumed[key]
     return fallbacks
+
+
+def _readable(selections: dict, answered: dict, walked: set) -> dict:
+    """What a recommendation may read: the branch's answers so far, and
+    what the person sent for a question not walked yet.
+
+    Never a sent answer to an earlier question the branch skipped: a
+    stale one left in the URL would steer a default on a branch it is
+    not part of.
+    """
+    later = {k: v for k, v in selections.items() if k not in walked}
+    return {**later, **answered}
 
 
 def _unofferable(
@@ -1087,12 +1103,10 @@ def _with_defaults(document: dict, selections: dict) -> tuple[dict, dict]:
     """The person's answers, with each question's recommendation for
     the rest — and the recommendations themselves.
 
-    Walked in document order because both depend on the answers so
-    far: defaulting the method to s2w is what makes the wall-print
-    question reachable, and only then does its own default apply. A
-    question the branch does not reach contributes nothing, and a
-    recommendation that reads an earlier answer reads the assumed one,
-    so the chain follows the build actually on screen.
+    Walked in document order: defaulting the method to s2w is what
+    makes the wall-print question reachable, and only then does its own
+    default apply. A recommendation that reads an earlier answer reads
+    the assumed one, so the chain follows the build actually on screen.
 
     Refinements join the answers as they are walked, which steps do
     not need but they do: the floor to recommend depends on the wall
@@ -1102,15 +1116,21 @@ def _with_defaults(document: dict, selections: dict) -> tuple[dict, dict]:
     equal the recommendation — the difference is invisible in the
     parts and very visible in the wizard, where answering is what
     opens the next question.
+
+    A recommendation can also read what the person sent for a later
+    question, so a link that names an answer the recommended one cannot
+    be had with keeps its build. See `_readable`.
     """
     assumed = dict(selections)
     answered: dict = {}
     recommended: dict = {}
+    walked: set = set()
     for question in [*document["steps"], *document.get("refinements", [])]:
+        key = question["key"]
+        walked.add(key)
         if not _when_holds(question.get("when"), answered):
             continue
-        key = question["key"]
-        value = _recommendation(question, answered)
+        value = _recommendation(question, _readable(selections, answered, walked))
         if value is not None:
             recommended[key] = value
             assumed.setdefault(key, value)
@@ -1120,7 +1140,7 @@ def _with_defaults(document: dict, selections: dict) -> tuple[dict, dict]:
 
 
 def _recommendation(question: dict, answered: dict):
-    """What to recommend for this question, given the answers so far.
+    """What to recommend for this question, given what it may read.
 
     A plain value recommends the same thing whatever else was chosen.
     A list of clauses recommends by branch, the first whose `when`
