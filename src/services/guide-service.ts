@@ -41,6 +41,8 @@ export interface MissingReason {
   part: string;
   question?: string;
   prompt?: string;
+  /** Set when the answer's connector doesn't fit the other piece's. */
+  conflict?: { with: string; part: string };
 }
 
 interface GuideOption {

@@ -1682,7 +1682,12 @@ def test_a_combination_answer_stays_exact_whatever_the_role_allows():
     """
     unsupported = "connection|openlock,connection|openlock|unsupported"
     predicate = _compose(
-        ONE_PIECE_WALL, [ONE_PIECE], [WALL_CLIPS], {"wall-clips": unsupported}, "wall"
+        ONE_PIECE_WALL,
+        [ONE_PIECE],
+        [WALL_CLIPS],
+        {"wall-clips": unsupported},
+        "wall",
+        incompatible=[],
     )
 
     found = _sweeping_finder(CLIPPED_WALLS)(predicate)
@@ -1701,6 +1706,7 @@ def test_the_clips_question_still_sees_every_clip_the_role_allows():
         [WALL_CLIPS],
         {"wall-clips": "connection|openlock"},
         "wall",
+        incompatible=[],
         without="wall-clips",
     )
 

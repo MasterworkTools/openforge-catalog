@@ -214,6 +214,11 @@ def resolve(
         if facets is not None
         else {}
     )
+    refused = _refused_answers(document, refinements, selections, in_play, derived)
+    offerable = {
+        key: [c for c in choices if c["tag"] not in refused.get(key, {})]
+        for key, choices in derived.items()
+    }
     # A derived question offers what the build in hand can carry, and
     # the document's default is written for the catalog, so the two
     # part company where the build is narrower. Applying a default the
@@ -222,7 +227,7 @@ def resolve(
     # were built from the answer being replaced.
     fallbacks = _fallbacks(document, selections, assumed)
     instead = {
-        **_unofferable(assumed, selections, derived, fallbacks),
+        **_unofferable(assumed, selections, offerable, fallbacks),
         **_emptying_toggle_defaults(
             refinements,
             assumed,
@@ -271,7 +276,7 @@ def resolve(
     # marks nothing as recommended because the marked answer is not on
     # the list is the same bug wearing a different hat.
     marked = _unofferable(
-        recommended, {}, derived, _fallbacks(document, selections, assumed)
+        recommended, {}, offerable, _fallbacks(document, selections, assumed)
     )
     if marked:
         recommended = {**recommended, **marked}
@@ -313,6 +318,10 @@ def resolve(
         if exists is not None
         else ({}, {})
     )
+    # The sweep never reaches a derived question, so nothing is replaced.
+    for key, reasons in refused.items():
+        dead[key] = list(reasons)
+        because.update({f"{key}:{value}": why for value, why in reasons.items()})
     answered_with = _answered_with(dead, because, recommended)
     return {
         "steps": [
@@ -919,7 +928,14 @@ def _first_empty_role(
         if name in held:
             continue
         role = document["roles"][name]
-        predicate = _compose(role["query"], chosen, refinements, selections, name)
+        predicate = _compose(
+            role["query"],
+            chosen,
+            refinements,
+            selections,
+            name,
+            incompatible=document.get("incompatible", []),
+        )
         key = _predicate_key(predicate)
         if baseline.get(name) == key:
             continue
@@ -1003,6 +1019,9 @@ def _derive_choices(
                 refinements,
                 selections,
                 name,
+                # Kept on offer so the sweep can show it unavailable,
+                # with the other piece's answer as the reason.
+                incompatible=[],
                 without=refinement["key"],
             )
             # The size a base copies from the piece it sits under is
@@ -1475,7 +1494,14 @@ def _parts(
         name = order[position]
         position += 1
         role = roles[name]
-        predicate = _compose(role["query"], chosen, refinements, selections, name)
+        predicate = _compose(
+            role["query"],
+            chosen,
+            refinements,
+            selections,
+            name,
+            incompatible=document.get("incompatible", []),
+        )
         inherited = _matched(role, parts)
         if inherited is not None:
             predicate = _union([predicate, inherited])
@@ -1888,6 +1914,8 @@ def _compose(
     refinements: list[dict],
     selections: dict,
     role_name: str,
+    *,
+    incompatible: list[dict],
     without: str | None = None,
 ) -> dict:
     """Everything asked of one role, optionally minus one refinement.
@@ -1900,22 +1928,121 @@ def _compose(
     predicates = [query]
     for option in chosen:
         predicates += _option_predicates(option, role_name)
-    answered = [
+    answered_anywhere = [
         refinement
         for refinement in refinements
-        if refinement["key"] in selections
-        and refinement["key"] != without
-        and _reaches(refinement, role_name)
+        if refinement["key"] in selections and refinement["key"] != without
     ]
+    answered = [r for r in answered_anywhere if _reaches(r, role_name)]
     predicates += [
         _refinement_predicate(refinement, selections[refinement["key"]], role_name)
         for refinement in answered
     ]
+    predicates.append(
+        _incompatible_predicate(incompatible, answered_anywhere, selections, role_name)
+    )
     composed = _union(predicates)
     for refinement in answered:
         if refinement.get("from_combination"):
             composed = _exact(composed, refinement, selections[refinement["key"]])
     return composed
+
+
+def _incompatible_predicate(
+    rules: list[dict], answered: list[dict], selections: dict, role_name: str
+) -> dict:
+    """The tags this role may not carry because of the other piece's answer."""
+    refusals = _refusals(rules, answered, selections, role_name)
+    return {"deny": [refusal["refused"] for refusal in refusals]}
+
+
+def _refusals(
+    rules: list[dict], answered: list[dict], selections: dict, role_name: str
+) -> list[dict]:
+    """Each tag the other piece's answer refuses this role, and why.
+
+    Each rule pairs two groups of roles and two tags: an answer reaching
+    one group that carries one tag refuses the other tag to every role in
+    the other group. An answer that also reaches this role is this
+    role's own, and is left alone.
+    """
+    found = []
+    for rule in rules:
+        mine, theirs = _sides(rule["between"], role_name)
+        if mine is None:
+            continue
+        for wanted, refused in (rule["tags"], rule["tags"][::-1]):
+            found += [
+                {"refused": refused, "wanted": wanted, "by": r, "other": other}
+                for r, other in _their_answers(answered, role_name, theirs)
+                if wanted in selections[r["key"]].split(",")
+            ]
+    return found
+
+
+def _their_answers(answered: list[dict], role_name: str, theirs: list):
+    """Each answer for the other group and not this role, with the role
+    of the other group it reaches first."""
+    for r in answered:
+        other = next((o for o in theirs if _reaches(r, o)), None)
+        if other is not None and not _reaches(r, role_name):
+            yield r, other
+
+
+def _refused_answers(
+    document: dict, refinements: list, sent: dict, in_play: list, derived: dict
+) -> dict:
+    """The derived answers another piece's sent answer rules out, and why.
+
+    Choices are derived without the rule so that these stay on the page,
+    shown unavailable with the answer to blame. A combination is exact,
+    so an answer carrying a refused tag leaves its part with nothing.
+    """
+    rules = document.get("incompatible", [])
+    answered = [r for r in refinements if r["key"] in sent]
+    refused: dict = {}
+    for refinement, role_name in _reaching(refinements, in_play):
+        choices = derived.get(refinement["key"], [])
+        for refusal in _refusals(rules, answered, sent, role_name):
+            reason = _refusal_reason(document, role_name, refusal)
+            for tag in _carrying(choices, refusal):
+                refused.setdefault(refinement["key"], {}).setdefault(tag, reason)
+    return refused
+
+
+def _reaching(refinements: list, in_play: list):
+    """Each refinement with each role in play that it reaches."""
+    return [(r, n) for r in refinements for n in in_play if _reaches(r, n)]
+
+
+def _carrying(choices: list[dict], refusal: dict) -> list[str]:
+    """The choices that carry the refused tag."""
+    return [c["tag"] for c in choices if refusal["refused"] in c["tag"].split(",")]
+
+
+def _refusal_reason(document: dict, role_name: str, refusal: dict) -> dict:
+    """What `because` says about an answer the rule refuses."""
+    by, wanted = refusal["by"], refusal["wanted"]
+    namespace = by.get("from_combination") or by.get("from_namespace")
+    return {
+        "part": document["roles"][role_name]["title"],
+        "question": by["key"],
+        "prompt": by.get("prompt", by["key"]),
+        "conflict": {
+            "with": _combination_title([wanted], namespace, by.get("titles", {})),
+            "part": document["roles"][refusal["other"]]["title"],
+        },
+    }
+
+
+def _sides(between: list[list[str]], role_name: str):
+    """This role's group and the other one, or `(None, None)`."""
+    first, second = between
+    if role_name in first:
+        return first, second
+    if role_name in second:
+        return second, first
+    return None, None
 
 
 def _exact(predicate: dict, refinement: dict, value: str) -> dict:
