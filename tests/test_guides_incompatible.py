@@ -248,3 +248,15 @@ def test_an_answer_for_a_piece_outside_both_groups_is_ignored(guide):
     resolved = _resolve(guide, **{"floor-clips": DL})
 
     assert _choices(resolved, "wall-clips") == [DL, BOTH, MAG, OL]
+
+
+def test_a_ruled_out_answer_names_the_system_and_piece_it_conflicts_with(guide):
+    guide["refinements"][1]["titles"] = {DL: "DragonLock"}
+
+    resolved = _resolve(guide, **{"floor-clips": DL})
+
+    refinement = {r["key"]: r for r in resolved["refinements"]}["wall-clips"]
+    assert refinement["because"][OL]["conflict"] == {
+        "with": "DragonLock",
+        "part": "Floor",
+    }

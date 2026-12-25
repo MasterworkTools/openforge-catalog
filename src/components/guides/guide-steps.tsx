@@ -47,6 +47,14 @@ type Because = Record<string, Record<string, MissingReason>> | null;
  * extra space, the folded callers do not.
  */
 function DeadAnswer({ why, answer }: { why?: MissingReason; answer?: string }) {
+  if (why?.conflict) {
+    return (
+      <p className={`${answer ? 'mt-2' : 'mt-1'} text-xs text-red-700`}>
+        {answer ? `Your answer, ${answer}, doesn't` : "Doesn't"}{' '}
+        {connects(why.conflict)}.
+      </p>
+    );
+  }
   return (
     <p className={`${answer ? 'mt-2' : 'mt-1'} text-xs text-red-700`}>
       {answer ? `Your answer, ${answer}, leaves` : 'Leaves'} no{' '}
@@ -54,6 +62,10 @@ function DeadAnswer({ why, answer }: { why?: MissingReason; answer?: string }) {
       {blame(why, ' — it is')}.
     </p>
   );
+}
+
+function connects(conflict: { with: string; part: string }): string {
+  return `connect to a ${conflict.with} ${conflict.part.toLowerCase()}`;
 }
 
 /**
@@ -120,8 +132,16 @@ function Missing({
             const reason = because?.[value];
             return (
               <li key={value}>
-                {labels(value)} — no {reason?.part ?? 'match'}
-                {blame(reason, ' for')}
+                {reason?.conflict ? (
+                  <>
+                    {labels(value)} — doesn&apos;t {connects(reason.conflict)}
+                  </>
+                ) : (
+                  <>
+                    {labels(value)} — no {reason?.part ?? 'match'}
+                    {blame(reason, ' for')}
+                  </>
+                )}
               </li>
             );
           })}

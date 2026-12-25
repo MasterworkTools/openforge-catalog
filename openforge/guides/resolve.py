@@ -1953,15 +1953,14 @@ def _incompatible_predicate(
     rules: list[dict], answered: list[dict], selections: dict, role_name: str
 ) -> dict:
     """The tags this role may not carry because of the other piece's answer."""
-    return {
-        "deny": [tag for tag, _ in _refusals(rules, answered, selections, role_name)]
-    }
+    refusals = _refusals(rules, answered, selections, role_name)
+    return {"deny": [refusal["refused"] for refusal in refusals]}
 
 
 def _refusals(
     rules: list[dict], answered: list[dict], selections: dict, role_name: str
-) -> list[tuple[str, dict]]:
-    """Each tag the other piece's answer refuses this role, with that answer.
+) -> list[dict]:
+    """Each tag the other piece's answer refuses this role, and why.
 
     Each rule pairs two groups of roles and two tags: an answer reaching
     one group that carries one tag refuses the other tag to every role in
@@ -1974,13 +1973,16 @@ def _refusals(
         if mine is None:
             continue
         for wanted, refused in (rule["tags"], rule["tags"][::-1]):
-            found += [
-                (refused, r)
-                for r in answered
-                if not _reaches(r, role_name)
-                and any(_reaches(r, o) for o in theirs)
-                and wanted in selections[r["key"]].split(",")
-            ]
+            for r in answered:
+                other = next((o for o in theirs if _reaches(r, o)), None)
+                if (
+                    other is not None
+                    and not _reaches(r, role_name)
+                    and wanted in selections[r["key"]].split(",")
+                ):
+                    found.append(
+                        {"refused": refused, "wanted": wanted, "by": r, "other": other}
+                    )
     return found
 
 
@@ -2000,18 +2002,28 @@ def _refused_answers(
         for role_name in in_play:
             if not _reaches(refinement, role_name):
                 continue
-            for tag, by in _refusals(rules, answered, sent, role_name):
+            for refusal in _refusals(rules, answered, sent, role_name):
                 for choice in derived.get(refinement["key"], []):
-                    if tag in choice["tag"].split(","):
+                    if refusal["refused"] in choice["tag"].split(","):
                         refused.setdefault(refinement["key"], {}).setdefault(
-                            choice["tag"],
-                            {
-                                "part": document["roles"][role_name]["title"],
-                                "question": by["key"],
-                                "prompt": by.get("prompt", by["key"]),
-                            },
+                            choice["tag"], _refusal_reason(document, role_name, refusal)
                         )
     return refused
+
+
+def _refusal_reason(document: dict, role_name: str, refusal: dict) -> dict:
+    """What `because` says about an answer the rule refuses."""
+    by, wanted = refusal["by"], refusal["wanted"]
+    namespace = by.get("from_combination") or by.get("from_namespace")
+    return {
+        "part": document["roles"][role_name]["title"],
+        "question": by["key"],
+        "prompt": by.get("prompt", by["key"]),
+        "conflict": {
+            "with": _combination_title([wanted], namespace, by.get("titles", {})),
+            "part": document["roles"][refusal["other"]]["title"],
+        },
+    }
 
 
 def _sides(between: list[list[str]], role_name: str):

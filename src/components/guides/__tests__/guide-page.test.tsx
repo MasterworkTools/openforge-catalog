@@ -907,6 +907,50 @@ describe('GuidePage', () => {
       );
     });
 
+    it('says when the answer in force does not connect to the other piece', async () => {
+      visit('?guide=wall&method=separate-wall&floor-texture=texture|cave');
+      mockFetch((url) =>
+        url.includes('/availability')
+          ? {
+              unavailable: { 'floor-texture': ['texture|cave'] },
+              because: {
+                'floor-texture': {
+                  'texture|cave': {
+                    part: 'Floor',
+                    question: 'wall-clips',
+                    prompt: 'The wall',
+                    conflict: { with: 'DragonLock', part: 'Wall' },
+                  },
+                },
+              },
+              options: {},
+            }
+          : url.includes('/resolve')
+            ? {
+                ...RESOLVED_WITH_PARTS,
+                refinements: RESOLVED_WITH_PARTS.refinements.map((r) =>
+                  r.key === 'floor-texture'
+                    ? { ...r, selected: 'texture|cave' }
+                    : r
+                ),
+              }
+            : GUIDE_DOCUMENT
+      );
+
+      render(<GuidePage />);
+
+      await waitFor(() =>
+        expect(document.body.textContent).toContain(
+          "Doesn't connect to a DragonLock wall."
+        )
+      );
+      fireEvent.click(screen.getByRole('button', { name: /Cave/ }));
+      expect(document.body.textContent).toContain(
+        "Your answer, Cave, doesn't connect to a DragonLock wall."
+      );
+      expect(document.body.textContent).not.toContain('no Floor');
+    });
+
     it('keeps the explanation when the dead refinement is reopened', async () => {
       // Reopening is when the explanation is wanted most — you are
       // there to change the answer. `hidden` filters the chosen tag
@@ -1682,6 +1726,49 @@ describe('GuidePage', () => {
       expect(
         screen.getByRole('button', { name: 'Dungeon stone' })
       ).toBeInTheDocument();
+    });
+
+    it('says when an answer does not connect to the other piece', async () => {
+      visit('?guide=wall&method=separate-wall&texture=texture|dungeon_stone');
+      global.fetch = jest.fn((url: string) => {
+        const body = url.includes('/availability')
+          ? {
+              unavailable: { 'floor-texture': ['texture|cave'] },
+              because: {
+                'floor-texture': {
+                  'texture|cave': {
+                    part: 'Floor',
+                    question: 'wall-clips',
+                    prompt: 'The wall',
+                    conflict: { with: 'DragonLock', part: 'Wall' },
+                  },
+                },
+              },
+            }
+          : url.includes('/resolve')
+            ? {
+                ...RESOLVED_WITH_PARTS,
+                refinements: RESOLVED_WITH_PARTS.refinements.map((r) =>
+                  r.key === 'texture'
+                    ? { ...r, selected: 'texture|dungeon_stone' }
+                    : r
+                ),
+              }
+            : GUIDE_DOCUMENT;
+        return Promise.resolve({
+          ok: true,
+          status: 200,
+          json: () => Promise.resolve(body),
+        });
+      }) as unknown as typeof fetch;
+
+      render(<GuidePage />);
+
+      await screen.findByRole('button', { name: 'Dungeon stone' });
+      expect(
+        screen.getByText("Cave — doesn't connect to a DragonLock wall")
+      ).toBeInTheDocument();
+      expect(screen.queryByText(/Cave — no Floor/)).toBeNull();
     });
 
     it('drops a step answer too, not only a refinement', async () => {
