@@ -2001,15 +2001,18 @@ def _refused_answers(
     rules = document.get("incompatible", [])
     answered = [r for r in refinements if r["key"] in sent]
     refused: dict = {}
-    for refinement in refinements:
-        for role_name in in_play:
-            if not _reaches(refinement, role_name):
-                continue
-            for refusal in _refusals(rules, answered, sent, role_name):
-                reason = _refusal_reason(document, role_name, refusal)
-                for tag in _carrying(derived.get(refinement["key"], []), refusal):
-                    refused.setdefault(refinement["key"], {}).setdefault(tag, reason)
+    for refinement, role_name in _reaching(refinements, in_play):
+        choices = derived.get(refinement["key"], [])
+        for refusal in _refusals(rules, answered, sent, role_name):
+            reason = _refusal_reason(document, role_name, refusal)
+            for tag in _carrying(choices, refusal):
+                refused.setdefault(refinement["key"], {}).setdefault(tag, reason)
     return refused
+
+
+def _reaching(refinements: list, in_play: list):
+    """Each refinement with each role in play that it reaches."""
+    return [(r, n) for r in refinements for n in in_play if _reaches(r, n)]
 
 
 def _carrying(choices: list[dict], refusal: dict) -> list[str]:
