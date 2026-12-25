@@ -214,6 +214,11 @@ def resolve(
         if facets is not None
         else {}
     )
+    refused = _refused_answers(document, refinements, selections, in_play, derived)
+    offerable = {
+        key: [c for c in choices if c["tag"] not in refused.get(key, {})]
+        for key, choices in derived.items()
+    }
     # A derived question offers what the build in hand can carry, and
     # the document's default is written for the catalog, so the two
     # part company where the build is narrower. Applying a default the
@@ -222,7 +227,7 @@ def resolve(
     # were built from the answer being replaced.
     fallbacks = _fallbacks(document, selections, assumed)
     instead = {
-        **_unofferable(assumed, selections, derived, fallbacks),
+        **_unofferable(assumed, selections, offerable, fallbacks),
         **_emptying_toggle_defaults(
             refinements,
             assumed,
@@ -271,7 +276,7 @@ def resolve(
     # marks nothing as recommended because the marked answer is not on
     # the list is the same bug wearing a different hat.
     marked = _unofferable(
-        recommended, {}, derived, _fallbacks(document, selections, assumed)
+        recommended, {}, offerable, _fallbacks(document, selections, assumed)
     )
     if marked:
         recommended = {**recommended, **marked}
@@ -313,6 +318,11 @@ def resolve(
         if exists is not None
         else ({}, {})
     )
+    for key, reasons in refused.items():
+        dead[key] = dead.get(key, []) + [
+            v for v in reasons if v not in dead.get(key, [])
+        ]
+        because.update({f"{key}:{value}": why for value, why in reasons.items()})
     answered_with = _answered_with(dead, because, recommended)
     return {
         "steps": [
@@ -1010,7 +1020,9 @@ def _derive_choices(
                 refinements,
                 selections,
                 name,
-                incompatible=document.get("incompatible", []),
+                # Kept on offer so the sweep can show it unavailable,
+                # with the other piece's answer as the reason.
+                incompatible=[],
                 without=refinement["key"],
             )
             # The size a base copies from the piece it sits under is
@@ -1940,33 +1952,66 @@ def _compose(
 def _incompatible_predicate(
     rules: list[dict], answered: list[dict], selections: dict, role_name: str
 ) -> dict:
-    """The tags this role may not carry because of the other piece's answer.
+    """The tags this role may not carry because of the other piece's answer."""
+    return {
+        "deny": [tag for tag, _ in _refusals(rules, answered, selections, role_name)]
+    }
+
+
+def _refusals(
+    rules: list[dict], answered: list[dict], selections: dict, role_name: str
+) -> list[tuple[str, dict]]:
+    """Each tag the other piece's answer refuses this role, with that answer.
 
     Each rule pairs two groups of roles and two tags: an answer reaching
-    one group that carries one tag denies the other tag to every role in
+    one group that carries one tag refuses the other tag to every role in
     the other group. An answer that also reaches this role is this
     role's own, and is left alone.
     """
-    deny = []
+    found = []
     for rule in rules:
         mine, theirs = _sides(rule["between"], role_name)
         if mine is None:
             continue
         for wanted, refused in (rule["tags"], rule["tags"][::-1]):
-            if _other_side_picked(wanted, answered, selections, role_name, theirs):
-                deny.append(refused)
-    return {"deny": deny}
+            found += [
+                (refused, r)
+                for r in answered
+                if not _reaches(r, role_name)
+                and any(_reaches(r, o) for o in theirs)
+                and wanted in selections[r["key"]].split(",")
+            ]
+    return found
 
 
-def _other_side_picked(
-    tag: str, answered: list[dict], selections: dict, role_name: str, theirs: list
-) -> bool:
-    """Did an answer for the other group, and not this role, pick this tag?"""
-    return any(
-        tag in selections[r["key"]].split(",")
-        for r in answered
-        if not _reaches(r, role_name) and any(_reaches(r, o) for o in theirs)
-    )
+def _refused_answers(
+    document: dict, refinements: list, sent: dict, in_play: list, derived: dict
+) -> dict:
+    """The derived answers another piece's sent answer rules out, and why.
+
+    Choices are derived without the rule so that these stay on the page,
+    shown unavailable with the answer to blame. A combination is exact,
+    so an answer carrying a refused tag leaves its part with nothing.
+    """
+    rules = document.get("incompatible", [])
+    answered = [r for r in refinements if r["key"] in sent]
+    refused: dict = {}
+    for refinement in refinements:
+        for role_name in in_play:
+            if not _reaches(refinement, role_name):
+                continue
+            for tag, by in _refusals(rules, answered, sent, role_name):
+                for choice in derived.get(refinement["key"], []):
+                    if tag in choice["tag"].split(","):
+                        refused.setdefault(refinement["key"], {}).setdefault(
+                            choice["tag"],
+                            {
+                                "part": document["roles"][role_name]["title"],
+                                "question": by["key"],
+                                "prompt": by.get("prompt", by["key"]),
+                            },
+                        )
+    return refused
 
 
 def _sides(between: list[list[str]], role_name: str):

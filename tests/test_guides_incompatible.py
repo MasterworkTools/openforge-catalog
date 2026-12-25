@@ -114,21 +114,48 @@ def _choices(resolved, key):
     return sorted(c["tag"] for c in refinement["choices"])
 
 
+def _refused(resolved, key):
+    """Each unavailable answer, with the question blamed for it."""
+    refinement = {r["key"]: r for r in resolved["refinements"]}[key]
+    return {
+        value: refinement["because"][value].get("question")
+        for value in refinement["unavailable"]
+    }
+
+
 def _part(resolved, role):
     return {p["role"]: p for p in resolved["parts"]}[role]["blueprint"]["id"]
 
 
-def test_dragonlock_on_the_floor_takes_openlock_off_the_wall(guide):
+def test_dragonlock_on_the_floor_rules_out_openlock_on_the_wall(guide):
+    """Still listed, so the page can say which answer rules it out."""
     resolved = _resolve(guide, **{"floor-clips": DL})
 
-    assert _choices(resolved, "wall-clips") == [DL, MAG]
+    assert _choices(resolved, "wall-clips") == [DL, BOTH, MAG, OL]
+    assert _refused(resolved, "wall-clips") == {
+        BOTH: "floor-clips",
+        OL: "floor-clips",
+    }
     assert _part(resolved, "wall") not in (f"wall-{OL}", f"wall-{BOTH}")
 
 
-def test_openlock_on_the_wall_takes_dragonlock_off_the_floor(guide):
+def test_openlock_on_the_wall_rules_out_dragonlock_on_the_floor(guide):
     resolved = _resolve(guide, **{"wall-clips": OL})
 
-    assert _choices(resolved, "floor-clips") == [MAG, OL]
+    assert _refused(resolved, "floor-clips") == {
+        DL: "wall-clips",
+        BOTH: "wall-clips",
+    }
+    assert _refused(resolved, "wall-clips") == {}
+
+
+def test_a_recommendation_alone_rules_nothing_out(guide):
+    """A default would follow the click, so only a sent answer refuses."""
+    guide["refinements"][1]["default"] = DL
+
+    resolved = _resolve(guide)
+
+    assert _refused(resolved, "wall-clips") == {}
 
 
 def test_a_piece_keeps_every_choice_when_the_other_says_nothing(guide):
@@ -145,6 +172,7 @@ def test_a_recommendation_falls_through_to_one_the_other_piece_allows(guide):
 
     wall_clips = {r["key"]: r for r in resolved["refinements"]}["wall-clips"]
     assert wall_clips["recommended"] == MAG
+    assert _part(resolved, "wall") == f"wall-{MAG}"
 
 
 def test_an_answer_that_reaches_both_pieces_is_their_own(guide):
