@@ -101,6 +101,7 @@ properties:
             - $ref: "#/$defs/tag_list"
             - minItems: 2
               maxItems: 2
+              uniqueItems: true
 
 $defs:
   url_key:

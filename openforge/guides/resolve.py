@@ -1953,14 +1953,20 @@ def _incompatible_predicate(
         if mine is None:
             continue
         for wanted, refused in (rule["tags"], rule["tags"][::-1]):
-            if refused not in deny and any(
-                _carries(selections[r["key"]], wanted)
-                for r in answered
-                if not _reaches(r, role_name)
-                and any(_reaches(r, other) for other in theirs)
-            ):
+            if _other_side_picked(wanted, answered, selections, role_name, theirs):
                 deny.append(refused)
     return {"deny": deny}
+
+
+def _other_side_picked(
+    tag: str, answered: list[dict], selections: dict, role_name: str, theirs: list
+) -> bool:
+    """Did an answer for the other group, and not this role, pick this tag?"""
+    return any(
+        tag in selections[r["key"]].split(",")
+        for r in answered
+        if not _reaches(r, role_name) and any(_reaches(r, o) for o in theirs)
+    )
 
 
 def _sides(between: list[list[str]], role_name: str):
@@ -1971,10 +1977,6 @@ def _sides(between: list[list[str]], role_name: str):
     if role_name in second:
         return second, first
     return None, None
-
-
-def _carries(value: str, tag: str) -> bool:
-    return any(t == tag or t.startswith(f"{tag}|") for t in value.split(","))
 
 
 def _exact(predicate: dict, refinement: dict, value: str) -> dict:

@@ -17,13 +17,24 @@ GUIDE = {
             "key": "method",
             "prompt": "How?",
             "options": [
-                {"key": "one", "title": "One", "roles": {"floor": None, "wall": None}}
+                {
+                    "key": "one",
+                    "title": "One",
+                    "roles": {
+                        "floor": None,
+                        "floor-base": None,
+                        "wall": None,
+                        "wall-base": None,
+                    },
+                }
             ],
         }
     ],
     "roles": {
         "floor": {"title": "Floor", "query": {"require": ["shape|floor"]}},
         "wall": {"title": "Wall", "query": {"require": ["shape|wall"]}},
+        "floor-base": {"title": "Floor base", "query": {"require": ["shape|base"]}},
+        "wall-base": {"title": "Wall base", "query": {"require": ["shape|base"]}},
     },
     "refinements": [
         {
@@ -39,15 +50,18 @@ GUIDE = {
             "from_combination": "connection",
         },
     ],
-    "incompatible": [{"between": [["floor"], ["wall"]], "tags": [DL, OL]}],
+    "incompatible": [
+        {"between": [["floor-base", "floor"], ["wall-base", "wall"]], "tags": [DL, OL]}
+    ],
 }
 
 BOTH = f"{DL},{OL}"
+# OpenLOCK first, so a part that ignores the rule picks the refused piece.
 CATALOG = [
     {"id": f"{shape}-{clips}", "tags": [f"shape|{shape}", *clips.split(",")]}
     for shape in ("floor", "wall")
-    for clips in (DL, OL, MAG, BOTH)
-]
+    for clips in (OL, DL, MAG, BOTH)
+] + [{"id": "base", "tags": ["shape|base"]}]
 
 
 def _under(tag: str, parent: str) -> bool:
@@ -89,6 +103,7 @@ def _resolve(guide, **answers):
         guide,
         {"method": "one", **answers},
         find,
+        exists=find,
         facets=lambda predicate, namespace: [],
         combinations=combinations,
     )
@@ -150,7 +165,7 @@ def test_an_answer_that_reaches_both_pieces_is_their_own(guide):
 
 
 def test_a_role_in_neither_group_is_untouched(guide):
-    guide["incompatible"][0]["between"] = [["floor"], ["floor"]]
+    guide["incompatible"][0]["between"] = [["floor-base"], ["wall-base"]]
 
     resolved = _resolve(guide, **{"floor-clips": DL})
 
@@ -166,6 +181,34 @@ def test_a_rule_naming_an_unknown_role_is_refused(guide):
 
 def test_a_rule_pairs_exactly_two_tags(guide):
     guide["incompatible"][0]["tags"].append(MAG)
+
+    with pytest.raises(ValueError):
+        validate_guide_document(guide)
+
+
+def test_an_answer_the_other_piece_refuses_is_unavailable(guide):
+    floor_clips = guide["refinements"][1]
+    del floor_clips["from_combination"]
+    floor_clips["from_namespace"] = "connection"
+    floor_clips["choices"] = [{"tag": DL}, {"tag": OL}, {"tag": MAG}]
+    validate_guide_document(guide)
+
+    resolved = _resolve(guide, **{"wall-clips": OL})
+
+    floor_clips = {r["key"]: r for r in resolved["refinements"]}["floor-clips"]
+    assert floor_clips["unavailable"] == [DL]
+    assert floor_clips["because"][DL]["part"] == "Floor"
+
+
+def test_a_role_in_both_groups_is_refused(guide):
+    guide["incompatible"][0]["between"][1].append("floor")
+
+    with pytest.raises(ValueError, match="role 'floor' is in both groups"):
+        validate_guide_document(guide)
+
+
+def test_a_rule_cannot_pair_a_tag_with_itself(guide):
+    guide["incompatible"][0]["tags"] = [DL, DL]
 
     with pytest.raises(ValueError):
         validate_guide_document(guide)
