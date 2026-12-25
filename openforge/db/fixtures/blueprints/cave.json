@@ -2602,6 +2602,133 @@
     {
         "file_metadata": {
             "file": "cave%aggregate#floor.1x1.magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:11.070262",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate#floor.1x1.magnetic+snap.stl",
+            "md5": "0e0a335b425450ef1e50d90d13c38e50",
+            "size": 2447584,
+            "storage_address": "https://objects.openforge.tools/models/0e0a33/0e0a335b425450ef1e50d90d13c38e50.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/0e0a33/0e0a335b425450ef1e50d90d13c38e50.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|1",
+            "texture|cave",
+            "texture|cave|aggregate"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
+        "file_metadata": {
+            "file": "cave%aggregate#floor.1x1.magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:40.401968",
             "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate#floor.1x1.magnetic+snap.stl",
             "md5": "d2f0da6d1eec17809c2fcb1dcb87c102",
@@ -2726,6 +2853,135 @@
         "type": "model"
     },
     {
+        "file_metadata": {
+            "file": "cave%aggregate#floor.2x1.magnetic+snap,openlock+unsupported.stl",
+            "file_modified_at": "2026-12-25T04:14:11.423617",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate#floor.2x1.magnetic+snap,openlock+unsupported.stl",
+            "md5": "2d8c56e1bd7c40e56bfa8ea49541ced3",
+            "size": 4162584,
+            "storage_address": "https://objects.openforge.tools/models/2d8c56/2d8c56e1bd7c40e56bfa8ea49541ced3.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/2d8c56/2d8c56e1bd7c40e56bfa8ea49541ced3.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|2",
+            "texture|cave",
+            "texture|cave|aggregate"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
         "file_metadata": {
             "file": "cave%aggregate#floor.2x1.magnetic+snap,openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:18:40.649790",
@@ -2856,6 +3112,135 @@
     {
         "file_metadata": {
             "file": "cave%aggregate#floor.2x1.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:11.766783",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate#floor.2x1.openlock+unsupported,magnetic+snap.stl",
+            "md5": "24f0fe9a1c944c2c7bc01d293b73507a",
+            "size": 3589884,
+            "storage_address": "https://objects.openforge.tools/models/24f0fe/24f0fe9a1c944c2c7bc01d293b73507a.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/24f0fe/24f0fe9a1c944c2c7bc01d293b73507a.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|2",
+            "texture|cave",
+            "texture|cave|aggregate"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
+        "file_metadata": {
+            "file": "cave%aggregate#floor.2x1.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:40.876447",
             "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate#floor.2x1.openlock+unsupported,magnetic+snap.stl",
             "md5": "7202718a966caacc77a1ad7b41cd33f1",
@@ -2982,6 +3367,135 @@
         "type": "model"
     },
     {
+        "file_metadata": {
+            "file": "cave%aggregate#floor.2x2.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:12.397131",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate#floor.2x2.openlock+unsupported,magnetic+snap.stl",
+            "md5": "79f29d972175c9341b75181eae35656e",
+            "size": 6464284,
+            "storage_address": "https://objects.openforge.tools/models/79f29d/79f29d972175c9341b75181eae35656e.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/79f29d/79f29d972175c9341b75181eae35656e.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|2",
+            "size|width|2",
+            "texture|cave",
+            "texture|cave|aggregate"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
         "file_metadata": {
             "file": "cave%aggregate#floor.2x2.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:41.122514",
@@ -3112,6 +3626,135 @@
     {
         "file_metadata": {
             "file": "cave%aggregate#floor.3x1.magnetic+snap,openlock+unsupported.stl",
+            "file_modified_at": "2026-12-25T04:14:13.131796",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate#floor.3x1.magnetic+snap,openlock+unsupported.stl",
+            "md5": "44ea35f43529d82209e3f31ec64a0939",
+            "size": 5889784,
+            "storage_address": "https://objects.openforge.tools/models/44ea35/44ea35f43529d82209e3f31ec64a0939.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/44ea35/44ea35f43529d82209e3f31ec64a0939.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|3",
+            "texture|cave",
+            "texture|cave|aggregate"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
+        "file_metadata": {
+            "file": "cave%aggregate#floor.3x1.magnetic+snap,openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:18:41.291803",
             "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate#floor.3x1.magnetic+snap,openlock+unsupported.stl",
             "md5": "a06b67c05b5939f413ed61551c87f259",
@@ -3238,6 +3881,135 @@
         "type": "model"
     },
     {
+        "file_metadata": {
+            "file": "cave%aggregate#floor.3x1.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:13.754631",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate#floor.3x1.openlock+unsupported,magnetic+snap.stl",
+            "md5": "bed59cf05e2b594b2251319657b200d5",
+            "size": 5321084,
+            "storage_address": "https://objects.openforge.tools/models/bed59c/bed59cf05e2b594b2251319657b200d5.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/bed59c/bed59cf05e2b594b2251319657b200d5.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|3",
+            "texture|cave",
+            "texture|cave|aggregate"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
         "file_metadata": {
             "file": "cave%aggregate#floor.3x1.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:41.412443",
@@ -3368,6 +4140,135 @@
     {
         "file_metadata": {
             "file": "cave%aggregate#floor.3x3.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:15.001733",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate#floor.3x3.openlock+unsupported,magnetic+snap.stl",
+            "md5": "70fbe80acf93001580b1cee08bbcb442",
+            "size": 12869484,
+            "storage_address": "https://objects.openforge.tools/models/70fbe8/70fbe80acf93001580b1cee08bbcb442.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/70fbe8/70fbe80acf93001580b1cee08bbcb442.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|3",
+            "size|width|3",
+            "texture|cave",
+            "texture|cave|aggregate"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
+        "file_metadata": {
+            "file": "cave%aggregate#floor.3x3.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:41.592813",
             "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate#floor.3x3.openlock+unsupported,magnetic+snap.stl",
             "md5": "1b0bbdcbdee7e981f441095a32e5fc28",
@@ -3494,6 +4395,135 @@
         "type": "model"
     },
     {
+        "file_metadata": {
+            "file": "cave%aggregate#floor.4x1.magnetic+snap,openlock+unsupported.stl",
+            "file_modified_at": "2026-12-25T04:14:16.315033",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate#floor.4x1.magnetic+snap,openlock+unsupported.stl",
+            "md5": "b0a9836e4730b2b4978fb9b5474d3a91",
+            "size": 7679884,
+            "storage_address": "https://objects.openforge.tools/models/b0a983/b0a9836e4730b2b4978fb9b5474d3a91.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/b0a983/b0a9836e4730b2b4978fb9b5474d3a91.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|4",
+            "texture|cave",
+            "texture|cave|aggregate"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
         "file_metadata": {
             "file": "cave%aggregate#floor.4x1.magnetic+snap,openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:18:41.732551",
@@ -3624,6 +4654,135 @@
     {
         "file_metadata": {
             "file": "cave%aggregate#floor.4x1.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:16.971333",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate#floor.4x1.openlock+unsupported,magnetic+snap.stl",
+            "md5": "1231809657966df4dff4bd89e524434a",
+            "size": 7112984,
+            "storage_address": "https://objects.openforge.tools/models/123180/1231809657966df4dff4bd89e524434a.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/123180/1231809657966df4dff4bd89e524434a.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|4",
+            "texture|cave",
+            "texture|cave|aggregate"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
+        "file_metadata": {
+            "file": "cave%aggregate#floor.4x1.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:41.871337",
             "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate#floor.4x1.openlock+unsupported,magnetic+snap.stl",
             "md5": "7903d60d97cbc2f80055e9850c5c670f",
@@ -3750,6 +4909,135 @@
         "type": "model"
     },
     {
+        "file_metadata": {
+            "file": "cave%aggregate#floor.4x2.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:17.861108",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate#floor.4x2.openlock+unsupported,magnetic+snap.stl",
+            "md5": "fc8adaeec7f5433ad6405f21371ce3a7",
+            "size": 11503684,
+            "storage_address": "https://objects.openforge.tools/models/fc8ada/fc8adaeec7f5433ad6405f21371ce3a7.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/fc8ada/fc8adaeec7f5433ad6405f21371ce3a7.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|2",
+            "size|width|4",
+            "texture|cave",
+            "texture|cave|aggregate"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
         "file_metadata": {
             "file": "cave%aggregate#floor.4x2.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:41.973707",
@@ -3880,6 +5168,135 @@
     {
         "file_metadata": {
             "file": "cave%aggregate#floor.4x4.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:18.849315",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate#floor.4x4.openlock+unsupported,magnetic+snap.stl",
+            "md5": "5faab9a7a3e0f80ba2737a59e5f8ac06",
+            "size": 20174484,
+            "storage_address": "https://objects.openforge.tools/models/5faab9/5faab9a7a3e0f80ba2737a59e5f8ac06.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/5faab9/5faab9a7a3e0f80ba2737a59e5f8ac06.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|4",
+            "size|width|4",
+            "texture|cave",
+            "texture|cave|aggregate"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
+        "file_metadata": {
+            "file": "cave%aggregate#floor.4x4.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:42.169539",
             "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate#floor.4x4.openlock+unsupported,magnetic+snap.stl",
             "md5": "96f9ed52ac27df350cf62fb589add56b",
@@ -4008,6 +5425,134 @@
     {
         "file_metadata": {
             "file": "cave%aggregate+squares#floor.1x1.magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:20.006788",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate+squares#floor.1x1.magnetic+snap.stl",
+            "md5": "0e0a335b425450ef1e50d90d13c38e50",
+            "size": 2447584,
+            "storage_address": "https://objects.openforge.tools/models/0e0a33/0e0a335b425450ef1e50d90d13c38e50.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/0e0a33/0e0a335b425450ef1e50d90d13c38e50.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|1",
+            "texture|cave",
+            "texture|cave|aggregate",
+            "texture|cave|aggregate|squares"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
+        "file_metadata": {
+            "file": "cave%aggregate+squares#floor.1x1.magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:42.553815",
             "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate+squares#floor.1x1.magnetic+snap.stl",
             "md5": "d2f0da6d1eec17809c2fcb1dcb87c102",
@@ -4133,6 +5678,136 @@
         "type": "model"
     },
     {
+        "file_metadata": {
+            "file": "cave%aggregate+squares#floor.2x1.magnetic+snap,openlock+unsupported.stl",
+            "file_modified_at": "2026-12-25T04:14:20.668489",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate+squares#floor.2x1.magnetic+snap,openlock+unsupported.stl",
+            "md5": "c87421357fb317c256fed7d6672d2d99",
+            "size": 4182284,
+            "storage_address": "https://objects.openforge.tools/models/c87421/c87421357fb317c256fed7d6672d2d99.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/c87421/c87421357fb317c256fed7d6672d2d99.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|2",
+            "texture|cave",
+            "texture|cave|aggregate",
+            "texture|cave|aggregate|squares"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
         "file_metadata": {
             "file": "cave%aggregate+squares#floor.2x1.magnetic+snap,openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:18:42.603275",
@@ -4264,6 +5939,136 @@
     {
         "file_metadata": {
             "file": "cave%aggregate+squares#floor.2x1.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:20.996069",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate+squares#floor.2x1.openlock+unsupported,magnetic+snap.stl",
+            "md5": "c85acf78bf5fd5d4af4e5957ddea71b7",
+            "size": 3609584,
+            "storage_address": "https://objects.openforge.tools/models/c85acf/c85acf78bf5fd5d4af4e5957ddea71b7.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/c85acf/c85acf78bf5fd5d4af4e5957ddea71b7.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|2",
+            "texture|cave",
+            "texture|cave|aggregate",
+            "texture|cave|aggregate|squares"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
+        "file_metadata": {
+            "file": "cave%aggregate+squares#floor.2x1.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:42.696936",
             "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate+squares#floor.2x1.openlock+unsupported,magnetic+snap.stl",
             "md5": "950ec7f5ef5674e3ec16159ef30d6bf9",
@@ -4391,6 +6196,136 @@
         "type": "model"
     },
     {
+        "file_metadata": {
+            "file": "cave%aggregate+squares#floor.2x2.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:21.412022",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate+squares#floor.2x2.openlock+unsupported,magnetic+snap.stl",
+            "md5": "fb6523005414bb65b39648d32a846144",
+            "size": 6777384,
+            "storage_address": "https://objects.openforge.tools/models/fb6523/fb6523005414bb65b39648d32a846144.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/fb6523/fb6523005414bb65b39648d32a846144.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|2",
+            "size|width|2",
+            "texture|cave",
+            "texture|cave|aggregate",
+            "texture|cave|aggregate|squares"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
         "file_metadata": {
             "file": "cave%aggregate+squares#floor.2x2.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:42.812289",
@@ -4522,6 +6457,136 @@
     {
         "file_metadata": {
             "file": "cave%aggregate+squares#floor.3x1.magnetic+snap,openlock+unsupported.stl",
+            "file_modified_at": "2026-12-25T04:14:22.103592",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate+squares#floor.3x1.magnetic+snap,openlock+unsupported.stl",
+            "md5": "329cf6ce2bd6be0d666f2bc63e975f6c",
+            "size": 5878884,
+            "storage_address": "https://objects.openforge.tools/models/329cf6/329cf6ce2bd6be0d666f2bc63e975f6c.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/329cf6/329cf6ce2bd6be0d666f2bc63e975f6c.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|3",
+            "texture|cave",
+            "texture|cave|aggregate",
+            "texture|cave|aggregate|squares"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
+        "file_metadata": {
+            "file": "cave%aggregate+squares#floor.3x1.magnetic+snap,openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:18:42.942262",
             "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate+squares#floor.3x1.magnetic+snap,openlock+unsupported.stl",
             "md5": "7b77292356b09232ad0919f0406fefc1",
@@ -4649,6 +6714,136 @@
         "type": "model"
     },
     {
+        "file_metadata": {
+            "file": "cave%aggregate+squares#floor.3x1.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:22.616657",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate+squares#floor.3x1.openlock+unsupported,magnetic+snap.stl",
+            "md5": "79ebe4f32fb7ac7c4d3108a94e3de11f",
+            "size": 5309984,
+            "storage_address": "https://objects.openforge.tools/models/79ebe4/79ebe4f32fb7ac7c4d3108a94e3de11f.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/79ebe4/79ebe4f32fb7ac7c4d3108a94e3de11f.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|3",
+            "texture|cave",
+            "texture|cave|aggregate",
+            "texture|cave|aggregate|squares"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
         "file_metadata": {
             "file": "cave%aggregate+squares#floor.3x1.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:43.042937",
@@ -4780,6 +6975,136 @@
     {
         "file_metadata": {
             "file": "cave%aggregate+squares#floor.3x3.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:23.813927",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate+squares#floor.3x3.openlock+unsupported,magnetic+snap.stl",
+            "md5": "816fcd25d025c4f88120d90ab054c3bd",
+            "size": 17079584,
+            "storage_address": "https://objects.openforge.tools/models/816fcd/816fcd25d025c4f88120d90ab054c3bd.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/816fcd/816fcd25d025c4f88120d90ab054c3bd.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|3",
+            "size|width|3",
+            "texture|cave",
+            "texture|cave|aggregate",
+            "texture|cave|aggregate|squares"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
+        "file_metadata": {
+            "file": "cave%aggregate+squares#floor.3x3.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:43.136937",
             "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate+squares#floor.3x3.openlock+unsupported,magnetic+snap.stl",
             "md5": "ba24ed596f90a4646e04c071cd046646",
@@ -4907,6 +7232,136 @@
         "type": "model"
     },
     {
+        "file_metadata": {
+            "file": "cave%aggregate+squares#floor.4x1.magnetic+snap,openlock+unsupported.stl",
+            "file_modified_at": "2026-12-25T04:14:24.824108",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate+squares#floor.4x1.magnetic+snap,openlock+unsupported.stl",
+            "md5": "4def7982581018fb3fa4ee7aefb850e2",
+            "size": 7714084,
+            "storage_address": "https://objects.openforge.tools/models/4def79/4def7982581018fb3fa4ee7aefb850e2.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/4def79/4def7982581018fb3fa4ee7aefb850e2.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|4",
+            "texture|cave",
+            "texture|cave|aggregate",
+            "texture|cave|aggregate|squares"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
         "file_metadata": {
             "file": "cave%aggregate+squares#floor.4x1.magnetic+snap,openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:18:43.385489",
@@ -5038,6 +7493,136 @@
     {
         "file_metadata": {
             "file": "cave%aggregate+squares#floor.4x1.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:25.581908",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate+squares#floor.4x1.openlock+unsupported,magnetic+snap.stl",
+            "md5": "f93d9736e79277bcf83b33b360b51460",
+            "size": 7147284,
+            "storage_address": "https://objects.openforge.tools/models/f93d97/f93d9736e79277bcf83b33b360b51460.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/f93d97/f93d9736e79277bcf83b33b360b51460.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|4",
+            "texture|cave",
+            "texture|cave|aggregate",
+            "texture|cave|aggregate|squares"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
+        "file_metadata": {
+            "file": "cave%aggregate+squares#floor.4x1.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:43.648426",
             "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate+squares#floor.4x1.openlock+unsupported,magnetic+snap.stl",
             "md5": "6d5e2cb70425a0b630badbc51e8c6486",
@@ -5167,6 +7752,136 @@
     {
         "file_metadata": {
             "file": "cave%aggregate+squares#floor.4x2.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:26.675747",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate+squares#floor.4x2.openlock+unsupported,magnetic+snap.stl",
+            "md5": "a232267c662163daed2a7ace8207efad",
+            "size": 14879284,
+            "storage_address": "https://objects.openforge.tools/models/a23226/a232267c662163daed2a7ace8207efad.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/a23226/a232267c662163daed2a7ace8207efad.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|2",
+            "size|width|4",
+            "texture|cave",
+            "texture|cave|aggregate",
+            "texture|cave|aggregate|squares"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
+        "file_metadata": {
+            "file": "cave%aggregate+squares#floor.4x2.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:43.912039",
             "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate+squares#floor.4x2.openlock+unsupported,magnetic+snap.stl",
             "md5": "af511f4e15bc6ffc33e93bfb49e77235",
@@ -5294,6 +8009,136 @@
         "type": "model"
     },
     {
+        "file_metadata": {
+            "file": "cave%aggregate+squares#floor.4x4.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:28.538491",
+            "full_name": "tiles/cave/floors/floor%aggregate/openlock+unsupported,magnetic+snap/cave%aggregate+squares#floor.4x4.openlock+unsupported,magnetic+snap.stl",
+            "md5": "d0a7580a6ebafdc18da8d59388f57a97",
+            "size": 26532184,
+            "storage_address": "https://objects.openforge.tools/models/d0a758/d0a7580a6ebafdc18da8d59388f57a97.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/d0a758/d0a7580a6ebafdc18da8d59388f57a97.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|4",
+            "size|width|4",
+            "texture|cave",
+            "texture|cave|aggregate",
+            "texture|cave|aggregate|squares"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
         "file_metadata": {
             "file": "cave%aggregate+squares#floor.4x4.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:44.220422",
@@ -10753,6 +13598,133 @@
     {
         "file_metadata": {
             "file": "cave%sandstone#floor.1x1.magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:13:56.937682",
+            "full_name": "tiles/cave/floors/floor%sandstone/openlock+unsupported,magnetic+snap/cave%sandstone#floor.1x1.magnetic+snap.stl",
+            "md5": "70251b9129af801b176ddd259929bff2",
+            "size": 3248984,
+            "storage_address": "https://objects.openforge.tools/models/70251b/70251b9129af801b176ddd259929bff2.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/70251b/70251b9129af801b176ddd259929bff2.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|1",
+            "texture|cave",
+            "texture|cave|sandstone"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
+        "file_metadata": {
+            "file": "cave%sandstone#floor.1x1.magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:44.616042",
             "full_name": "tiles/cave/floors/floor%sandstone/openlock+unsupported,magnetic+snap/cave%sandstone#floor.1x1.magnetic+snap.stl",
             "md5": "293bc850986eec15c7b45b1eb8d8284c",
@@ -10877,6 +13849,135 @@
         "type": "model"
     },
     {
+        "file_metadata": {
+            "file": "cave%sandstone#floor.2x1.magnetic+snap,openlock+unsupported.stl",
+            "file_modified_at": "2026-12-25T04:13:58.116758",
+            "full_name": "tiles/cave/floors/floor%sandstone/openlock+unsupported,magnetic+snap/cave%sandstone#floor.2x1.magnetic+snap,openlock+unsupported.stl",
+            "md5": "f6791f6d70453416c38ec0c4599fec5e",
+            "size": 4892784,
+            "storage_address": "https://objects.openforge.tools/models/f6791f/f6791f6d70453416c38ec0c4599fec5e.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/f6791f/f6791f6d70453416c38ec0c4599fec5e.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|2",
+            "texture|cave",
+            "texture|cave|sandstone"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
         "file_metadata": {
             "file": "cave%sandstone#floor.2x1.magnetic+snap,openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:18:44.658540",
@@ -11007,6 +14108,135 @@
     {
         "file_metadata": {
             "file": "cave%sandstone#floor.2x1.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:13:59.116056",
+            "full_name": "tiles/cave/floors/floor%sandstone/openlock+unsupported,magnetic+snap/cave%sandstone#floor.2x1.openlock+unsupported,magnetic+snap.stl",
+            "md5": "bf4e233e59feb9f2a88a5a2a407bf153",
+            "size": 4320084,
+            "storage_address": "https://objects.openforge.tools/models/bf4e23/bf4e233e59feb9f2a88a5a2a407bf153.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/bf4e23/bf4e233e59feb9f2a88a5a2a407bf153.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|2",
+            "texture|cave",
+            "texture|cave|sandstone"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
+        "file_metadata": {
+            "file": "cave%sandstone#floor.2x1.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:44.778401",
             "full_name": "tiles/cave/floors/floor%sandstone/openlock+unsupported,magnetic+snap/cave%sandstone#floor.2x1.openlock+unsupported,magnetic+snap.stl",
             "md5": "4c62b8da332b3025866a79432bfdba33",
@@ -11133,6 +14363,135 @@
         "type": "model"
     },
     {
+        "file_metadata": {
+            "file": "cave%sandstone#floor.2x2.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:13:59.789950",
+            "full_name": "tiles/cave/floors/floor%sandstone/openlock+unsupported,magnetic+snap/cave%sandstone#floor.2x2.openlock+unsupported,magnetic+snap.stl",
+            "md5": "ed578eb4bb059e8f62c30020197690b7",
+            "size": 10052584,
+            "storage_address": "https://objects.openforge.tools/models/ed578e/ed578eb4bb059e8f62c30020197690b7.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/ed578e/ed578eb4bb059e8f62c30020197690b7.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|2",
+            "size|width|2",
+            "texture|cave",
+            "texture|cave|sandstone"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
         "file_metadata": {
             "file": "cave%sandstone#floor.2x2.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:44.846045",
@@ -11263,6 +14622,135 @@
     {
         "file_metadata": {
             "file": "cave%sandstone#floor.3x1.magnetic+snap,openlock+unsupported.stl",
+            "file_modified_at": "2026-12-25T04:14:00.714558",
+            "full_name": "tiles/cave/floors/floor%sandstone/openlock+unsupported,magnetic+snap/cave%sandstone#floor.3x1.magnetic+snap,openlock+unsupported.stl",
+            "md5": "e3fbd9aa78016a3c8d06fcd966b67594",
+            "size": 7472084,
+            "storage_address": "https://objects.openforge.tools/models/e3fbd9/e3fbd9aa78016a3c8d06fcd966b67594.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/e3fbd9/e3fbd9aa78016a3c8d06fcd966b67594.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|3",
+            "texture|cave",
+            "texture|cave|sandstone"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
+        "file_metadata": {
+            "file": "cave%sandstone#floor.3x1.magnetic+snap,openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:18:44.992073",
             "full_name": "tiles/cave/floors/floor%sandstone/openlock+unsupported,magnetic+snap/cave%sandstone#floor.3x1.magnetic+snap,openlock+unsupported.stl",
             "md5": "c44110a77df28083e2ee99bbfc3f3c14",
@@ -11389,6 +14877,135 @@
         "type": "model"
     },
     {
+        "file_metadata": {
+            "file": "cave%sandstone#floor.3x1.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:01.581719",
+            "full_name": "tiles/cave/floors/floor%sandstone/openlock+unsupported,magnetic+snap/cave%sandstone#floor.3x1.openlock+unsupported,magnetic+snap.stl",
+            "md5": "7a11c036c39f8b3bcc0467849f454d5b",
+            "size": 6903284,
+            "storage_address": "https://objects.openforge.tools/models/7a11c0/7a11c036c39f8b3bcc0467849f454d5b.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/7a11c0/7a11c036c39f8b3bcc0467849f454d5b.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|3",
+            "texture|cave",
+            "texture|cave|sandstone"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
         "file_metadata": {
             "file": "cave%sandstone#floor.3x1.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:45.074399",
@@ -11519,6 +15136,135 @@
     {
         "file_metadata": {
             "file": "cave%sandstone#floor.3x3.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:02.687192",
+            "full_name": "tiles/cave/floors/floor%sandstone/openlock+unsupported,magnetic+snap/cave%sandstone#floor.3x3.openlock+unsupported,magnetic+snap.stl",
+            "md5": "7924e9fca62be5b591d3cc8e8e4d053f",
+            "size": 16850784,
+            "storage_address": "https://objects.openforge.tools/models/7924e9/7924e9fca62be5b591d3cc8e8e4d053f.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/7924e9/7924e9fca62be5b591d3cc8e8e4d053f.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|3",
+            "size|width|3",
+            "texture|cave",
+            "texture|cave|sandstone"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
+        "file_metadata": {
+            "file": "cave%sandstone#floor.3x3.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:45.187436",
             "full_name": "tiles/cave/floors/floor%sandstone/openlock+unsupported,magnetic+snap/cave%sandstone#floor.3x3.openlock+unsupported,magnetic+snap.stl",
             "md5": "3393c5274d9ccd1cf463f608b35dcf06",
@@ -11645,6 +15391,135 @@
         "type": "model"
     },
     {
+        "file_metadata": {
+            "file": "cave%sandstone#floor.4x1.magnetic+snap,openlock+unsupported.stl",
+            "file_modified_at": "2026-12-25T04:14:04.709976",
+            "full_name": "tiles/cave/floors/floor%sandstone/openlock+unsupported,magnetic+snap/cave%sandstone#floor.4x1.magnetic+snap,openlock+unsupported.stl",
+            "md5": "cea374bf57b115ba4908f5190b038703",
+            "size": 10158984,
+            "storage_address": "https://objects.openforge.tools/models/cea374/cea374bf57b115ba4908f5190b038703.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/cea374/cea374bf57b115ba4908f5190b038703.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|4",
+            "texture|cave",
+            "texture|cave|sandstone"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
         "file_metadata": {
             "file": "cave%sandstone#floor.4x1.magnetic+snap,openlock+unsupported.stl",
             "file_modified_at": "2026-12-01T01:18:45.395975",
@@ -11775,6 +15650,135 @@
     {
         "file_metadata": {
             "file": "cave%sandstone#floor.4x1.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:05.745897",
+            "full_name": "tiles/cave/floors/floor%sandstone/openlock+unsupported,magnetic+snap/cave%sandstone#floor.4x1.openlock+unsupported,magnetic+snap.stl",
+            "md5": "f4b3c17eedbe85a2f8c2bc36985a158c",
+            "size": 9591784,
+            "storage_address": "https://objects.openforge.tools/models/f4b3c1/f4b3c17eedbe85a2f8c2bc36985a158c.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/f4b3c1/f4b3c17eedbe85a2f8c2bc36985a158c.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|1",
+            "size|width|4",
+            "texture|cave",
+            "texture|cave|sandstone"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
+        "file_metadata": {
+            "file": "cave%sandstone#floor.4x1.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:45.641796",
             "full_name": "tiles/cave/floors/floor%sandstone/openlock+unsupported,magnetic+snap/cave%sandstone#floor.4x1.openlock+unsupported,magnetic+snap.stl",
             "md5": "51c547560aced62f62c50affbed1fe3b",
@@ -11903,6 +15907,135 @@
     {
         "file_metadata": {
             "file": "cave%sandstone#floor.4x2.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:07.163048",
+            "full_name": "tiles/cave/floors/floor%sandstone/openlock+unsupported,magnetic+snap/cave%sandstone#floor.4x2.openlock+unsupported,magnetic+snap.stl",
+            "md5": "64b6955236852475b55483269bbcb9f2",
+            "size": 15914984,
+            "storage_address": "https://objects.openforge.tools/models/64b695/64b6955236852475b55483269bbcb9f2.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/64b695/64b6955236852475b55483269bbcb9f2.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|2",
+            "size|width|4",
+            "texture|cave",
+            "texture|cave|sandstone"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
+        "file_metadata": {
+            "file": "cave%sandstone#floor.4x2.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:45.770410",
             "full_name": "tiles/cave/floors/floor%sandstone/openlock+unsupported,magnetic+snap/cave%sandstone#floor.4x2.openlock+unsupported,magnetic+snap.stl",
             "md5": "1aab96e343c4ff015d0a0531172ad4d9",
@@ -12029,6 +16162,135 @@
         "type": "model"
     },
     {
+        "file_metadata": {
+            "file": "cave%sandstone#floor.4x4.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-25T04:14:09.487057",
+            "full_name": "tiles/cave/floors/floor%sandstone/openlock+unsupported,magnetic+snap/cave%sandstone#floor.4x4.openlock+unsupported,magnetic+snap.stl",
+            "md5": "0f184331f18963d47e2a6b577316edc6",
+            "size": 30371984,
+            "storage_address": "https://objects.openforge.tools/models/0f1843/0f184331f18963d47e2a6b577316edc6.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/0f1843/0f184331f18963d47e2a6b577316edc6.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|floor",
+            "shape|square",
+            "size|depth|4",
+            "size|width|4",
+            "texture|cave",
+            "texture|cave|sandstone"
+        ],
+        "type": "model"
+    },
+    {
+        "deprecated": true,
         "file_metadata": {
             "file": "cave%sandstone#floor.4x4.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-01T01:18:46.107307",
