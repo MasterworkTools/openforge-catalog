@@ -162,3 +162,55 @@ def test_create_blueprint_with_tags_and_images(auth_client):
     assert data["images"][0]["image_url"] == "https://example.com/image1.png"
     assert data["images"][1]["image_name"] == "image2"
     assert data["images"][1]["image_url"] == "https://example.com/image2.png"
+
+
+def _insert_deprecated(test_db, count):
+    with test_db.connection() as conn:
+        with conn.cursor(row_factory=dict_row) as curs:
+            ids = []
+            for i in range(count):
+                bp = blueprint_sql.insert_blueprint(
+                    curs,
+                    {
+                        **test_blueprint_data,
+                        "file_md5": f"{i:032x}",
+                        "file_name": f"dep{i}.stl",
+                    },
+                )
+                ids.append(str(bp["id"]))
+            curs.execute(
+                "UPDATE blueprints SET deprecated = true WHERE id = ANY(%s::uuid[])",
+                (ids,),
+            )
+            conn.commit()
+            return ids
+
+
+def test_deprecated_blueprints_pages_cover_every_row_once(client, test_db):
+    ids = _insert_deprecated(test_db, 5)
+    seen = []
+    for offset in (0, 2, 4):
+        resp = client.get(f"/api/blueprints/deprecated?limit=2&offset={offset}")
+        assert resp.status_code == 200
+        seen += [row["id"] for row in resp.json]
+    # One transaction gives every row the same created_at, so id alone orders them.
+    assert seen == sorted(ids)
+
+
+def test_deprecated_blueprints_page_past_the_end_is_404(client, test_db):
+    _insert_deprecated(test_db, 1)
+    resp = client.get("/api/blueprints/deprecated?offset=1")
+    assert resp.status_code == 404
+    assert resp.json == []
+
+
+@pytest.mark.parametrize("query", ["limit=251", "limit=0", "offset=-1"])
+def test_deprecated_blueprints_rejects_bad_page(client, query):
+    assert client.get(f"/api/blueprints/deprecated?{query}").status_code == 400
+
+
+def test_deprecated_blueprints_default_page_is_the_maximum(client, test_db):
+    _insert_deprecated(test_db, 251)
+    resp = client.get("/api/blueprints/deprecated")
+    assert resp.status_code == 200
+    assert len(resp.json) == 250

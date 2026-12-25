@@ -59,8 +59,8 @@ SELECT id, blueprint_name, blueprint_type, config, file_md5, file_size,
     return [_convert_config(dict(row)) for row in curs.fetchall()]
 
 
-def get_deprecated_blueprints(curs: cursor) -> list[dict]:
-    """Get all deprecated blueprints with successor information."""
+def get_deprecated_blueprints(curs: cursor, limit: int, offset: int) -> list[dict]:
+    """Get a page of deprecated blueprints with successor information."""
     query = sql.SQL(
         """
 SELECT b.id, b.blueprint_name, b.blueprint_type, b.config, b.file_md5, b.file_size,
@@ -76,10 +76,11 @@ SELECT b.id, b.blueprint_name, b.blueprint_type, b.config, b.file_md5, b.file_si
     AND cl.document_type = 'changelog'
     AND cl.is_live = true
   WHERE b.deprecated = true
-  ORDER BY b.created_at DESC
+  ORDER BY b.created_at DESC, b.id
+  LIMIT %(limit)s OFFSET %(offset)s
 """
     )
-    curs.execute(query)
+    curs.execute(query, {"limit": limit, "offset": offset})
     results = []
     for row in curs.fetchall():
         blueprint = _convert_config(dict(row))

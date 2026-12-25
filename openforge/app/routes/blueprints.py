@@ -12,6 +12,7 @@ from werkzeug.exceptions import NotFound
 import openforge.db.sql.blueprints as blueprint_sql
 import openforge.db.sql.images as image_sql
 import openforge.db.sql.tags as tag_sql
+from openforge.app.utils.pagination import validate_pagination_params
 from openforge.openapi import validate_schema
 
 
@@ -47,11 +48,23 @@ def get_blueprints():
             return jsonify(data)
 
 
+# A Lambda behind an ALB cannot return a body over 1 MB.
+DEPRECATED_PAGE_MAX = 250
+
+
 def get_deprecated_blueprints():
-    """Get all deprecated blueprints with their successor information."""
+    """Get a page of deprecated blueprints with their successor information."""
+    limit = request.args.get("limit", DEPRECATED_PAGE_MAX, type=int)
+    offset = request.args.get("offset", 0, type=int)
+    try:
+        limit, offset = validate_pagination_params(limit, offset)
+    except ValueError as e:
+        return jsonify({"error": str(e)}), 400
+    if limit > DEPRECATED_PAGE_MAX:
+        return jsonify({"error": f"Limit must be at most {DEPRECATED_PAGE_MAX}"}), 400
     with current_app.db.connection() as conn:
         with conn.cursor(row_factory=dict_row) as cursor:
-            data = blueprint_sql.get_deprecated_blueprints(cursor)
+            data = blueprint_sql.get_deprecated_blueprints(cursor, limit, offset)
             if not data:
                 return jsonify([]), 404
             return jsonify(data)
