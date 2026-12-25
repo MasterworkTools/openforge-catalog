@@ -212,3 +212,11 @@ def test_a_rule_cannot_pair_a_tag_with_itself(guide):
 
     with pytest.raises(ValueError):
         validate_guide_document(guide)
+
+
+def test_an_answer_for_a_piece_outside_both_groups_is_ignored(guide):
+    guide["incompatible"][0]["between"] = [["floor-base"], ["wall-base", "wall"]]
+
+    resolved = _resolve(guide, **{"floor-clips": DL})
+
+    assert _choices(resolved, "wall-clips") == [DL, BOTH, MAG, OL]
