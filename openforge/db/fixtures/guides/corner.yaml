@@ -340,6 +340,12 @@ steps:
           right-wall: {require: ['component|wall|low', 'shape|wall|low']}
           pillar: {require: ['shape|column|low']}
 
+# DragonLock and OpenLOCK clips don't join, so one on the floor rules
+# the other out on the walls.
+incompatible:
+  - between: [[floor, floor-base], [left-wall, right-wall, wall-base, wall-base-right]]
+    tags: ['connection|dragonlock', 'connection|openlock']
+
 roles:
   floor:
     title: Floor
