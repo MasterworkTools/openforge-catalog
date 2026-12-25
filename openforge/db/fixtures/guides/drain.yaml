@@ -343,6 +343,12 @@ steps:
             require: ['connection|side|dragonlock']
             allow: ['connection|side']
 
+# DragonLock and OpenLOCK clips don't join, so one on the floor rules
+# the other out on the walls.
+incompatible:
+  - between: [[floor, floor-base], [wall, wall-base]]
+    tags: ['connection|dragonlock', 'connection|openlock']
+
 roles:
   floor:
     title: Floor
