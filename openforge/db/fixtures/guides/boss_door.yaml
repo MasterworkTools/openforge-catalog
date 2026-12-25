@@ -95,8 +95,6 @@ steps:
           Aether Studios: https://aether-studios.com/
           Fat Dragon Games: https://www.fatdragongames.com
           Dwarven Forge: https://dwarvenforge.com
-        # The floor and its base come from tile-print, because the
-        # gateway brings its own floor.
         roles:
           wall:
 
@@ -763,6 +761,6 @@ refinements:
       The same door with its faces swapped, so the planked front looks
       into the other room. Printed with its base only.
     default: 'off'
-    when: {selected: {style: [dungeon-door]}}
+    when: {selected: {style: [dungeon-door], wall-print: [single-piece]}}
     on_tags: {require: ['component|boss_door|reverse']}
     off_tags: {deny: ['component|boss_door|reverse']}
