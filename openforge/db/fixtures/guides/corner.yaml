@@ -129,7 +129,7 @@ steps:
           # not carry a wall base, so the walls keep their own.
           floor-base:
             require: ['shape|base|corner', 'shape|base|s2w']
-            deny: ['shape|wall', 'shape|base|wall']
+            deny: ['shape|wall', 'shape|base|wall', 'shape|base|wall_locks']
 
   # Asked before the wings and the pillar are chosen, because they all
   # clip to each other and a corner whose three pieces disagree does not
@@ -697,28 +697,3 @@ refinements:
       'connection|dragonlock': DragonLock
       'connection|magnetic': Magnets
     exclude: ['connection|side', 'connection|openforge']
-
-  # Only s2w has a floor base the wall stands on.
-  - key: wall-locks
-    role: floor-base
-    group: How do the pieces clip together?
-    prompt: How does the wall attach to the floor?
-    on_title: Clips (wall locks)
-    off_title: Magnets
-    blurb: >
-      Wall-lock floors have OpenLOCK clip slots along the edge the wall
-      stands on, so the wall clips on with the same clips as the rest of
-      your build. Choose them when your walls use clips only. If your
-      walls use magnets, choose the magnetic floor; with magnets a 1.5"
-      corner needs a normal and a mirrored piece, with clips it needs
-      one.
-    when: {selected: {method: [s2w]}}
-    # DragonLock walls cannot use the OpenLOCK slots.
-    default:
-      - when: {selected: {wall-base-clips: ['connection|openlock', 'connection|openlock,connection|openlock|topless', 'connection|openlock,connection|openlock|unsupported']}}
-        value: 'on'
-      - when: {selected: {wall-clips: ['connection|openlock', 'connection|openlock,connection|openlock|topless', 'connection|openlock,connection|openlock|unsupported']}}
-        value: 'on'
-      - value: 'off'
-    on_tags: {require: ['shape|base|wall_locks']}
-    off_tags: {deny: ['shape|base|wall_locks']}
