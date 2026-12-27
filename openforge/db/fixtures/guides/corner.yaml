@@ -90,9 +90,6 @@ steps:
           # needs no base, standing on its own side clips.
           pillar:
             deny: ['build|s2w']
-          floor-base:
-            require: ['shape|base|square']
-            deny: ['build|s2w', 'shape|wall']
 
       - key: s2w
         title: Modular (S2W)
@@ -276,7 +273,32 @@ steps:
             method: [s2w]
             base-clips: *base_answers
         value: with-s2w-base
-      - when: {selected: {method: [s2w]}}
+      - when:
+          selected:
+            method: [separate-wall]
+            # The flex answers as well: square bases come in flex.
+            base-clips:
+              - 'connection|dragonlock'
+              - 'connection|dragonlock,connection|magnetic'
+              - 'connection|dragonlock,connection|magnetic,connection|magnetic|flex'
+              - 'connection|dragonlock,connection|magnetic,connection|magnetic|snap'
+              - 'connection|magnetic'
+              - 'connection|magnetic,connection|magnetic|flex'
+              - 'connection|magnetic,connection|magnetic|flex,connection|openlock'
+              - 'connection|magnetic,connection|magnetic|flex,connection|openlock,connection|openlock|topless'
+              - 'connection|magnetic,connection|magnetic|flex,connection|openlock,connection|openlock|unsupported'
+              - 'connection|magnetic,connection|magnetic|snap'
+              - 'connection|magnetic,connection|magnetic|snap,connection|openlock'
+              - 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|topless'
+              - 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported'
+              - 'connection|magnetic,connection|openlock'
+              - 'connection|magnetic,connection|openlock,connection|openlock|topless'
+              - 'connection|magnetic,connection|openlock,connection|openlock|unsupported'
+              - 'connection|openlock'
+              - 'connection|openlock,connection|openlock|topless'
+              - 'connection|openlock,connection|openlock|unsupported'
+        value: with-base
+      - when: {selected: {method: [s2w, separate-wall]}}
         value: single-piece
       - value: with-base
     options:
@@ -289,7 +311,11 @@ steps:
           carries the wings and the pillar too.
         roles:
           floor: {require: ['connection|openforge']}
-          floor-base: null
+          # Here rather than on separate wall, so a one-piece floor has
+          # no base under it.
+          floor-base:
+            require: ['shape|base|square']
+            deny: ['build|s2w', 'shape|wall']
       - key: with-s2w-base
         title: Floor plus a base
         blurb: >
@@ -787,44 +813,44 @@ refinements:
     prompt: The floor
     when: {selected: {floor-print: [single-piece]}}
     default:
-      - when: {selected: {method: [s2w]}}
+      - when: {selected: {method: [s2w, separate-wall]}}
         value: 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported'
       - when:
           selected:
-            method: [s2w]
+            method: [s2w, separate-wall]
             wall-clips: *magnet_answers
         value: 'connection|magnetic,connection|magnetic|snap,connection|openlock'
       - when:
           selected:
-            method: [s2w]
+            method: [s2w, separate-wall]
             wall-clips: *magnet_answers
         value: 'connection|magnetic,connection|openlock,connection|openlock|unsupported'
       - when:
           selected:
-            method: [s2w]
+            method: [s2w, separate-wall]
             wall-clips: *magnet_answers
         value: 'connection|magnetic,connection|openlock'
       - when:
           selected:
-            method: [s2w]
+            method: [s2w, separate-wall]
             wall-clips: *magnet_answers
         value: 'connection|magnetic,connection|magnetic|snap'
       - when:
           selected:
-            method: [s2w]
+            method: [s2w, separate-wall]
             wall-clips: *magnet_answers
         value: 'connection|magnetic'
       - when:
           selected:
-            method: [s2w]
+            method: [s2w, separate-wall]
             wall-clips: *magnet_answers
         value: 'connection|dragonlock,connection|magnetic,connection|magnetic|snap'
       - when:
           selected:
-            method: [s2w]
+            method: [s2w, separate-wall]
             wall-clips: *magnet_answers
         value: 'connection|dragonlock,connection|magnetic'
-      - when: {selected: {method: [s2w]}}
+      - when: {selected: {method: [s2w, separate-wall]}}
         value: 'connection|openlock,connection|openlock|unsupported'
       - value: 'connection|openlock'
     from_combination: connection
