@@ -13483,6 +13483,134 @@
     },
     {
         "file_metadata": {
+            "file": "necro#wall.D.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-27T18:58:11.928203",
+            "full_name": "tiles/encounters/necromancers_ossuary/separate_wall/wall/openlock+unsupported,magnetic+snap/necro#wall.D.openlock+unsupported,magnetic+snap.stl",
+            "md5": "3ecd4a190e3bc69435c774b2196af584",
+            "size": 19359684,
+            "storage_address": "https://objects.openforge.tools/models/3ecd4a/3ecd4a190e3bc69435c774b2196af584.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/3ecd4a/3ecd4a190e3bc69435c774b2196af584.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|separate wall",
+            "component|wall",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|wall",
+            "size|openlock|D",
+            "size|width|3",
+            "texture|necro"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
             "file": "necro#wall.Q.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-27T16:40:50.574636",
             "full_name": "tiles/encounters/necromancers_ossuary/separate_wall/wall/openlock+unsupported,magnetic+snap/necro#wall.Q.openlock+unsupported,magnetic+snap.stl",
