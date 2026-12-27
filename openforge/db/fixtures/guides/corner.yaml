@@ -211,9 +211,28 @@ steps:
             method: [s2w, separate-wall]
             wall-base-clips: &base_answers
               - 'connection|dragonlock'
+              - 'connection|dragonlock,connection|dual'
+              - 'connection|dragonlock,connection|dual,connection|magnetic,connection|magnetic|flex'
+              - 'connection|dragonlock,connection|dual,connection|magnetic,connection|magnetic|snap'
               - 'connection|dragonlock,connection|magnetic'
+              - 'connection|dragonlock,connection|magnetic,connection|magnetic|flex'
               - 'connection|dragonlock,connection|magnetic,connection|magnetic|snap'
+              - 'connection|dual,connection|magnetic,connection|magnetic|flex'
+              - 'connection|dual,connection|magnetic,connection|magnetic|flex,connection|openlock'
+              - 'connection|dual,connection|magnetic,connection|magnetic|flex,connection|openlock,connection|openlock|topless'
+              - 'connection|dual,connection|magnetic,connection|magnetic|flex,connection|openlock,connection|openlock|unsupported'
+              - 'connection|dual,connection|magnetic,connection|magnetic|snap'
+              - 'connection|dual,connection|magnetic,connection|magnetic|snap,connection|openlock'
+              - 'connection|dual,connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|topless'
+              - 'connection|dual,connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported'
+              - 'connection|dual,connection|openlock'
+              - 'connection|dual,connection|openlock,connection|openlock|topless'
+              - 'connection|dual,connection|openlock,connection|openlock|unsupported'
               - 'connection|magnetic'
+              - 'connection|magnetic,connection|magnetic|flex'
+              - 'connection|magnetic,connection|magnetic|flex,connection|openlock'
+              - 'connection|magnetic,connection|magnetic|flex,connection|openlock,connection|openlock|topless'
+              - 'connection|magnetic,connection|magnetic|flex,connection|openlock,connection|openlock|unsupported'
               - 'connection|magnetic,connection|magnetic|snap'
               - 'connection|magnetic,connection|magnetic|snap,connection|openlock'
               - 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|topless'
@@ -276,27 +295,7 @@ steps:
       - when:
           selected:
             method: [separate-wall]
-            # The flex answers as well: square bases come in flex.
-            base-clips:
-              - 'connection|dragonlock'
-              - 'connection|dragonlock,connection|magnetic'
-              - 'connection|dragonlock,connection|magnetic,connection|magnetic|flex'
-              - 'connection|dragonlock,connection|magnetic,connection|magnetic|snap'
-              - 'connection|magnetic'
-              - 'connection|magnetic,connection|magnetic|flex'
-              - 'connection|magnetic,connection|magnetic|flex,connection|openlock'
-              - 'connection|magnetic,connection|magnetic|flex,connection|openlock,connection|openlock|topless'
-              - 'connection|magnetic,connection|magnetic|flex,connection|openlock,connection|openlock|unsupported'
-              - 'connection|magnetic,connection|magnetic|snap'
-              - 'connection|magnetic,connection|magnetic|snap,connection|openlock'
-              - 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|topless'
-              - 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported'
-              - 'connection|magnetic,connection|openlock'
-              - 'connection|magnetic,connection|openlock,connection|openlock|topless'
-              - 'connection|magnetic,connection|openlock,connection|openlock|unsupported'
-              - 'connection|openlock'
-              - 'connection|openlock,connection|openlock|topless'
-              - 'connection|openlock,connection|openlock|unsupported'
+            base-clips: *base_answers
         value: with-base
       - when: {selected: {method: [s2w, separate-wall]}}
         value: single-piece
