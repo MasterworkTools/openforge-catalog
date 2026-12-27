@@ -56082,6 +56082,135 @@
     },
     {
         "file_metadata": {
+            "file": "cut-stone#arrow_slit.D.openlock+unsupported,magnetic+snap.stl",
+            "file_modified_at": "2026-12-27T19:19:38.513331",
+            "full_name": "tiles/cut-stone/separate_wall/primary_walls/arrow_slit/openlock+unsupported,magnetic+snap/cut-stone#arrow_slit.D.openlock+unsupported,magnetic+snap.stl",
+            "md5": "236b41134ef4c530ed1c7d4fbfd50be9",
+            "size": 15205484,
+            "storage_address": "https://objects.openforge.tools/models/236b41/236b41134ef4c530ed1c7d4fbfd50be9.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/236b41/236b41134ef4c530ed1c7d4fbfd50be9.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|separate wall",
+            "component|arrow_slit",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "shape|square",
+            "shape|wall",
+            "size|openlock|D",
+            "size|width|3",
+            "texture|cut-stone"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
             "file": "cut-stone#arrow_slit.Q.openlock+unsupported,magnetic+snap.stl",
             "file_modified_at": "2026-12-25T22:22:53.482182",
             "full_name": "tiles/cut-stone/separate_wall/primary_walls/arrow_slit/openlock+unsupported,magnetic+snap/cut-stone#arrow_slit.Q.openlock+unsupported,magnetic+snap.stl",
@@ -56467,6 +56596,137 @@
             "shape|wall",
             "size|openlock|BA",
             "size|width|1.5",
+            "texture|cut-stone"
+        ],
+        "type": "model"
+    },
+    {
+        "file_metadata": {
+            "file": "cut-stone#arrow_slit.D.openlock+unsupported,magnetic+snap,side.stl",
+            "file_modified_at": "2026-12-27T19:19:38.365510",
+            "full_name": "tiles/cut-stone/separate_wall/primary_walls/arrow_slit/openlock+unsupported,magnetic+snap/side/cut-stone#arrow_slit.D.openlock+unsupported,magnetic+snap,side.stl",
+            "md5": "c95e29ead166dea100dd80dd1a7c4087",
+            "size": 15044684,
+            "storage_address": "https://objects.openforge.tools/models/c95e29/c95e29ead166dea100dd80dd1a7c4087.stl"
+        },
+        "images": [
+            {
+                "image_name": "thumbnail",
+                "image_url": "https://objects.openforge.tools/sprites/c95e29/c95e29ead166dea100dd80dd1a7c4087.png",
+                "sprite_metadata": {
+                    "angles": [
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 0,
+                            "name": "front"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 1,
+                            "name": "front-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 2,
+                            "name": "right"
+                        },
+                        {
+                            "camera_pos": [
+                                2,
+                                3,
+                                3
+                            ],
+                            "index": 3,
+                            "name": "back-right"
+                        },
+                        {
+                            "camera_pos": [
+                                0,
+                                2,
+                                4
+                            ],
+                            "index": 4,
+                            "name": "back"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                2,
+                                3
+                            ],
+                            "index": 5,
+                            "name": "back-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -4,
+                                0,
+                                2
+                            ],
+                            "index": 6,
+                            "name": "left"
+                        },
+                        {
+                            "camera_pos": [
+                                -3,
+                                -3,
+                                2
+                            ],
+                            "index": 7,
+                            "name": "front-left"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                0,
+                                5
+                            ],
+                            "index": 8,
+                            "name": "top"
+                        },
+                        {
+                            "camera_pos": [
+                                -2,
+                                -3,
+                                0
+                            ],
+                            "index": 9,
+                            "name": "bottom"
+                        }
+                    ],
+                    "default_angle": 0,
+                    "grid_cols": 5,
+                    "grid_rows": 2,
+                    "tile_size": 512
+                }
+            }
+        ],
+        "metadata": false,
+        "tags": [
+            "build|separate wall",
+            "component|arrow_slit",
+            "connection|magnetic",
+            "connection|magnetic|snap",
+            "connection|openlock",
+            "connection|openlock|unsupported",
+            "connection|side",
+            "connection|side|openlock",
+            "shape|square",
+            "shape|wall",
+            "size|openlock|D",
+            "size|width|3",
             "texture|cut-stone"
         ],
         "type": "model"
