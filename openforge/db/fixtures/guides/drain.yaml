@@ -145,7 +145,7 @@ steps:
     default:
       - when:
           selected:
-            method: [s2w]
+            method: [s2w, separate-wall]
             wall-base-clips: &base_answers
               - 'connection|dragonlock'
               - 'connection|dragonlock,connection|magnetic'
@@ -162,7 +162,7 @@ steps:
               - 'connection|openlock,connection|openlock|topless'
               - 'connection|openlock,connection|openlock|unsupported'
         value: with-base
-      - when: {selected: {method: [s2w]}}
+      - when: {selected: {method: [s2w, separate-wall]}}
         value: single-piece
       - value: with-base
     when: {selected: {method: [s2w, separate-wall]}}
@@ -547,11 +547,11 @@ refinements:
     prompt: The wall
     when: {selected: {wall-print: [single-piece]}}
     default:
-      - when: {selected: {method: [s2w]}}
+      - when: {selected: {method: [s2w, separate-wall]}}
         value: 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported'
       - when:
           selected:
-            method: [s2w]
+            method: [s2w, separate-wall]
             floor-clips: &magnet_answers
               - 'connection|dragonlock,connection|magnetic'
               - 'connection|dragonlock,connection|magnetic,connection|magnetic|snap'
@@ -564,35 +564,35 @@ refinements:
         value: 'connection|magnetic,connection|magnetic|snap,connection|openlock'
       - when:
           selected:
-            method: [s2w]
+            method: [s2w, separate-wall]
             floor-clips: *magnet_answers
         value: 'connection|magnetic,connection|openlock,connection|openlock|unsupported'
       - when:
           selected:
-            method: [s2w]
+            method: [s2w, separate-wall]
             floor-clips: *magnet_answers
         value: 'connection|magnetic,connection|openlock'
       - when:
           selected:
-            method: [s2w]
+            method: [s2w, separate-wall]
             floor-clips: *magnet_answers
         value: 'connection|magnetic,connection|magnetic|snap'
       - when:
           selected:
-            method: [s2w]
+            method: [s2w, separate-wall]
             floor-clips: *magnet_answers
         value: 'connection|magnetic'
       - when:
           selected:
-            method: [s2w]
+            method: [s2w, separate-wall]
             floor-clips: *magnet_answers
         value: 'connection|dragonlock,connection|magnetic,connection|magnetic|snap'
       - when:
           selected:
-            method: [s2w]
+            method: [s2w, separate-wall]
             floor-clips: *magnet_answers
         value: 'connection|dragonlock,connection|magnetic'
-      - when: {selected: {method: [s2w]}}
+      - when: {selected: {method: [s2w, separate-wall]}}
         value: 'connection|openlock,connection|openlock|unsupported'
       - value: 'connection|openlock'
     from_combination: connection
