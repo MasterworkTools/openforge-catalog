@@ -29,6 +29,24 @@ interface DeprecatedBlueprint {
   updated_at: string;
 }
 
+const DEPRECATED_PAGE_SIZE = 250;
+
+export async function fetchAllDeprecatedBlueprints(): Promise<DeprecatedBlueprint[]> {
+  const all: DeprecatedBlueprint[] = [];
+  for (let offset = 0; ; offset += DEPRECATED_PAGE_SIZE) {
+    const response = await fetch(
+      `/api/blueprints/deprecated?limit=${DEPRECATED_PAGE_SIZE}&offset=${offset}`
+    );
+    if (response.status === 404) return all;
+    if (!response.ok) {
+      throw new Error('Failed to fetch deprecated blueprints');
+    }
+    const page: DeprecatedBlueprint[] = await response.json();
+    all.push(...page);
+    if (page.length !== DEPRECATED_PAGE_SIZE) return all;
+  }
+}
+
 const DeprecatedObjectsManager: React.FC = () => {
   const { state: adminState } = useAdminContext();
   const { toasts, showToast, removeToast } = useToast();
@@ -48,12 +66,7 @@ const DeprecatedObjectsManager: React.FC = () => {
 
   const loadDeprecatedBlueprints = async () => {
     try {
-      const response = await fetch('/api/blueprints/deprecated');
-      if (!response.ok) {
-        throw new Error('Failed to fetch deprecated blueprints');
-      }
-      const data = await response.json();
-      setDeprecatedBlueprints(data);
+      setDeprecatedBlueprints(await fetchAllDeprecatedBlueprints());
     } catch (err) {
       setError('Failed to load deprecated blueprints');
       console.error('Deprecated blueprints loading error:', err);

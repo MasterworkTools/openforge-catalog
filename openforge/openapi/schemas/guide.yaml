@@ -75,6 +75,33 @@ properties:
     description: How someone diverges from the recommendation afterwards.
     items:
       $ref: "#/$defs/refinement"
+  incompatible:
+    type: array
+    description: >
+      Pieces that clip together and cannot mix two systems. An answer
+      that reaches one group of roles and carries one tag denies the
+      other tag to every role in the other group, and the other way
+      round: DragonLock on the floor rules out an OpenLOCK wall.
+    items:
+      type: object
+      required: [between, tags]
+      additionalProperties: false
+      properties:
+        between:
+          type: array
+          minItems: 2
+          maxItems: 2
+          items:
+            type: array
+            minItems: 1
+            items:
+              $ref: "#/$defs/url_key"
+        tags:
+          allOf:
+            - $ref: "#/$defs/tag_list"
+            - minItems: 2
+              maxItems: 2
+              uniqueItems: true
 
 $defs:
   url_key:

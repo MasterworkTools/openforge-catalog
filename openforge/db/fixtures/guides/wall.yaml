@@ -130,6 +130,8 @@ steps:
           # shape|base, s2w, wall and square, all four.
           floor-base:
             require: ['shape|base|s2w', 'shape|base|wall', 'shape|base|square']
+            # Wall-lock bases are retired.
+            deny: ['shape|base|wall_locks']
 
   # Both print steps do the same thing from opposite ends: the
   # "with a base" option puts a base role in play, and the single-piece
@@ -619,7 +621,7 @@ refinements:
       - {tag: 'texture|cut-stone', title: 'Cut stone', blurb: 'Fine masonry with tight joints. 49 walls.'}
       - {tag: 'texture|stone_brick', title: 'Stone brick', blurb: 'A building facade: brick below, timber above. 40 walls, no matching floor.'}
       - {tag: 'texture|aztlan', title: 'Aztlan', blurb: 'Carved stepped stone. 38 walls.'}
-      - {tag: 'texture|necro', title: 'Necro', blurb: 'Bone and black stone. 25 walls, no matching floor.'}
+      - {tag: 'texture|necro', title: 'Necro', blurb: 'Bone and black stone. 25 walls.'}
       - {tag: 'texture|nova_trail', title: 'Nova Trail'}
     # The base that goes under a texture is not always a base of that
     # name. A towne building stands on a wood base: the catalog has 441
@@ -673,10 +675,10 @@ refinements:
     # who wants a dungeon stone floor under a towne wall can still say
     # so.
     #
-    # Three wall textures have no floor of their own name and borrow
-    # one. A wooden-framed building wants a wooden floor, so stone brick
-    # takes towne's planking; mortar and stone and the ossuary take the
-    # blockwork that reads closest to them.
+    # Two wall textures have no floor of their own name and borrow one.
+    # A wooden-framed building wants a wooden floor, so stone brick
+    # takes towne's planking; mortar and stone takes the blockwork that
+    # reads closest to it.
     default:
       - when: {selected: {texture: ['texture|cut-stone']}}
         value: 'texture|cut-stone'
@@ -688,7 +690,9 @@ refinements:
         value: 'texture|nova_trail'
       - when: {selected: {texture: ['texture|towne', 'texture|stone_brick']}}
         value: 'texture|towne'
-      - when: {selected: {texture: ['texture|mortar_and_stone', 'texture|necro']}}
+      - when: {selected: {texture: ['texture|necro']}}
+        value: 'texture|necro'
+      - when: {selected: {texture: ['texture|mortar_and_stone']}}
         value: 'texture|dungeon_stone'
       - {value: 'texture|dungeon_stone'}
     when: {selected: {method: [s2w, wall-on-tile, separate-wall]}}
@@ -886,31 +890,6 @@ refinements:
       'connection|dragonlock': DragonLock
       'connection|magnetic': Magnets
     exclude: ['connection|side', 'connection|openforge']
-
-  # Only s2w has a floor base the wall stands on.
-  - key: wall-locks
-    role: floor-base
-    group: How do the pieces clip together?
-    prompt: How does the wall attach to the floor?
-    on_title: Clips (wall locks)
-    off_title: Magnets
-    blurb: >
-      Wall-lock floors have OpenLOCK clip slots along the edge the wall
-      stands on, so the wall clips on with the same clips as the rest of
-      your build. Choose them when your walls use clips only. If your
-      walls use magnets, choose the magnetic floor; with magnets a 1.5"
-      corner needs a normal and a mirrored piece, with clips it needs
-      one.
-    when: {selected: {method: [s2w]}}
-    # DragonLock walls cannot use the OpenLOCK slots.
-    default:
-      - when: {selected: {wall-base-clips: ['connection|openlock', 'connection|openlock,connection|openlock|topless', 'connection|openlock,connection|openlock|unsupported']}}
-        value: 'on'
-      - when: {selected: {wall-clips: ['connection|openlock', 'connection|openlock,connection|openlock|topless', 'connection|openlock,connection|openlock|unsupported']}}
-        value: 'on'
-      - value: 'off'
-    on_tags: {require: ['shape|base|wall_locks']}
-    off_tags: {deny: ['shape|base|wall_locks']}
 
   # Pegs on top of the wall, so another storey can stand on it. A
   # different question from the side clips, which join wall to wall

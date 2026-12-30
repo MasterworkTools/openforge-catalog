@@ -214,15 +214,20 @@ def resolve(
         if facets is not None
         else {}
     )
+    refused = _refused_answers(document, refinements, selections, in_play, derived)
+    offerable = {
+        key: [c for c in choices if c["tag"] not in refused.get(key, {})]
+        for key, choices in derived.items()
+    }
     # A derived question offers what the build in hand can carry, and
     # the document's default is written for the catalog, so the two
     # part company where the build is narrower. Applying a default the
     # question does not offer empties the roles it decides, against an
     # answer nobody was shown. The parts are recomputed because they
     # were built from the answer being replaced.
-    fallbacks = _fallbacks(document, assumed)
+    fallbacks = _fallbacks(document, selections, assumed)
     instead = {
-        **_unofferable(assumed, selections, derived, fallbacks),
+        **_unofferable(assumed, selections, offerable, fallbacks),
         **_emptying_toggle_defaults(
             refinements,
             assumed,
@@ -270,7 +275,9 @@ def resolve(
     # answer is left alone — that is the map above — but a page that
     # marks nothing as recommended because the marked answer is not on
     # the list is the same bug wearing a different hat.
-    marked = _unofferable(recommended, {}, derived, _fallbacks(document, assumed))
+    marked = _unofferable(
+        recommended, {}, offerable, _fallbacks(document, selections, assumed)
+    )
     if marked:
         recommended = {**recommended, **marked}
 
@@ -311,6 +318,10 @@ def resolve(
         if exists is not None
         else ({}, {})
     )
+    # The sweep never reaches a derived question, so nothing is replaced.
+    for key, reasons in refused.items():
+        dead[key] = list(reasons)
+        because.update({f"{key}:{value}": why for value, why in reasons.items()})
     answered_with = _answered_with(dead, because, recommended)
     return {
         "steps": [
@@ -358,27 +369,41 @@ def _closest_offered(wanted: str, choices: list) -> str | None:
     return max(tags, key=lambda tag: len(asked & set(tag.split(","))))
 
 
-def _fallbacks(document: dict, assumed: dict) -> dict:
+def _fallbacks(document: dict, selections: dict, assumed: dict) -> dict:
     """Each reached clause-list default's values whose `when` holds.
 
-    Walked like `_with_defaults`, so a clause reads only the answers its
-    branch reached and an answer to an unreached question holds nothing.
+    Walked like `_with_defaults`, reading what `_readable` allows.
     """
     fallbacks: dict = {}
     answered: dict = {}
+    walked: set = set()
     for question in [*document["steps"], *document.get("refinements", [])]:
+        key = question["key"]
+        walked.add(key)
         if not _when_holds(question.get("when"), answered):
             continue
-        key = question["key"]
         if isinstance(question.get("default"), list):
+            readable = _readable(selections, answered, walked)
             fallbacks[key] = [
                 clause["value"]
                 for clause in question["default"]
-                if _when_holds(clause.get("when"), answered)
+                if _when_holds(clause.get("when"), readable)
             ]
         if key in assumed:
             answered[key] = assumed[key]
     return fallbacks
+
+
+def _readable(selections: dict, answered: dict, walked: set) -> dict:
+    """What a recommendation may read: the branch's answers so far, and
+    what the person sent for a question not walked yet.
+
+    Never a sent answer to an earlier question the branch skipped: a
+    stale one left in the URL would steer a default on a branch it is
+    not part of.
+    """
+    later = {k: v for k, v in selections.items() if k not in walked}
+    return {**later, **answered}
 
 
 def _unofferable(
@@ -903,7 +928,14 @@ def _first_empty_role(
         if name in held:
             continue
         role = document["roles"][name]
-        predicate = _compose(role["query"], chosen, refinements, selections, name)
+        predicate = _compose(
+            role["query"],
+            chosen,
+            refinements,
+            selections,
+            name,
+            incompatible=document.get("incompatible", []),
+        )
         key = _predicate_key(predicate)
         if baseline.get(name) == key:
             continue
@@ -987,6 +1019,9 @@ def _derive_choices(
                 refinements,
                 selections,
                 name,
+                # Kept on offer so the sweep can show it unavailable,
+                # with the other piece's answer as the reason.
+                incompatible=[],
                 without=refinement["key"],
             )
             # The size a base copies from the piece it sits under is
@@ -1087,12 +1122,10 @@ def _with_defaults(document: dict, selections: dict) -> tuple[dict, dict]:
     """The person's answers, with each question's recommendation for
     the rest — and the recommendations themselves.
 
-    Walked in document order because both depend on the answers so
-    far: defaulting the method to s2w is what makes the wall-print
-    question reachable, and only then does its own default apply. A
-    question the branch does not reach contributes nothing, and a
-    recommendation that reads an earlier answer reads the assumed one,
-    so the chain follows the build actually on screen.
+    Walked in document order: defaulting the method to s2w is what
+    makes the wall-print question reachable, and only then does its own
+    default apply. A recommendation that reads an earlier answer reads
+    the assumed one, so the chain follows the build actually on screen.
 
     Refinements join the answers as they are walked, which steps do
     not need but they do: the floor to recommend depends on the wall
@@ -1102,15 +1135,21 @@ def _with_defaults(document: dict, selections: dict) -> tuple[dict, dict]:
     equal the recommendation — the difference is invisible in the
     parts and very visible in the wizard, where answering is what
     opens the next question.
+
+    A recommendation can also read what the person sent for a later
+    question, so a link that names an answer the recommended one cannot
+    be had with keeps its build. See `_readable`.
     """
     assumed = dict(selections)
     answered: dict = {}
     recommended: dict = {}
+    walked: set = set()
     for question in [*document["steps"], *document.get("refinements", [])]:
+        key = question["key"]
+        walked.add(key)
         if not _when_holds(question.get("when"), answered):
             continue
-        key = question["key"]
-        value = _recommendation(question, answered)
+        value = _recommendation(question, _readable(selections, answered, walked))
         if value is not None:
             recommended[key] = value
             assumed.setdefault(key, value)
@@ -1120,7 +1159,7 @@ def _with_defaults(document: dict, selections: dict) -> tuple[dict, dict]:
 
 
 def _recommendation(question: dict, answered: dict):
-    """What to recommend for this question, given the answers so far.
+    """What to recommend for this question, given what it may read.
 
     A plain value recommends the same thing whatever else was chosen.
     A list of clauses recommends by branch, the first whose `when`
@@ -1455,7 +1494,14 @@ def _parts(
         name = order[position]
         position += 1
         role = roles[name]
-        predicate = _compose(role["query"], chosen, refinements, selections, name)
+        predicate = _compose(
+            role["query"],
+            chosen,
+            refinements,
+            selections,
+            name,
+            incompatible=document.get("incompatible", []),
+        )
         inherited = _matched(role, parts)
         if inherited is not None:
             predicate = _union([predicate, inherited])
@@ -1868,6 +1914,8 @@ def _compose(
     refinements: list[dict],
     selections: dict,
     role_name: str,
+    *,
+    incompatible: list[dict],
     without: str | None = None,
 ) -> dict:
     """Everything asked of one role, optionally minus one refinement.
@@ -1880,22 +1928,121 @@ def _compose(
     predicates = [query]
     for option in chosen:
         predicates += _option_predicates(option, role_name)
-    answered = [
+    answered_anywhere = [
         refinement
         for refinement in refinements
-        if refinement["key"] in selections
-        and refinement["key"] != without
-        and _reaches(refinement, role_name)
+        if refinement["key"] in selections and refinement["key"] != without
     ]
+    answered = [r for r in answered_anywhere if _reaches(r, role_name)]
     predicates += [
         _refinement_predicate(refinement, selections[refinement["key"]], role_name)
         for refinement in answered
     ]
+    predicates.append(
+        _incompatible_predicate(incompatible, answered_anywhere, selections, role_name)
+    )
     composed = _union(predicates)
     for refinement in answered:
         if refinement.get("from_combination"):
             composed = _exact(composed, refinement, selections[refinement["key"]])
     return composed
+
+
+def _incompatible_predicate(
+    rules: list[dict], answered: list[dict], selections: dict, role_name: str
+) -> dict:
+    """The tags this role may not carry because of the other piece's answer."""
+    refusals = _refusals(rules, answered, selections, role_name)
+    return {"deny": [refusal["refused"] for refusal in refusals]}
+
+
+def _refusals(
+    rules: list[dict], answered: list[dict], selections: dict, role_name: str
+) -> list[dict]:
+    """Each tag the other piece's answer refuses this role, and why.
+
+    Each rule pairs two groups of roles and two tags: an answer reaching
+    one group that carries one tag refuses the other tag to every role in
+    the other group. An answer that also reaches this role is this
+    role's own, and is left alone.
+    """
+    found = []
+    for rule in rules:
+        mine, theirs = _sides(rule["between"], role_name)
+        if mine is None:
+            continue
+        for wanted, refused in (rule["tags"], rule["tags"][::-1]):
+            found += [
+                {"refused": refused, "wanted": wanted, "by": r, "other": other}
+                for r, other in _their_answers(answered, role_name, theirs)
+                if wanted in selections[r["key"]].split(",")
+            ]
+    return found
+
+
+def _their_answers(answered: list[dict], role_name: str, theirs: list):
+    """Each answer for the other group and not this role, with the role
+    of the other group it reaches first."""
+    for r in answered:
+        other = next((o for o in theirs if _reaches(r, o)), None)
+        if other is not None and not _reaches(r, role_name):
+            yield r, other
+
+
+def _refused_answers(
+    document: dict, refinements: list, sent: dict, in_play: list, derived: dict
+) -> dict:
+    """The derived answers another piece's sent answer rules out, and why.
+
+    Choices are derived without the rule so that these stay on the page,
+    shown unavailable with the answer to blame. A combination is exact,
+    so an answer carrying a refused tag leaves its part with nothing.
+    """
+    rules = document.get("incompatible", [])
+    answered = [r for r in refinements if r["key"] in sent]
+    refused: dict = {}
+    for refinement, role_name in _reaching(refinements, in_play):
+        choices = derived.get(refinement["key"], [])
+        for refusal in _refusals(rules, answered, sent, role_name):
+            reason = _refusal_reason(document, role_name, refusal)
+            for tag in _carrying(choices, refusal):
+                refused.setdefault(refinement["key"], {}).setdefault(tag, reason)
+    return refused
+
+
+def _reaching(refinements: list, in_play: list):
+    """Each refinement with each role in play that it reaches."""
+    return [(r, n) for r in refinements for n in in_play if _reaches(r, n)]
+
+
+def _carrying(choices: list[dict], refusal: dict) -> list[str]:
+    """The choices that carry the refused tag."""
+    return [c["tag"] for c in choices if refusal["refused"] in c["tag"].split(",")]
+
+
+def _refusal_reason(document: dict, role_name: str, refusal: dict) -> dict:
+    """What `because` says about an answer the rule refuses."""
+    by, wanted = refusal["by"], refusal["wanted"]
+    namespace = by.get("from_combination") or by.get("from_namespace")
+    return {
+        "part": document["roles"][role_name]["title"],
+        "question": by["key"],
+        "prompt": by.get("prompt", by["key"]),
+        "conflict": {
+            "with": _combination_title([wanted], namespace, by.get("titles", {})),
+            "part": document["roles"][refusal["other"]]["title"],
+        },
+    }
+
+
+def _sides(between: list[list[str]], role_name: str):
+    """This role's group and the other one, or `(None, None)`."""
+    first, second = between
+    if role_name in first:
+        return first, second
+    if role_name in second:
+        return second, first
+    return None, None
 
 
 def _exact(predicate: dict, refinement: dict, value: str) -> dict:
