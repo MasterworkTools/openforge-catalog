@@ -182,12 +182,12 @@ steps:
       # No one-piece mortar and stone wall yet.
       - when:
           selected:
-            method: [s2w, separate-wall]
+            method: [s2w]
             texture: ['texture|mortar_and_stone']
         value: with-base
       - when:
           selected:
-            method: [s2w, separate-wall]
+            method: [s2w]
             wall-base-clips: &base_answers
               - 'connection|dragonlock'
               - 'connection|dragonlock,connection|magnetic'
@@ -204,7 +204,7 @@ steps:
               - 'connection|openlock,connection|openlock|topless'
               - 'connection|openlock,connection|openlock|unsupported'
         value: with-base
-      - when: {selected: {method: [s2w, separate-wall]}}
+      - when: {selected: {method: [s2w]}}
         value: single-piece
       - value: with-base
     # Not wall-on-tile: there the wall is part of the tile, so there is
@@ -963,11 +963,11 @@ refinements:
     prompt: The wall
     when: {selected: {wall-print: [single-piece]}}
     default:
-      - when: {selected: {method: [s2w, separate-wall]}}
+      - when: {selected: {method: [s2w]}}
         value: 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported'
       - when:
           selected:
-            method: [s2w, separate-wall]
+            method: [s2w]
             floor-clips: &magnet_answers
               - 'connection|dragonlock,connection|magnetic'
               - 'connection|dragonlock,connection|magnetic,connection|magnetic|snap'
@@ -980,35 +980,35 @@ refinements:
         value: 'connection|magnetic,connection|magnetic|snap,connection|openlock'
       - when:
           selected:
-            method: [s2w, separate-wall]
+            method: [s2w]
             floor-clips: *magnet_answers
         value: 'connection|magnetic,connection|openlock,connection|openlock|unsupported'
       - when:
           selected:
-            method: [s2w, separate-wall]
+            method: [s2w]
             floor-clips: *magnet_answers
         value: 'connection|magnetic,connection|openlock'
       - when:
           selected:
-            method: [s2w, separate-wall]
+            method: [s2w]
             floor-clips: *magnet_answers
         value: 'connection|magnetic,connection|magnetic|snap'
       - when:
           selected:
-            method: [s2w, separate-wall]
+            method: [s2w]
             floor-clips: *magnet_answers
         value: 'connection|magnetic'
       - when:
           selected:
-            method: [s2w, separate-wall]
+            method: [s2w]
             floor-clips: *magnet_answers
         value: 'connection|dragonlock,connection|magnetic,connection|magnetic|snap'
       - when:
           selected:
-            method: [s2w, separate-wall]
+            method: [s2w]
             floor-clips: *magnet_answers
         value: 'connection|dragonlock,connection|magnetic'
-      - when: {selected: {method: [s2w, separate-wall]}}
+      - when: {selected: {method: [s2w]}}
         value: 'connection|openlock,connection|openlock|unsupported'
       - value: 'connection|openlock'
     from_combination: connection
