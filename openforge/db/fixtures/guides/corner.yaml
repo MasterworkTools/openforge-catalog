@@ -125,6 +125,11 @@ steps:
             deny: ['shape|corner']
           pillar:
             deny: ['build|s2w']
+          # The s2w corner base, which is the corner-shaped one. It does
+          # not carry a wall base, so the walls keep their own.
+          floor-base:
+            require: ['shape|base|corner', 'shape|base|s2w']
+            deny: ['shape|wall', 'shape|base|wall', 'shape|base|wall_locks']
 
   # Asked before the wings and the pillar are chosen, because they all
   # clip to each other and a corner whose three pieces disagree does not
@@ -207,30 +212,7 @@ steps:
   # in, exactly as in the wall guide.
   - key: wall-print
     prompt: How should the walls print?
-    # A link that names a base keeps it.
-    default:
-      - when:
-          selected:
-            method: [s2w]
-            wall-base-clips: &base_answers
-              - 'connection|dragonlock'
-              - 'connection|dragonlock,connection|magnetic'
-              - 'connection|dragonlock,connection|magnetic,connection|magnetic|snap'
-              - 'connection|magnetic'
-              - 'connection|magnetic,connection|magnetic|snap'
-              - 'connection|magnetic,connection|magnetic|snap,connection|openlock'
-              - 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|topless'
-              - 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported'
-              - 'connection|magnetic,connection|openlock'
-              - 'connection|magnetic,connection|openlock,connection|openlock|topless'
-              - 'connection|magnetic,connection|openlock,connection|openlock|unsupported'
-              - 'connection|openlock'
-              - 'connection|openlock,connection|openlock|topless'
-              - 'connection|openlock,connection|openlock|unsupported'
-        value: with-base
-      - when: {selected: {method: [s2w]}}
-        value: single-piece
-      - value: with-base
+    default: with-base
     when:
       selected:
         method: [separate-wall, s2w]
@@ -269,20 +251,10 @@ steps:
 
   - key: floor-print
     prompt: How should the floor print?
-    # A link that names a base keeps it.
-    default:
-      - when:
-          selected:
-            method: [s2w]
-            base-clips: *base_answers
-        value: with-s2w-base
-      - when: {selected: {method: [s2w]}}
-        value: single-piece
-      - value: with-base
+    default: with-base
     options:
       - key: with-base
         title: Floor plus a base
-        when: {selected: {method: [separate-wall, wall-on-tile]}}
         blurb: >
           The tile prints bare and sits in a base. The usual openforge
           arrangement, and the only one for wall on tile, where the base
@@ -290,35 +262,21 @@ steps:
         roles:
           floor: {require: ['connection|openforge']}
           floor-base: null
-      - key: with-s2w-base
-        title: Floor plus a base
-        blurb: >
-          The tile prints bare and sits in an s2w base, which carries
-          the connectors.
-        when: {selected: {method: [s2w]}}
-        roles:
-          floor: {require: ['connection|openforge']}
-          # The corner-shaped s2w base. It does not carry a wall base,
-          # so the walls keep their own.
-          floor-base:
-            require: ['shape|base|corner', 'shape|base|s2w']
-            deny: ['shape|wall', 'shape|base|wall', 'shape|base|wall_locks']
       - key: single-piece
         title: One piece, base included
         blurb: >
           The tile is printed with its base already part of it.
-        # Not wall on tile, which glues its wings and pillar to the
-        # floor's base.
-        when: {selected: {method: [separate-wall, s2w]}}
+        # Separate wall only. Wall on tile glues its wings and pillar to
+        # the floor's base, so there has to be one; and every s2w corner
+        # floor carries the openforge socket, which is the thing this
+        # option denies, so offering it there is offering nothing.
+        when:
+          selected:
+            method: [separate-wall]
         roles:
           floor:
             deny: ['connection|openforge']
-            allow:
-              - 'connection|openlock'
-              - 'connection|openlock|unsupported'
-              - 'connection|dragonlock'
-              - 'connection|magnetic'
-              - 'connection|magnetic|snap'
+            allow: ['connection|openlock']
 
   - key: height
     prompt: How tall are the walls?
@@ -476,9 +434,9 @@ roles:
     title: Base for the floor
     position: 5
     query:
-      # Which child of shape|base is wanted is the options' business:
-      # wall on tile and separate wall take the full square, s2w's
-      # floor-plus-base the corner-shaped one.
+      # Which child of shape|base is wanted is the method's business:
+      # wall on tile and separate wall take the full square, s2w takes
+      # the corner-shaped one.
       require: ['shape|base']
       deny_children: ['shape|base']
       allow: ['shape|base|square', 'shape|base|corner', 'shape|base|s2w']
@@ -718,55 +676,7 @@ refinements:
     group: How do the pieces clip together?
     prompt: The walls
     when: {selected: {wall-print: [single-piece]}}
-    default:
-      - when: {selected: {method: [s2w]}}
-        value: 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported'
-      - when:
-          selected:
-            method: [s2w]
-            floor-clips: &magnet_answers
-              - 'connection|dragonlock,connection|magnetic'
-              - 'connection|dragonlock,connection|magnetic,connection|magnetic|snap'
-              - 'connection|magnetic'
-              - 'connection|magnetic,connection|magnetic|snap'
-              - 'connection|magnetic,connection|magnetic|snap,connection|openlock'
-              - 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported'
-              - 'connection|magnetic,connection|openlock'
-              - 'connection|magnetic,connection|openlock,connection|openlock|unsupported'
-        value: 'connection|magnetic,connection|magnetic|snap,connection|openlock'
-      - when:
-          selected:
-            method: [s2w]
-            floor-clips: *magnet_answers
-        value: 'connection|magnetic,connection|openlock,connection|openlock|unsupported'
-      - when:
-          selected:
-            method: [s2w]
-            floor-clips: *magnet_answers
-        value: 'connection|magnetic,connection|openlock'
-      - when:
-          selected:
-            method: [s2w]
-            floor-clips: *magnet_answers
-        value: 'connection|magnetic,connection|magnetic|snap'
-      - when:
-          selected:
-            method: [s2w]
-            floor-clips: *magnet_answers
-        value: 'connection|magnetic'
-      - when:
-          selected:
-            method: [s2w]
-            floor-clips: *magnet_answers
-        value: 'connection|dragonlock,connection|magnetic,connection|magnetic|snap'
-      - when:
-          selected:
-            method: [s2w]
-            floor-clips: *magnet_answers
-        value: 'connection|dragonlock,connection|magnetic'
-      - when: {selected: {method: [s2w]}}
-        value: 'connection|openlock,connection|openlock|unsupported'
-      - value: 'connection|openlock'
+    default: 'connection|openlock'
     from_combination: connection
     titles:
       'connection|openlock': OpenLOCK
@@ -780,47 +690,7 @@ refinements:
     group: How do the pieces clip together?
     prompt: The floor
     when: {selected: {floor-print: [single-piece]}}
-    default:
-      - when: {selected: {method: [s2w]}}
-        value: 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported'
-      - when:
-          selected:
-            method: [s2w]
-            wall-clips: *magnet_answers
-        value: 'connection|magnetic,connection|magnetic|snap,connection|openlock'
-      - when:
-          selected:
-            method: [s2w]
-            wall-clips: *magnet_answers
-        value: 'connection|magnetic,connection|openlock,connection|openlock|unsupported'
-      - when:
-          selected:
-            method: [s2w]
-            wall-clips: *magnet_answers
-        value: 'connection|magnetic,connection|openlock'
-      - when:
-          selected:
-            method: [s2w]
-            wall-clips: *magnet_answers
-        value: 'connection|magnetic,connection|magnetic|snap'
-      - when:
-          selected:
-            method: [s2w]
-            wall-clips: *magnet_answers
-        value: 'connection|magnetic'
-      - when:
-          selected:
-            method: [s2w]
-            wall-clips: *magnet_answers
-        value: 'connection|dragonlock,connection|magnetic,connection|magnetic|snap'
-      - when:
-          selected:
-            method: [s2w]
-            wall-clips: *magnet_answers
-        value: 'connection|dragonlock,connection|magnetic'
-      - when: {selected: {method: [s2w]}}
-        value: 'connection|openlock,connection|openlock|unsupported'
-      - value: 'connection|openlock'
+    default: 'connection|openlock'
     from_combination: connection
     titles:
       'connection|openlock': OpenLOCK
