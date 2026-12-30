@@ -201,32 +201,7 @@ steps:
             method: [s2w]
             base-clips: *base_answers
         value: with-s2w-base
-      - when:
-          selected:
-            method: [separate-wall]
-            # The flex answers as well: square bases come in flex.
-            base-clips:
-              - 'connection|dragonlock'
-              - 'connection|dragonlock,connection|magnetic'
-              - 'connection|dragonlock,connection|magnetic,connection|magnetic|flex'
-              - 'connection|dragonlock,connection|magnetic,connection|magnetic|snap'
-              - 'connection|magnetic'
-              - 'connection|magnetic,connection|magnetic|flex'
-              - 'connection|magnetic,connection|magnetic|flex,connection|openlock'
-              - 'connection|magnetic,connection|magnetic|flex,connection|openlock,connection|openlock|topless'
-              - 'connection|magnetic,connection|magnetic|flex,connection|openlock,connection|openlock|unsupported'
-              - 'connection|magnetic,connection|magnetic|snap'
-              - 'connection|magnetic,connection|magnetic|snap,connection|openlock'
-              - 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|topless'
-              - 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported'
-              - 'connection|magnetic,connection|openlock'
-              - 'connection|magnetic,connection|openlock,connection|openlock|topless'
-              - 'connection|magnetic,connection|openlock,connection|openlock|unsupported'
-              - 'connection|openlock'
-              - 'connection|openlock,connection|openlock|topless'
-              - 'connection|openlock,connection|openlock|unsupported'
-        value: with-base
-      - when: {selected: {method: [s2w, separate-wall]}}
+      - when: {selected: {method: [s2w]}}
         value: single-piece
       - value: with-base
     when: {selected: {method: [separate-wall, s2w]}}
@@ -658,44 +633,44 @@ refinements:
     prompt: The floor
     when: {selected: {floor-print: [single-piece]}}
     default:
-      - when: {selected: {method: [s2w, separate-wall]}}
+      - when: {selected: {method: [s2w]}}
         value: 'connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported'
       - when:
           selected:
-            method: [s2w, separate-wall]
+            method: [s2w]
             wall-clips: *magnet_answers
         value: 'connection|magnetic,connection|magnetic|snap,connection|openlock'
       - when:
           selected:
-            method: [s2w, separate-wall]
+            method: [s2w]
             wall-clips: *magnet_answers
         value: 'connection|magnetic,connection|openlock,connection|openlock|unsupported'
       - when:
           selected:
-            method: [s2w, separate-wall]
+            method: [s2w]
             wall-clips: *magnet_answers
         value: 'connection|magnetic,connection|openlock'
       - when:
           selected:
-            method: [s2w, separate-wall]
+            method: [s2w]
             wall-clips: *magnet_answers
         value: 'connection|magnetic,connection|magnetic|snap'
       - when:
           selected:
-            method: [s2w, separate-wall]
+            method: [s2w]
             wall-clips: *magnet_answers
         value: 'connection|magnetic'
       - when:
           selected:
-            method: [s2w, separate-wall]
+            method: [s2w]
             wall-clips: *magnet_answers
         value: 'connection|dragonlock,connection|magnetic,connection|magnetic|snap'
       - when:
           selected:
-            method: [s2w, separate-wall]
+            method: [s2w]
             wall-clips: *magnet_answers
         value: 'connection|dragonlock,connection|magnetic'
-      - when: {selected: {method: [s2w, separate-wall]}}
+      - when: {selected: {method: [s2w]}}
         value: 'connection|openlock,connection|openlock|unsupported'
       - value: 'connection|openlock'
     from_combination: connection
