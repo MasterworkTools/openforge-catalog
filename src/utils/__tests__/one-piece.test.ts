@@ -1,13 +1,16 @@
 import { GuidePart } from '@/services/guide-service';
 import {
   downloadOnePiece,
+  JoinFile,
   joinedName,
   onePieceParts,
   SINGLE_PIECE_BASE,
 } from '../one-piece';
 import { joinStl } from '../stl-join';
+import { joinCorner } from '../stl-join-corner';
 
 jest.mock('../stl-join', () => ({ joinStl: jest.fn() }));
+jest.mock('../stl-join-corner', () => ({ joinCorner: jest.fn() }));
 
 function part(role: string, name: string, tags: string[] = []): GuidePart {
   return {
@@ -42,6 +45,68 @@ const wall = part('wall', 'dungeon_stone#wall,door+arched.A.openforge.stl', [
   BARE,
 ]);
 const door = part('door', 'dungeon_stone#door+arched.A.stl');
+
+const CORNER_TAGS = [BARE, 'connection|side|filament'];
+const leftWing = part(
+  'left-wall',
+  'dungeon_stone#corner+left,wall.2x.openforge,side+filament.stl',
+  CORNER_TAGS
+);
+const rightWing = part(
+  'right-wall',
+  'dungeon_stone#corner+right,wall.2x.openforge,side+filament.stl',
+  CORNER_TAGS
+);
+const pillar = part(
+  'pillar',
+  'dungeon_stone#column+corner.col+L.openforge,side+filament.stl',
+  CORNER_TAGS
+);
+const corner = [leftWing, rightWing, pillar, floor, base];
+
+describe('onePieceParts for a corner', () => {
+  it('finds the five files to join', () => {
+    expect(Object.keys(onePieceParts(corner)!).sort()).toEqual([
+      'floor',
+      'floor-base',
+      'left-wall',
+      'pillar',
+      'right-wall',
+    ]);
+  });
+
+  it.each([leftWing, rightWing, pillar])(
+    'is null when the $role clips on instead of taking filament',
+    (clipped) => {
+      const tags = [BARE, 'connection|side|openlock'];
+      const other = { ...clipped, blueprint: { ...clipped.blueprint!, tags } };
+      expect(
+        onePieceParts(corner.map((p) => (p === clipped ? other : p)))
+      ).toBeNull();
+    }
+  );
+
+  const retagged = (changed: GuidePart, tags: string[]) =>
+    corner.map((p) =>
+      p === changed ? { ...p, blueprint: { ...p.blueprint!, tags } } : p
+    );
+
+  it('is null on an ordinary base', () => {
+    expect(onePieceParts(retagged(base, ['shape|base']))).toBeNull();
+  });
+
+  it.each([floor, leftWing, rightWing, pillar])(
+    'is null when the $role has its own base built in',
+    (own) => {
+      const tags = own.blueprint!.tags!.filter((tag) => tag !== BARE);
+      expect(onePieceParts(retagged(own, tags))).toBeNull();
+    }
+  );
+
+  it('is null when a part is missing', () => {
+    expect(onePieceParts(corner.filter((p) => p !== pillar))).toBeNull();
+  });
+});
 
 describe('onePieceParts', () => {
   it('finds the three files to join when the base is a one-piece base', () => {
@@ -97,13 +162,26 @@ describe('joinedName', () => {
       joinedName(wall.blueprint!.blueprint_name, base.blueprint!.blueprint_name)
     ).toBe('dungeon_stone#wall,door+arched.A.2x2.one_piece.openlock.stl');
   });
+
+  it('leaves the hand out of a corner', () => {
+    expect(
+      joinedName(
+        leftWing.blueprint!.blueprint_name,
+        base.blueprint!.blueprint_name
+      )
+    ).toBe('dungeon_stone#corner,wall.2x.2x2.one_piece.openlock.stl');
+  });
 });
 
 describe('downloadOnePiece', () => {
-  const joined = onePieceParts([wall, floor, base])!;
+  const joined = onePieceParts([wall, floor, base]) as Record<
+    'floor-base' | 'floor' | 'wall',
+    JoinFile
+  >;
   let click: jest.SpyInstance;
 
   beforeEach(() => {
+    jest.clearAllMocks();
     (joinStl as jest.Mock).mockReturnValue(new ArrayBuffer(84));
     global.URL.createObjectURL = jest.fn(() => 'blob:joined');
     global.URL.revokeObjectURL = jest.fn();
@@ -140,6 +218,22 @@ describe('downloadOnePiece', () => {
       'dungeon_stone#wall,door+arched.A.2x2.one_piece.openlock.stl'
     );
     expect(link.href).toBe('blob:joined');
+  });
+
+  it('joins a corner with the corner join', async () => {
+    fetchReturning(200);
+    (joinCorner as jest.Mock).mockReturnValue(new ArrayBuffer(84));
+    await downloadOnePiece(onePieceParts(corner)!);
+    const [parts] = (joinCorner as jest.Mock).mock.calls[0];
+    expect(parts.pillar).toBe(bodies.get('https://objects.example/pillar.stl'));
+    expect(parts['left-wall']).toBe(
+      bodies.get('https://objects.example/left-wall.stl')
+    );
+    expect(joinStl).not.toHaveBeenCalled();
+    const link = click.mock.instances[0] as HTMLAnchorElement;
+    expect(link.download).toBe(
+      'dungeon_stone#corner,wall.2x.2x2.one_piece.openlock.stl'
+    );
   });
 
   it('frees the joined file a minute after saving it', async () => {
