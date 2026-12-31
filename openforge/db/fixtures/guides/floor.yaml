@@ -272,6 +272,11 @@ refinements:
         floor-print:
           - single-piece
     default:
+      # The 1x1 walls start on OpenLOCK, and no 1x1 floor holds both.
+      - when: {selected: {size: [1x1]}}
+        value: connection|openlock
+      - when: {selected: {size: [1x1]}}
+        value: connection|openlock,connection|openlock|unsupported
       - value: connection|magnetic,connection|magnetic|snap,connection|openlock,connection|openlock|unsupported
       - value: connection|magnetic,connection|magnetic|snap
       - value: connection|openlock
