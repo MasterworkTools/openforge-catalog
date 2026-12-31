@@ -20,6 +20,13 @@ const WALL_STRIP = 12.7;
  */
 const FOOT_BAND = 2;
 
+/**
+ * The most a wall's foot may differ from the tile's width, in mm. A
+ * sliver hanging under a wall is measured as its foot, and a wall
+ * placed by one lands off the tile.
+ */
+const FOOT_SLACK = 5;
+
 export type JoinRole = 'floor-base' | 'floor' | 'wall';
 
 /** Triangles as a flat array: nine floats each. */
@@ -110,6 +117,10 @@ export function placement(
   if (role === 'floor') {
     return [-part.footMin[0], -part.footMin[1], top - part.min[2]];
   }
+  const foot = part.footMax[0] - part.footMin[0];
+  if (Math.abs(foot - width) > FOOT_SLACK) {
+    throw new Error(`The wall's foot is ${foot} mm on a ${width} mm tile`);
+  }
   const cx = (part.footMin[0] + part.footMax[0]) / 2;
   const cy = (part.footMin[1] + part.footMax[1]) / 2;
   return [width / 2 - cx, depth - WALL_STRIP / 2 - cy, top - part.min[2]];
@@ -129,7 +140,7 @@ export function joinStl(parts: Record<JoinRole, ArrayBuffer>): ArrayBuffer {
   return writeBinary(moved);
 }
 
-function translate(mesh: Mesh, [dx, dy, dz]: number[]): Mesh {
+export function translate(mesh: Mesh, [dx, dy, dz]: number[]): Mesh {
   const out = new Float32Array(mesh.length);
   for (let i = 0; i < mesh.length; i += 3) {
     out[i] = mesh[i] + dx;
@@ -139,7 +150,7 @@ function translate(mesh: Mesh, [dx, dy, dz]: number[]): Mesh {
   return out;
 }
 
-function writeBinary(meshes: Mesh[]): ArrayBuffer {
+export function writeBinary(meshes: Mesh[]): ArrayBuffer {
   const count = meshes.reduce((n, m) => n + m.length / 9, 0);
   const buffer = new ArrayBuffer(84 + count * 50);
   const view = new DataView(buffer);
