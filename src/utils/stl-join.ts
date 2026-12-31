@@ -129,7 +129,7 @@ export function joinStl(parts: Record<JoinRole, ArrayBuffer>): ArrayBuffer {
   return writeBinary(moved);
 }
 
-function translate(mesh: Mesh, [dx, dy, dz]: number[]): Mesh {
+export function translate(mesh: Mesh, [dx, dy, dz]: number[]): Mesh {
   const out = new Float32Array(mesh.length);
   for (let i = 0; i < mesh.length; i += 3) {
     out[i] = mesh[i] + dx;
@@ -139,7 +139,7 @@ function translate(mesh: Mesh, [dx, dy, dz]: number[]): Mesh {
   return out;
 }
 
-function writeBinary(meshes: Mesh[]): ArrayBuffer {
+export function writeBinary(meshes: Mesh[]): ArrayBuffer {
   const count = meshes.reduce((n, m) => n + m.length / 9, 0);
   const buffer = new ArrayBuffer(84 + count * 50);
   const view = new DataView(buffer);
