@@ -290,3 +290,26 @@ class TestOneInchPiecesConnect:
         assert _connectors(api_client_no_auth, "floor", state) == {
             "floor": {"connection|openlock"}
         }
+
+
+class TestOtherSizesKeepBothSystems:
+    """The one-inch default stays with the one-inch builds."""
+
+    @pytest.mark.parametrize(
+        "state",
+        [
+            {"method": "separate-wall", "size": "2x2"},
+            {"method": "s2w", "size": "1x1"},
+        ],
+        ids=["separate-wall", "s2w-ignores-size"],
+    )
+    @pytest.mark.parametrize("key", ONE_INCH)
+    def test_the_wall_starts_on_both(self, api_client_no_auth, key, state):
+        wall = _connectors(api_client_no_auth, key, state)["wall"]
+        assert wall == {"connection|openlock", "connection|magnetic"}
+
+    def test_the_floor_guide_starts_on_both(self, api_client_no_auth):
+        state = {"size": "2x2", "floor-print": "single-piece"}
+        assert _connectors(api_client_no_auth, "floor", state) == {
+            "floor": {"connection|openlock", "connection|magnetic"}
+        }
