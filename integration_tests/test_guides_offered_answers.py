@@ -14,6 +14,8 @@ and the availability endpoint says what is *refused* there.
 
 import itertools
 
+import pytest
+
 #: The guides the empty-part invariant holds for today. A guide joins
 #: once it has no offered answer that resolves empty.
 # Not `wall`: it offers mortar_and_stone at its widest sizes with no
@@ -236,3 +238,78 @@ class TestDocumentedAnswersAreReachable:
                 if option not in reachable[question]
             ]
             assert not dead, "\n".join(dead)
+
+
+#: The guides that offer a one-inch wall on a one-inch floor.
+ONE_INCH = ("arrow-slit", "door", "drain", "niche", "wall", "window")
+
+MAGNETS = "connection|magnetic,connection|magnetic|snap"
+
+
+def _connectors(client, key, state):
+    """Which of OpenLOCK and magnets each piece carries, by role."""
+    parts = _resolve(client, key, state)["parts"]
+    systems = {"connection|openlock", "connection|magnetic"}
+    return {
+        part["role"]: systems & set(part["blueprint"]["tags"])
+        for part in parts
+        if part["role"] in ("wall", "floor")
+    }
+
+
+class TestOneInchPiecesConnect:
+    """No one-inch piece holds both systems, so the defaults must agree."""
+
+    @pytest.mark.parametrize("key", ONE_INCH)
+    def test_the_wall_and_floor_start_on_openlock(self, api_client_no_auth, key):
+        state = {"method": "separate-wall", "size": "1x1"}
+        assert _connectors(api_client_no_auth, key, state) == {
+            "wall": {"connection|openlock"},
+            "floor": {"connection|openlock"},
+        }
+
+    @pytest.mark.parametrize("picked", ["wall-clips", "floor-clips"])
+    @pytest.mark.parametrize("key", ONE_INCH)
+    def test_magnets_on_one_bring_magnets_on_the_other(
+        self, api_client_no_auth, key, picked
+    ):
+        # Cut stone has a magnetic one-inch piece for every guide.
+        state = {
+            "method": "separate-wall",
+            "size": "1x1",
+            "texture": "texture|cut-stone",
+            picked: MAGNETS,
+        }
+        assert _connectors(api_client_no_auth, key, state) == {
+            "wall": {"connection|magnetic"},
+            "floor": {"connection|magnetic"},
+        }
+
+    def test_the_floor_guide_starts_on_openlock(self, api_client_no_auth):
+        state = {"size": "1x1", "floor-print": "single-piece"}
+        assert _connectors(api_client_no_auth, "floor", state) == {
+            "floor": {"connection|openlock"}
+        }
+
+
+class TestOtherSizesKeepBothSystems:
+    """The one-inch default stays with the one-inch builds."""
+
+    @pytest.mark.parametrize(
+        "state",
+        [
+            {"method": "separate-wall", "size": "2x2"},
+            {"method": "s2w", "size": "1x1"},
+        ],
+        ids=["separate-wall", "s2w-ignores-size"],
+    )
+    @pytest.mark.parametrize("key", ONE_INCH)
+    def test_the_wall_starts_on_both(self, api_client_no_auth, key, state):
+        wall = _connectors(api_client_no_auth, key, state)["wall"]
+        assert wall == {"connection|openlock", "connection|magnetic"}
+
+    def test_the_floor_guide_starts_on_both(self, api_client_no_auth):
+        state = {"size": "2x2", "floor-print": "single-piece"}
+        assert _connectors(api_client_no_auth, "floor", state) == {
+            "floor": {"connection|openlock", "connection|magnetic"}
+        }
