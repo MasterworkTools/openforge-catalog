@@ -185,7 +185,8 @@ steps:
           not need to. The wings and the pillar are glued down onto one
           base, so the filament is only a gluing guide — it keeps the
           faces aligned while the glue sets, and the base does the rest.
-          That is also why this is the wall on tile answer and not an
+          The one piece download needs it too: the holes are what line
+          the parts up. That is also why this is the wall on tile answer and not an
           option on the methods where the walls stand on their own.
         # Only the s2w corner wings and corner pillars are made for it.
         # No straight wall and no plain pillar carries a filament edge,
@@ -299,15 +300,41 @@ steps:
         value: with-base
       - when: {selected: {method: [s2w, separate-wall]}}
         value: single-piece
+      # The page asks for the base after this, so a link that names one
+      # and no answer here was built in pieces, and stays so.
+      - when: {selected: {base-clips: *base_answers}}
+        value: with-base
+      - when: {selected: {method: [wall-on-tile], side-lock: [filament]}}
+        value: one-piece
       - value: with-base
     options:
+      - key: one-piece
+        title: One piece
+        # The join lines the wings up by their filament holes.
+        when: {selected: {method: [wall-on-tile], side-lock: [filament]}}
+        blurb: >
+          The floor, the wings, the pillar and the base download as a
+          single STL, already stacked, so the corner prints in one go and
+          there is nothing to glue.
+
+          The base comes with OpenLOCK or DragonLock clips, snap
+          magnets, or clips and snap magnets together. If you want
+          topless, unsupported or flex magnetic bases, print it in
+          separate pieces.
+        roles:
+          floor: {require: ['connection|openforge']}
+          # One broken stucco finish to each wing. The low left wing in
+          # finish a has its holes at the wrong end.
+          left-wall: {deny: ['texture|towne|broken_stucco-a']}
+          right-wall: {deny: ['texture|towne|broken_stucco-b']}
+          floor-base: {require: ['shape|base|single_piece'], deny: ['build|s2w']}
       - key: with-base
         title: Floor plus a base
         when: {selected: {method: [separate-wall, wall-on-tile]}}
         blurb: >
           The tile prints bare and sits in a base. The usual openforge
-          arrangement, and the only one for wall on tile, where the base
-          carries the wings and the pillar too.
+          arrangement. On wall on tile the base carries the wings and the
+          pillar too, and you glue them on.
         roles:
           floor: {require: ['connection|openforge']}
           # Here rather than on separate wall, so a one-piece floor has
@@ -643,7 +670,12 @@ refinements:
       - wall-base-right
     group: How do the pieces clip together?
     prompt: The floor's base
-    default: connection|magnetic,connection|openlock,connection|openlock|topless
+    # No one-piece base is topless, so the usual default is not among
+    # its answers.
+    default:
+      - when: {selected: {floor-print: [one-piece]}}
+        value: 'connection|magnetic,connection|magnetic|snap,connection|openlock'
+      - value: 'connection|magnetic,connection|openlock,connection|openlock|topless'
     blurb: >
       Clips are how the bases join to each other, and this is a separate
       question from how the wings clip to the pillar. The honest answer
