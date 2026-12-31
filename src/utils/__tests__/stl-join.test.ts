@@ -105,6 +105,17 @@ describe('joinStl', () => {
     });
   });
 
+  it('refuses a wall with a sliver hanging under it', () => {
+    const sliver = wall + asciiBox([-20, 6, 1], [4, 6.1, 6]);
+    expect(() =>
+      joinStl({
+        'floor-base': buffer(base),
+        floor: buffer(floor),
+        wall: buffer(sliver),
+      })
+    ).toThrow("wall's foot");
+  });
+
   it('sets a floor drawn off the origin on the base', () => {
     const low = asciiBox([-25.4, -25.4, -3], [25.4, 25.4, 3]);
     const moved = joinStl({
@@ -135,18 +146,20 @@ describe('joinStl', () => {
 
   it('centres the wall on the long side of an oblong base', () => {
     const oblong = asciiBox([-60, -30, 3], [41.6, 20.8, 9]);
+    // A little short of the tile, as some walls are.
+    const long = asciiBox([-50, -6.35, 6], [50, 6.35, 56]);
     const moved = joinStl({
       'floor-base': buffer(oblong),
       floor: buffer(floor),
-      wall: buffer(wall),
+      wall: buffer(long),
     });
     expect(partBounds(moved, 12, 12)).toEqual({
       min: [0, 0, 6],
       max: [50.8, 38.1, 10],
     });
     expect(partBounds(moved, 24, 12)).toEqual({
-      min: [25.4, 38.1, 6],
-      max: [76.2, 50.8, 56],
+      min: [0.8, 38.1, 6],
+      max: [100.8, 50.8, 56],
     });
   });
 

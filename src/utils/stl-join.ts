@@ -20,6 +20,13 @@ const WALL_STRIP = 12.7;
  */
 const FOOT_BAND = 2;
 
+/**
+ * The most a wall's foot may differ from the tile's width, in mm. A
+ * sliver hanging under a wall is measured as its foot, and a wall
+ * placed by one lands off the tile.
+ */
+const FOOT_SLACK = 5;
+
 export type JoinRole = 'floor-base' | 'floor' | 'wall';
 
 /** Triangles as a flat array: nine floats each. */
@@ -109,6 +116,10 @@ export function placement(
   }
   if (role === 'floor') {
     return [-part.footMin[0], -part.footMin[1], top - part.min[2]];
+  }
+  const foot = part.footMax[0] - part.footMin[0];
+  if (Math.abs(foot - width) > FOOT_SLACK) {
+    throw new Error(`The wall's foot is ${foot} mm on a ${width} mm tile`);
   }
   const cx = (part.footMin[0] + part.footMax[0]) / 2;
   const cy = (part.footMin[1] + part.footMax[1]) / 2;
