@@ -95,8 +95,8 @@ steps:
   # openforge pieces, or they would sit a base's height too high.
   - key: tile-print
     prompt: Print it as one piece?
-    # A base answer no one-piece base has means the tile prints in
-    # pieces, so a link that already names one keeps its base.
+    # The page asks for the base after this, so a link that names one
+    # of these and no answer here was built in pieces, and stays so.
     default:
       - when:
           selected:
@@ -123,9 +123,14 @@ steps:
           already stacked, so the tile prints in one go and there is
           nothing to glue.
 
-          The base comes with OpenLOCK, DragonLock or snap magnets.
-          If you want topless, unsupported or flex magnetic bases,
-          print it in separate pieces.
+          The base comes with OpenLOCK or DragonLock clips, snap
+          magnets, or clips and snap magnets together. If you want
+          topless, unsupported or flex magnetic bases, print it in
+          separate pieces.
+
+          A 1 inch side has room for one connector. With both, OpenLOCK
+          puts a clip there and DragonLock puts a magnet there, so a 1×1
+          takes clips or magnets, not both.
         roles:
           floor: {require: ['connection|openforge']}
           wall: {require: ['connection|openforge']}
@@ -420,9 +425,11 @@ refinements:
     group: How do the pieces clip together?
     prompt: The floor's base
     when: {selected: {method: [s2w, wall-on-tile, separate-wall]}}
-    # A one-piece base comes in OpenLOCK, DragonLock and snap magnets
-    # only, so the usual default is not among its answers.
+    # No one-piece base is topless, so the usual default is not among
+    # its answers. OpenLOCK is for a size too small to hold both.
     default:
+      - when: {selected: {tile-print: [one-piece]}}
+        value: 'connection|magnetic,connection|magnetic|snap,connection|openlock'
       - when: {selected: {tile-print: [one-piece]}}
         value: 'connection|openlock'
       - value: 'connection|magnetic,connection|openlock,connection|openlock|topless'
