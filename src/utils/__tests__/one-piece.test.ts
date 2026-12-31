@@ -86,6 +86,23 @@ describe('onePieceParts for a corner', () => {
     }
   );
 
+  const retagged = (changed: GuidePart, tags: string[]) =>
+    corner.map((p) =>
+      p === changed ? { ...p, blueprint: { ...p.blueprint!, tags } } : p
+    );
+
+  it('is null on an ordinary base', () => {
+    expect(onePieceParts(retagged(base, ['shape|base']))).toBeNull();
+  });
+
+  it.each([floor, leftWing, rightWing, pillar])(
+    'is null when the $role has its own base built in',
+    (own) => {
+      const tags = own.blueprint!.tags!.filter((tag) => tag !== BARE);
+      expect(onePieceParts(retagged(own, tags))).toBeNull();
+    }
+  );
+
   it('is null when a part is missing', () => {
     expect(onePieceParts(corner.filter((p) => p !== pillar))).toBeNull();
   });

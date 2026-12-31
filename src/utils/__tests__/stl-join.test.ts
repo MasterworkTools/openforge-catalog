@@ -116,6 +116,17 @@ describe('joinStl', () => {
     ).toThrow("wall's foot");
   });
 
+  it('refuses a wall wider than the tile', () => {
+    const wide = asciiBox([-38.1, -6.35, 6], [38.1, 6.35, 56]);
+    expect(() =>
+      joinStl({
+        'floor-base': buffer(base),
+        floor: buffer(floor),
+        wall: buffer(wide),
+      })
+    ).toThrow("wall's foot");
+  });
+
   it('sets a floor drawn off the origin on the base', () => {
     const low = asciiBox([-25.4, -25.4, -3], [25.4, 25.4, 3]);
     const moved = joinStl({
