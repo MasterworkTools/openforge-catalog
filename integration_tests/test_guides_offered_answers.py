@@ -313,3 +313,53 @@ class TestOtherSizesKeepBothSystems:
         assert _connectors(api_client_no_auth, "floor", state) == {
             "floor": {"connection|openlock", "connection|magnetic"}
         }
+
+
+#: The Dungeon door that has its floor built in.
+GATEWAY = {
+    "style": "dungeon-door",
+    "method": "wall-on-tile",
+    "tile-print": "floor-built-in",
+}
+
+
+def _tags_by_role(client, state):
+    parts = _resolve(client, "boss-door", state)["parts"]
+    return {p["role"]: set(p["blueprint"]["tags"]) for p in parts}
+
+
+class TestDungeonGateway:
+    """The gateway is how the Dungeon door prints with its own floor."""
+
+    def test_it_is_not_a_door_of_its_own(self, api_client_no_auth):
+        document = _document(api_client_no_auth, "boss-door")
+        assert "dungeon-gateway" not in _documented_options(document)["style"]
+
+    @pytest.mark.parametrize("skull", ["on", "off"])
+    def test_it_is_a_4x2_gateway_on_a_square_base(self, api_client_no_auth, skull):
+        tags = _tags_by_role(api_client_no_auth, {**GATEWAY, "skull": skull})
+        footprint = {"size|width|4", "size|depth|2"}
+        assert set(tags) == {"wall", "tile-base"}
+        assert tags["wall"] >= footprint | {"component|boss_door|dungeon_gateway"}
+        assert ("component|boss_door|skull" in tags["wall"]) == (skull == "on")
+        assert tags["tile-base"] >= footprint | {"shape|base|square"}
+
+    @pytest.mark.parametrize(
+        "other",
+        [{"size": "4x1"}, {"size": "4x4"}, {"connectors": "side-openlock"}],
+        ids=["4x1", "4x4", "side-clips"],
+    )
+    def test_it_is_refused_where_it_does_not_exist(self, api_client_no_auth, other):
+        state = {"size": "4x2", "connectors": "none", **GATEWAY, **other}
+        state["tile-print"] = "one-piece"
+        refused = _refused(api_client_no_auth, "boss-door", state)
+        assert refused["tile-print"] == ["floor-built-in"]
+
+    @pytest.mark.parametrize("print_as", ["one-piece", "separate", None])
+    def test_the_other_prints_stay_the_dungeon_door(self, api_client_no_auth, print_as):
+        state = {**GATEWAY, "tile-print": print_as}
+        if print_as is None:
+            del state["tile-print"]
+        tags = _tags_by_role(api_client_no_auth, state)
+        assert set(tags) == {"wall", "floor", "floor-base"}
+        assert "component|boss_door|dungeon_door" in tags["wall"]
